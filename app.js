@@ -10,6 +10,9 @@
   var PRINT = document.body.classList.contains('page-print');
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (BROUILLON) document.documentElement.classList.add('brouillon');
+  // Version du site (le ?v= de app.js) : ajoutée aux images pour qu'une photo remplacée s'affiche tout de suite
+  var ASSET_V = ((document.currentScript && /[?&]v=(\d+)/.exec(document.currentScript.src)) || [])[1] || '';
+  var VQ = ASSET_V ? '?v=' + ASSET_V : '';
 
   /* ================================================================
      1. OUTILS DE TEXTE
@@ -71,7 +74,7 @@
         var i = 0;
         (function tryNext() {
           if (i >= exts.length) return resolve();
-          var src = 'preuves/' + p.fichier + '.' + exts[i++];
+          var src = 'preuves/' + p.fichier + '.' + exts[i++] + VQ;
           var img = new Image();
           var done = false;
           var timer = setTimeout(function () { if (!done) { done = true; tryNext(); } }, 2500);
@@ -120,7 +123,7 @@
     var acc = vis(id.accroche) ? '<p class="core__hook">' + fmt(id.accroche) + '</p>' : '';
     acc += piste(id.pisteAccroche);
     return '<div class="core">' +
-      (id.photo ? '<div class="core__photo"><img src="' + esc(id.photo) + '?v=1" alt="Portrait de ' + esc(id.prenom + ' ' + id.nom) + '"></div>' : '') +
+      (id.photo ? '<div class="core__photo"><img src="' + esc(id.photo) + VQ + '" alt="Portrait de ' + esc(id.prenom + ' ' + id.nom) + '"></div>' : '') +
       '<div class="core__eyebrow"><span class="dot"></span>' + esc(id.titre) + ' · ' + esc(id.sousTitre) + '</div>' +
       '<h1 class="core__name">' + esc(id.prenom) + ' <span>' + esc(id.nom) + '</span></h1>' +
       '<p class="core__formation">' + esc(id.formation) + '<br><span>' + esc(id.ecole) + ' · ' + esc(id.annee) + '</span></p>' +
