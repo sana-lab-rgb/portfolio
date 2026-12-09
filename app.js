@@ -120,6 +120,7 @@
     var acc = vis(id.accroche) ? '<p class="core__hook">' + fmt(id.accroche) + '</p>' : '';
     acc += piste(id.pisteAccroche);
     return '<div class="core">' +
+      (id.photo ? '<div class="core__photo"><img src="' + esc(id.photo) + '?v=1" alt="Portrait de ' + esc(id.prenom + ' ' + id.nom) + '"></div>' : '') +
       '<div class="core__eyebrow"><span class="dot"></span>' + esc(id.titre) + ' · ' + esc(id.sousTitre) + '</div>' +
       '<h1 class="core__name">' + esc(id.prenom) + ' <span>' + esc(id.nom) + '</span></h1>' +
       '<p class="core__formation">' + esc(id.formation) + '<br><span>' + esc(id.ecole) + ' · ' + esc(id.annee) + '</span></p>' +
