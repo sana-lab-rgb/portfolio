@@ -156,7 +156,7 @@
     ecg: '<svg class="illus illus--ecg" viewBox="0 0 320 70" aria-hidden="true">' +
       '<path class="illus__base" d="M0 40 H70 L80 34 L90 40 H110 L118 46 L128 8 L138 60 L146 40 H170 L182 30 L194 40 H320"/>' +
       '<path class="illus__pulse" pathLength="100" d="M0 40 H70 L80 34 L90 40 H110 L118 46 L128 8 L138 60 L146 40 H170 L182 30 L194 40 H320"/>' +
-      '<text x="320" y="68" text-anchor="end">72 bpm</text></svg>',
+      '</svg>',
     // Mon parcours : imagerie médicale, une échographie (clin d'œil à TechNat'ILIS)
     echo: '<svg class="illus illus--echo" viewBox="0 0 240 150" aria-hidden="true">' +
       '<defs><radialGradient id="echoG" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#E9DBFF" stop-opacity=".35"/><stop offset="100%" stop-color="#6D35E8" stop-opacity=".05"/></radialGradient>' +
@@ -186,6 +186,33 @@
     per: '<svg class="glyph" viewBox="0 0 80 60" aria-hidden="true"><path d="M20 10 L36 1 L52 10 L52 28 L36 37 L20 28 Z"/><path d="M52 28 L66 36 L66 52"/><path d="M20 28 L8 36"/><circle cx="66" cy="54" r="3"/><circle cx="7" cy="37" r="3"/></svg>',
     agi: '<svg class="glyph" viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="30" r="7"/><path d="M40 23 L34 4 M47 28 L76 20 M45 36 L66 56 M33 33 L6 44 M35 25 L10 12"/><circle cx="34" cy="4" r="2.5"/><circle cx="76" cy="20" r="2.5"/><circle cx="66" cy="56" r="2.5"/><circle cx="6" cy="44" r="2.5"/></svg>'
   };
+  // Signature graphique propre à chaque compétence (abstraite, en trait fin, couleur de la famille)
+  var SIG = (function () {
+    var w = function (inner) { return '<svg class="sig" viewBox="0 0 120 70" aria-hidden="true">' + inner + '</svg>'; };
+    var dots = function (pts, r) { return pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (r || 3) + '"/>'; }).join(''); };
+    return {
+      // Communiquer et transmettre : une onde qui se propage depuis une source
+      transmettre: w('<circle cx="14" cy="35" r="5" class="sig__fill"/><path d="M26 20 Q34 35 26 50"/><path d="M38 12 Q50 35 38 58" class="sig__2"/><path d="M50 5 Q66 35 50 65" class="sig__3"/><path d="M62 35 Q70 22 78 35 T94 35 T110 35"/>'),
+      // Travailler en équipe : des nœuds interconnectés, sans centre
+      equipe: w('<path d="M20 20 L55 12 L95 24 L100 52 L60 60 L22 50 Z"/><path d="M20 20 L60 60 M55 12 L100 52 M95 24 L22 50 M55 12 L60 60" class="sig__2"/>' + dots([[20, 20], [55, 12], [95, 24], [100, 52], [60, 60], [22, 50]])),
+      // Leadership : un réseau organisé autour d'un pivot
+      leadership: w('<path d="M60 35 L18 14 M60 35 L14 50 M60 35 L36 64 M60 35 L88 64 M60 35 L106 48 M60 35 L100 10"/><circle cx="60" cy="35" r="11" class="sig__2"/><circle cx="60" cy="35" r="6" class="sig__fill"/>' + dots([[18, 14], [14, 50], [36, 64], [88, 64], [106, 48], [100, 10]])),
+      // Fiabilité : une structure stable (treillis)
+      fiabilite: w('<path d="M15 60 L35 25 L55 60 L75 25 L95 60 L105 42"/><path d="M15 60 H105 M35 25 H95" class="sig__2"/><path d="M35 25 L25 42 M55 60 L65 42 M75 25 L85 42" class="sig__3"/>' + dots([[15, 60], [35, 25], [55, 60], [75, 25], [95, 60]], 2.6)),
+      // Empathie : deux ondes qui entrent en résonance
+      empathie: w('<path d="M4 35 C18 5 30 5 44 35 S70 65 84 35 S106 15 116 35"/><path d="M4 35 C18 60 30 60 44 35 S70 8 84 35 S106 52 116 35" class="sig__2"/><circle cx="44" cy="35" r="4" class="sig__fill"/><circle cx="84" cy="35" r="4" class="sig__fill"/>'),
+      // Organisation : une grille ordonnée parcourue par un chemin
+      organisation: w('<path d="M20 14 H100 M20 35 H100 M20 56 H100 M20 14 V56 M47 14 V56 M73 14 V56 M100 14 V56" class="sig__3"/><path d="M20 14 L47 14 L47 35 L73 35 L73 56 L100 56"/>' + dots([[20, 14], [47, 35], [73, 56], [100, 56]], 3.2)),
+      // Persévérance : une courbe qui progresse, palier après palier
+      perseverance: w('<path d="M8 62 L28 62 L32 50 L50 50 L54 38 L72 38 L76 26 L94 26 L98 12 L114 12"/><path d="M8 66 L114 66" class="sig__3"/><circle cx="114" cy="12" r="4.5" class="sig__fill"/>'),
+      // Flexibilité : un réseau dynamique qui se reconfigure
+      flexibilite: w('<path d="M15 45 Q35 10 60 30 T105 25"/><path d="M15 45 Q40 65 62 45 T105 55" class="sig__2"/><path d="M60 30 L62 45 M105 25 L105 55" class="sig__3"/>' + dots([[15, 45], [60, 30], [62, 45], [105, 25], [105, 55]])),
+      // Gestion du stress : un tracé cardiaque qui s'apaise
+      stress: w('<path d="M4 38 L14 38 L18 8 L24 66 L29 38 L40 38 L44 22 L49 52 L53 38 L66 38 L69 30 L72 45 L75 38 L116 38"/><circle cx="116" cy="38" r="3.5" class="sig__fill"/>'),
+      // Curiosité : une ramification qui explore
+      curiosite: w('<path d="M10 58 L40 40 L66 44 L92 22 M40 40 L52 16 M66 44 L84 60 M92 22 L112 14 M92 22 L108 36 M52 16 L70 8"/>' + dots([[10, 58], [40, 40], [66, 44], [92, 22], [52, 16], [84, 60], [112, 14], [108, 36], [70, 8]], 2.8))
+    };
+  })();
   function zoneHead(num, title, sub, illus) {
     return '<header class="zhead"><span class="zhead__num">' + num + '</span><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
       (illus && ILLUS[illus] ? '<div class="zhead__illus">' + ILLUS[illus] + '</div>' : '') + '</header>';
@@ -194,26 +221,64 @@
   /* ---------- Zone 1 : Qui je suis ---------- */
   function renderQui() {
     var q = C.quiJeSuis, d = q.disc;
-    var discGrid = [['D', 'Dominance'], ['I', 'Influence'], ['S', 'Stabilité'], ['C', 'Conformité']].map(function (x) {
-      var on = d.dominants.indexOf(x[0]) >= 0;
-      return '<div class="disc__q' + (on ? ' is-on' : '') + '"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>';
-    }).join('');
     var proofBtn = proofShown(d.preuve) ? '<button type="button" class="link" data-goto="pr-leadership-' + d.preuve + '">Voir le résultat du test →</button>' : '';
+
+    // Roue DISC : les quatre styles en quadrants ; seuls les styles dominants sont allumés.
+    // Aucun score n'est inventé : la roue montre la dominante, pas des pourcentages.
+    var quads = [['D', 'Dominance', 180], ['I', 'Influence', 270], ['S', 'Stabilité', 0], ['C', 'Conformité', 90]];
+    var arc = function (a0, a1, r0, r1) {
+      var p = function (a, r) { var t = a * Math.PI / 180; return (100 + r * Math.cos(t)).toFixed(2) + ' ' + (100 + r * Math.sin(t)).toFixed(2); };
+      return 'M' + p(a0, r1) + ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + p(a1, r1) + ' L' + p(a1, r0) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + p(a0, r0) + ' Z';
+    };
+    var wheel = '<svg class="discw" viewBox="0 0 200 200" role="img" aria-label="Profil DISC : dominantes ' + d.dominants.join(' et ') + '">' +
+      '<defs><linearGradient id="discOn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#E146FF"/></linearGradient></defs>' +
+      '<circle cx="100" cy="100" r="96" class="discw__ring"/>' +
+      quads.map(function (x) {
+        var on = d.dominants.indexOf(x[0]) >= 0, a0 = x[2] + 3, a1 = x[2] + 87, mid = (x[2] + 45) * Math.PI / 180;
+        return '<path d="' + arc(a0, a1, 38, on ? 92 : 80) + '" class="discw__q' + (on ? ' is-on' : '') + '"/>' +
+          '<text x="' + (100 + 62 * Math.cos(mid)).toFixed(1) + '" y="' + (100 + 62 * Math.sin(mid) + 8).toFixed(1) + '" class="discw__l' + (on ? ' is-on' : '') + '">' + x[0] + '</text>' +
+          '<text x="' + (100 + 62 * Math.cos(mid)).toFixed(1) + '" y="' + (100 + 62 * Math.sin(mid) + 20).toFixed(1) + '" class="discw__n' + (on ? ' is-on' : '') + '">' + x[1] + '</text>';
+      }).join('') +
+      '<circle cx="100" cy="100" r="30" class="discw__core"/><text x="100" y="98" class="discw__c">' + d.dominants.join(' · ') + '</text><text x="100" y="112" class="discw__cs">dominantes</text></svg>';
+
+    // Langues sur l'échelle européenne (A1 à C2)
+    var CECR = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    var langs = q.langues.map(function (l) {
+      return '<div class="cecr"><div class="cecr__top"><b>' + esc(l.nom) + '</b><span>' + esc(l.niveau) + '</span></div><div class="cecr__bar' + (l.cecr ? '' : ' is-self') + '">' +
+        CECR.map(function (c, i) { return '<i class="' + (l.cecr && i < l.cecr ? 'is-on' : '') + '" title="' + c + '"></i>'; }).join('') + '</div></div>';
+    }).join('') + '<div class="cecr__scale">' + CECR.map(function (c) { return '<span>' + c + '</span>'; }).join('') + '</div>';
+
+    // Indicateurs : jauges circulaires pour les scores, badge pour un niveau
+    var inds = (q.indicateurs || []).map(function (it) {
+      var vis2 = it.ratio == null
+        ? '<svg viewBox="0 0 60 60" class="ind__badge"><path d="M30 5 L36 22 L54 22 L40 33 L45 51 L30 40 L15 51 L20 33 L6 22 L24 22 Z"/></svg>'
+        : '<svg viewBox="0 0 60 60" class="ind__ring"><circle cx="30" cy="30" r="24" class="ind__track"/><circle cx="30" cy="30" r="24" class="ind__val" pathLength="100" style="stroke-dasharray:' + (it.ratio * 100).toFixed(1) + ' 100"/></svg>';
+      return '<div class="ind">' + vis2 + '<div class="ind__txt"><b>' + esc(it.valeur) + '</b><span>' + esc(it.nom) + '</span><small>' + esc(it.detail || '') + '</small></div></div>';
+    }).join('');
+
+    // Le rythme cardiaque traverse toute la rubrique, comme un fil conducteur
+    var beats = '';
+    for (var b = 0; b < 7; b++) { var x0 = b * 200; beats += (b ? ' L' : 'M') + x0 + ' 35 H' + (x0 + 70) + ' L' + (x0 + 78) + ' 30 L' + (x0 + 86) + ' 35 H' + (x0 + 98) + ' L' + (x0 + 104) + ' 40 L' + (x0 + 112) + ' 6 L' + (x0 + 120) + ' 62 L' + (x0 + 127) + ' 35 H' + (x0 + 148) + ' L' + (x0 + 158) + ' 26 L' + (x0 + 168) + ' 35 H' + (x0 + 200); }
+    var ecgBand = '<svg class="qui__ecg" viewBox="0 0 1400 70" preserveAspectRatio="none" aria-hidden="true"><path d="' + beats + '" class="qui__ecg-base"/><path d="' + beats + '" pathLength="100" class="qui__ecg-pulse"/></svg>';
+
+    var lead = q.enBref[0], restBref = q.enBref.slice(1);
     return '<div class="panel qui">' +
-      zoneHead('01', 'Qui je suis', 'Outil de présentation', 'ecg') +
+      zoneHead('01', 'Qui je suis', 'Outil de présentation') + ecgBand +
       '<div class="qui__grid">' +
-      '<section class="qui__col qui__col--main"><h3 class="h-label">En bref</h3>' + paras(q.enBref) +
+      '<section class="qui__col qui__col--main">' +
+      '<p class="qui__lead">' + fmt(lead) + '</p>' +
+      '<div class="qui__stats">' + (q.chiffres || []).map(function (c) { return '<div class="qstat"><b>' + esc(c.valeur) + '</b><span>' + esc(c.texte) + '</span></div>'; }).join('') + '</div>' +
+      paras(restBref) +
       '<h3 class="h-label">Ce qui me fait avancer</h3>' + paras(q.moteur) +
       (C.identite.linkedin ? '<p class="qui__contact"><a href="' + esc(C.identite.linkedin) + '" target="_blank" rel="noopener">LinkedIn : sana-tarafi ↗</a></p>' : '') +
       '</section>' +
-      '<section class="qui__col qui__col--disc"><h3 class="h-label">Mon profil DISC</h3>' +
-      '<div class="disc">' + discGrid + '</div>' +
-      paras([d.intro, d.resultat, d.lecture]) + piste(d.piste) + proofBtn +
+      '<section class="qui__col qui__col--disc"><h3 class="h-label">Mon profil DISC</h3>' + wheel +
+      '<div class="qui__disctxt">' + paras([d.resultat, d.lecture]) + '<p class="qui__discintro">' + fmt(d.intro) + '</p></div>' + piste(d.piste) + proofBtn +
       '<button type="button" class="link" data-goto="skill-leadership">Lien avec ma compétence leadership →</button>' +
       '</section>' +
-      '<section class="qui__col"><h3 class="h-label">Langues</h3><div class="langs">' +
-      q.langues.map(function (l) { return '<div class="lang"><b>' + esc(l.nom) + '</b><span>' + esc(l.niveau) + '</span></div>'; }).join('') + '</div>' +
-      '<h3 class="h-label">Certifications et outils</h3>' + list(q.outils, 'list list--tight') +
+      '<section class="qui__col"><h3 class="h-label">Langues</h3>' + langs +
+      '<h3 class="h-label">Certifications</h3><div class="inds">' + inds + '</div>' +
+      '<div class="tags tags--tools">' + (q.autresOutils || []).map(function (o) { return '<span class="tagi">' + esc(o) + '</span>'; }).join('') + '</div>' +
       '<h3 class="h-label">En dehors des études</h3><div class="tags">' +
       q.interets.map(function (i) { return '<span class="tagi"><b>' + esc(i.nom) + '</b> ' + esc(i.detail) + '</span>'; }).join('') + '</div>' +
       '<p class="qui__envies">' + fmt(q.envies) + '</p>' +
@@ -299,28 +364,38 @@
   function pol(a, r) { var t = a * Math.PI / 180; return [50 + r * Math.cos(t), 50 + r * Math.sin(t)]; }
 
   function renderConstellation(fam) {
+    // Chaque famille est un réseau : toutes les compétences approfondies sont reliées entre elles
+    // par des synapses courbes, les compétences secondaires s'y raccrochent par des fibres fines.
+    // Le réseau s'illumine à mesure qu'on s'en approche (voir .const__svg dans le CSS).
     var L = constellationLayout(fam), f = FCLS[fam.id];
     var RR = 30, RD = 41;
-    var lines = '', items = '';
+    var lines = '', items = '', syn = '', pts = [];
     fam.competences.forEach(function (id, i) {
-      var p = pol(L.ret[i], RR);
-      lines += '<path d="' + qcurve(50, 50, p[0], p[1], i % 2 ? 0.18 : -0.18) + '" class="cl-main"/>';
+      var p = pol(L.ret[i], RR); pts.push(p);
       items += '<div class="slot slot--skill" data-slot="skill-' + id + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"></div>';
     });
+    var k = 0;
+    for (var i = 0; i < pts.length; i++) for (var j = i + 1; j < pts.length; j++) {
+      var bend = (k % 2 ? 0.16 : -0.16) * (j - i === 1 || (i === 0 && j === pts.length - 1) ? 1 : 0.45);
+      var d = qcurve(pts[i][0], pts[i][1], pts[j][0], pts[j][1], bend);
+      lines += '<path id="syn-' + fam.id + '-' + k + '" d="' + d + '" class="cl-main"/>';
+      var mx = (pts[i][0] + pts[j][0]) / 2 - (pts[j][1] - pts[i][1]) * bend / 2, my = (pts[i][1] + pts[j][1]) / 2 + (pts[j][0] - pts[i][0]) * bend / 2;
+      syn += '<circle cx="' + mx.toFixed(2) + '" cy="' + my.toFixed(2) + '" r=".8" class="cl-syn"/>';
+      k++;
+    }
     fam.autres.forEach(function (o, i) {
       var a = L.disc[i];
-      var p = pol(a, RD), pin = pol(a, 13);
-      lines += '<path d="' + qcurve(pin[0], pin[1], p[0], p[1], i % 2 ? 0.22 : -0.22) + '" class="cl-minor"/>';
+      var p = pol(a, RD);
+      // fibre vers la compétence approfondie la plus proche
+      var near = pts.reduce(function (b, q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) < Math.hypot(b[0] - p[0], b[1] - p[1]) ? q : b; }, pts[0]);
+      lines += '<path d="' + qcurve(near[0], near[1], p[0], p[1], i % 2 ? 0.22 : -0.22) + '" class="cl-minor"/>';
       items += '<div class="minor" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i></i><b>' + esc(o.nom) + '</b><span>' + esc(o.mention) + '</span>' +
         (BROUILLON && o.piste ? '<em class="minor__piste">' + esc(o.piste) + '</em>' : '') + '</div>';
     });
-    // liens entre compétences approfondies (anneau)
-    for (var i = 0; i < fam.competences.length; i++) {
-      var a = pol(L.ret[i], RR), b = pol(L.ret[(i + 1) % fam.competences.length], RR);
-      lines += '<path d="' + qcurve(a[0], a[1], b[0], b[1], -0.2) + '" class="cl-ring"/>';
-    }
+    // un influx qui parcourt le réseau
+    var pulse = REDUCED ? '' : '<circle r="1.3" class="cl-pulse"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#syn-' + fam.id + '-0"/></animateMotion></circle>';
     return '<div class="const fam-' + f + '">' +
-      '<svg class="const__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><circle cx="50" cy="50" r="' + RR + '" class="cl-orbit"/><circle cx="50" cy="50" r="' + RD + '" class="cl-orbit cl-orbit--outer"/>' + lines + '</svg>' +
+      '<svg class="const__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' + lines + syn + pulse + '</svg>' +
       '<div class="const__center"><span class="const__k">Famille</span><h3>' + esc(fam.nom) + '</h3><span class="const__n">' + fam.competences.length + ' compétences approfondies</span></div>' +
       items + '</div>';
   }
@@ -329,10 +404,11 @@
     var sk = SK[id], f = FCLS[sk.famille];
     return '<article class="skill fam-' + f + '" data-skill="' + id + '">' +
       '<div class="skill__face" aria-hidden="true"><div class="skill__orb"></div>' +
-      '<span class="skill__fam">' + esc(FAM[sk.famille].nom) + '</span>' +
+      '<div class="skill__sig">' + (SIG[id] || '') + '</div>' +
       '<strong class="skill__short">' + esc(sk.court) + '</strong>' +
       '<span class="skill__seen">✓ explorée</span></div>' +
       '<div class="skill__card">' +
+      '<div class="skill__cardsig">' + (SIG[id] || '') + '</div>' +
       '<header class="skill__head"><span class="tag tag--' + f + '">' + esc(FAM[sk.famille].nom) + '</span>' +
       '<h3>' + esc(sk.nom) + '</h3><p class="skill__sub">' + esc(sk.sousTitre) + '</p></header>' +
       '<p class="skill__def">' + fmt(sk.definition) + '</p>' +
@@ -362,11 +438,11 @@
       }).join('') + '</div>';
     }
     var proofTxt = (shown.length ? '' : '<span class="nonvis">Preuve non visuelle</span>') + paras(sk.preuveTexte);
-    var situation = rub(4, 'Une situation concrète', paras(sk.situation) + (sk.complement ? '<p class="rub__note">' + fmt(sk.complement) + '</p>' : ''), 'rub--situation');
+    // La situation concrète passe en tête, en grand : c'est elle qui montre ce que j'ai réellement fait
+    var situation = rub(4, 'Ce que j’ai fait · une situation concrète', paras(sk.situation) + (sk.complement ? '<p class="rub__note">' + fmt(sk.complement) + '</p>' : ''), 'rub--situation');
     var rest = [
       rub(2, 'Attendus professionnels', paras(sk.attendus), 'rub--attendus'),
       rub(3, 'Mon point de départ', paras(sk.depart) + piste(P.depart)),
-      v === 2 ? '' : situation,
       rub(5, 'Mon analyse réflexive', paras(sk.analyse) + piste(P.analyse)),
       rub(6, 'Mon niveau de maîtrise', lvl),
       rub(7, 'Mon évolution', paras(sk.evolution)),
@@ -376,9 +452,9 @@
     var head = '<header class="fiche__head"><span class="rub__n">01</span><div>' +
       '<span class="tag tag--' + f + '">' + esc(FAM[sk.famille].nom) + ' · Fiche détaillée</span>' +
       '<h3>' + esc(sk.nom) + '</h3><p class="fiche__def">' + fmt(sk.definition) + '</p></div>' +
-      '<div class="fiche__glyph">' + (GLYPH[f] || '') + '</div></header>';
+      '<div class="fiche__glyph">' + (SIG[id] || GLYPH[f] || '') + '</div></header>';
     return '<article class="fiche fiche--v' + v + ' fam-' + f + '">' + head +
-      (v === 2 ? '<div class="fiche__lead">' + situation + '</div>' : '') +
+      '<div class="fiche__lead">' + situation + '</div>' +
       '<div class="fiche__body">' + rest + '</div>' +
       '<div class="fiche__proof">' + rub(10, 'Ma preuve', proofs + proofTxt, 'rub--preuve') + '</div>' +
       '</article>';
@@ -1384,21 +1460,13 @@
       }
       deco.plexTpl = tpl; deco.plexLinks = links;
       zoneCircles.forEach(function (c, ci) { deco.plex.push({ x: c.x, y: c.y, r: c.r * 0.97, rot: ci * 1.3, speed: 0.08 + ci * 0.01, alpha: 1 }); });
-      [2].forEach(function (ci) {
-        var c = zoneCircles[ci];
-        var nodes = [];
-        for (var k = 0; k < 16; k++) {
-          var a2 = hash(ci, k, 1) * 6.283, d2 = c.r * (1.25 + hash(ci, k, 2) * 0.75);
-          nodes.push([c.x + Math.cos(a2) * d2, c.y + Math.sin(a2) * d2]);
-        }
-        var links = [];
-        nodes.forEach(function (p, a3) {
-          nodes.forEach(function (q, b3) {
-            if (b3 > a3 && Math.hypot(p[0] - q[0], p[1] - q[1]) < c.r * 0.9) links.push([a3, b3, hash(ci, a3, b3)]);
-          });
-        });
-        deco.clusters.push({ nodes: nodes, links: links, r: c.r });
-      });
+      // Élément secondaire : quelques structures moléculaires autour de « Mes compétences »
+      deco.molecules = [];
+      var cc = zoneCircles[2];
+      for (var mk = 0; mk < 4; mk++) {
+        var am = (mk * 90 + 20) * Math.PI / 180 + hash(mk, 2, 3), dm = cc.r * (1.35 + hash(mk, 4, 5) * 0.4);
+        deco.molecules.push({ x: cc.x + Math.cos(am) * dm, y: cc.y + Math.sin(am) * dm, s: cc.r * (0.1 + hash(mk, 6, 7) * 0.05), rot: hash(mk, 8, 9) * 6.283, br: mk });
+      }
     }
 
     // Le fond est fait de lueurs douces : on le dessine à 60 % de la résolution, le navigateur l'agrandit
@@ -1432,29 +1500,57 @@
       var nw = ov.w * 2.6 * zn, nh = ov.h * 2.6 * zn, p0 = proj(0.12, -ov.w * 1.3, -ov.h * 1.3, zn);
       ctx.globalAlpha = 0.9; ctx.drawImage(neb, p0[0], p0[1], nw, nh); ctx.globalAlpha = 1;
 
-      // 2. Particules en plans de profondeur, générées à l'infini
-      [[0.3, spV, 1.5, 0.5, 2], [0.6, spP, 2.1, 0.45, 1], [1, spW, 1.7, 0.55, 2]].forEach(function (L, li) {
-        var f = L[0], zf = layerZ(f), sprite = L[1], size = L[2], amax = L[3], per = L[4];
-        var lv = Math.log2(900 * zf / 320), base = Math.floor(lv), frac = lv - base;
+      // 2. Texture principale : un réseau de neurones très discret, en deux plans de profondeur,
+      //    généré à l'infini (de nouveaux neurones et synapses apparaissent à mesure qu'on zoome).
+      [[0.45, 0.55], [1, 1]].forEach(function (L, li) {
+        var f = L[0], zf = layerZ(f), amax = L[1];
+        var lv = Math.log2(900 * zf / 300), base = Math.floor(lv), frac = lv - base;
         [base, base + 1].forEach(function (lev, k) {
           var a = (k === 0 ? 1 - frac : frac) * amax;
-          if (a < 0.02) return;
-          var S = 900 / Math.pow(2, lev);
+          if (a < 0.08) return;
+          var S = 900 / Math.pow(2, lev), salt = lev * 31 + li * 977;
+          // position (écran) du neurone d'une cellule, avec une légère respiration ; calculée une seule fois par image
+          var cache = {};
+          var node = function (gx, gy) {
+            var key = gx + ',' + gy;
+            if (cache[key]) return cache[key];
+            var h1 = hash(gx, gy, salt), h2 = hash(gy, gx, salt + 5);
+            var wx = (gx + 0.15 + h1 * 0.7) * S + Math.sin(t * 0.2 + h2 * 9) * S * 0.03;
+            var wy = (gy + 0.15 + h2 * 0.7) * S + Math.cos(t * 0.17 + h1 * 9) * S * 0.03;
+            return (cache[key] = [W / 2 + (wx - cam.cx * f) * zf, H / 2 + (wy - cam.cy * f) * zf, h1]);
+          };
           var x0 = cam.cx * f - W / 2 / zf, x1 = cam.cx * f + W / 2 / zf, y0 = cam.cy * f - H / 2 / zf, y1 = cam.cy * f + H / 2 / zf;
-          for (var gx = Math.floor(x0 / S); gx <= Math.floor(x1 / S); gx++) {
-            for (var gy = Math.floor(y0 / S); gy <= Math.floor(y1 / S); gy++) {
-              for (var m = 0; m < per; m++) {
-                var h1 = hash(gx, gy, lev * 7 + m + li * 101), h2 = hash(gy, gx, lev * 13 + m + li * 57);
-                var wx = (gx + h1) * S + Math.sin(t * 0.25 + h2 * 9) * S * 0.04;
-                var wy = (gy + h2) * S + Math.cos(t * 0.21 + h1 * 9) * S * 0.04;
-                var sx = W / 2 + (wx - cam.cx * f) * zf, sy = H / 2 + (wy - cam.cy * f) * zf;
-                var tw = 0.55 + 0.45 * Math.sin(t * (0.8 + h1) + h2 * 20);
-                var rs = size * (0.7 + h1 * 0.9) * 4;
-                ctx.globalAlpha = a * tw;
-                ctx.drawImage(sprite, sx - rs, sy - rs, 2 * rs, 2 * rs);
-              }
-            }
+          var gx0 = Math.floor(x0 / S) - 1, gx1 = Math.floor(x1 / S) + 1, gy0 = Math.floor(y0 / S) - 1, gy1 = Math.floor(y1 / S) + 1;
+          var pulses = [];
+          ctx.lineWidth = li ? 1 : 0.8;
+          ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (a * 0.11).toFixed(3) + ')';
+          ctx.beginPath();
+          for (var gx = gx0; gx <= gx1; gx++) for (var gy = gy0; gy <= gy1; gy++) {
+            var p = node(gx, gy);
+            [[1, 0, 0.72], [0, 1, 0.72], [1, 1, 0.3]].forEach(function (d) {
+              var hl = hash(gx * 3 + d[0], gy * 3 + d[1], salt + 11);
+              if (hl > d[2]) return;
+              var q = node(gx + d[0], gy + d[1]);
+              var mx = (p[0] + q[0]) / 2 + (q[1] - p[1]) * 0.18 * (hl - 0.35), my = (p[1] + q[1]) / 2 - (q[0] - p[0]) * 0.18 * (hl - 0.35);
+              ctx.moveTo(p[0], p[1]); ctx.quadraticCurveTo(mx, my, q[0], q[1]);
+              if (hl < 0.07 && !REDUCED) pulses.push([p, q, mx, my, hl]);
+            });
           }
+          ctx.stroke();
+          // corps des neurones
+          for (gx = gx0; gx <= gx1; gx++) for (gy = gy0; gy <= gy1; gy++) {
+            var n2 = node(gx, gy), r2 = (li ? 2.4 : 1.6) * (0.7 + n2[2] * 0.8);
+            ctx.globalAlpha = a * (0.28 + 0.12 * Math.sin(t * 0.9 + n2[2] * 30));
+            ctx.drawImage(spV, n2[0] - r2 * 2, n2[1] - r2 * 2, r2 * 4, r2 * 4);
+          }
+          // quelques influx qui voyagent le long des synapses
+          pulses.forEach(function (pl) {
+            var u = (t * 0.22 + pl[4] * 40) % 1, v = 1 - u;
+            var x = v * v * pl[0][0] + 2 * v * u * pl[2] + u * u * pl[1][0], y = v * v * pl[0][1] + 2 * v * u * pl[3] + u * u * pl[1][1];
+            ctx.globalAlpha = a * 0.75 * Math.sin(u * Math.PI);
+            ctx.drawImage(spP, x - 7, y - 7, 14, 14);
+          });
+          ctx.globalAlpha = 1;
         });
       });
       ctx.globalAlpha = 1;
@@ -1535,25 +1631,27 @@
         ctx.globalAlpha = al * 2.2; ctx.drawImage(spP, hx2 - 30, p[1] - 30, 60, 60); ctx.globalAlpha = 1;
       });
 
-      deco.clusters.forEach(function (cl) {
-        var al = sizeAlpha(cl.r * 2 * z) * 0.75;
-        if (al < 0.02) return;
-        var pts = cl.nodes.map(function (q) { return w2s(q[0], q[1]); });
-        ctx.lineWidth = 1;
-        cl.links.forEach(function (l) {
-          var a = pts[l[0]], b = pts[l[1]];
-          ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (al * 0.2).toFixed(3) + ')';
-          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
-          var pr = (t * 0.22 + l[2] * 5) % 1;                // influx qui voyage le long de la connexion
-          if (l[2] < 0.55) {
-            var sx = a[0] + (b[0] - a[0]) * pr, sy = a[1] + (b[1] - a[1]) * pr;
-            ctx.globalAlpha = al * 0.8 * Math.sin(pr * Math.PI); ctx.drawImage(spP, sx - 8, sy - 8, 16, 16); ctx.globalAlpha = 1;
-          }
+      // Structures moléculaires (cycle hexagonal + ramifications), en trait fin, qui tournent lentement
+      (deco.molecules || []).forEach(function (mo) {
+        var c = w2s(mo.x, mo.y), s = mo.s * z, al = sizeAlpha(s * 6) * 0.5;
+        if (al < 0.02 || c[0] < -s * 4 || c[0] > W + s * 4 || c[1] < -s * 4 || c[1] > H + s * 4) return;
+        var rot = mo.rot + t * 0.04, pts = [];
+        for (var i = 0; i < 6; i++) { var a = rot + i * Math.PI / 3; pts.push([c[0] + Math.cos(a) * s, c[1] + Math.sin(a) * s]); }
+        ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (al * 0.55).toFixed(3) + ')'; ctx.lineWidth = 1;
+        ctx.beginPath();
+        pts.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.closePath();
+        // double liaison intérieure, et deux ramifications
+        var ends = [];
+        [0, 2 + (mo.br % 2), 4].forEach(function (i, k) {
+          var a = rot + i * Math.PI / 3, e = [c[0] + Math.cos(a) * s * 1.9, c[1] + Math.sin(a) * s * 1.9];
+          if (k < 2 || mo.br > 1) { ctx.moveTo(pts[i][0], pts[i][1]); ctx.lineTo(e[0], e[1]); ends.push(e); }
         });
-        pts.forEach(function (q, k) {
-          var pulse = 0.5 + 0.5 * Math.sin(t * 1.3 + k * 1.9);
-          var rr = Math.max(3, cl.r * z * 0.012) * (1 + pulse * 0.4);
-          ctx.globalAlpha = al * (0.4 + 0.4 * pulse); ctx.drawImage(spV, q[0] - rr * 2, q[1] - rr * 2, rr * 4, rr * 4);
+        ctx.stroke();
+        ctx.beginPath(); ctx.arc(c[0], c[1], s * 0.55, 0, 6.283);
+        ctx.strokeStyle = 'rgba(' + PINK + ',' + (al * 0.3).toFixed(3) + ')'; ctx.stroke();
+        pts.concat(ends).forEach(function (p, k) {
+          var r3 = Math.max(1.5, s * (k >= 6 ? 0.16 : 0.1));
+          ctx.globalAlpha = al * (k >= 6 ? 0.9 : 0.6); ctx.drawImage(k >= 6 ? spP : spV, p[0] - r3 * 2, p[1] - r3 * 2, r3 * 4, r3 * 4);
         });
         ctx.globalAlpha = 1;
       });

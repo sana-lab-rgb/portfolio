@@ -70,11 +70,25 @@ window.PORTFOLIO = {
       dominants: ["D", "S"],
       preuve: "test-disc"
     },
-    langues: [
-      { nom: "Anglais", niveau: "B2" },
-      { nom: "Espagnol", niveau: "B1" },
-      { nom: "Arabe", niveau: "en autodidacte" }
+    // Chiffres clés mis en évidence (tous vérifiables : CV et certificats)
+    chiffres: [
+      { valeur: "M1", texte: "Healthcare Business et Recherche Clinique, ILIS" },
+      { valeur: "2", texte: "stages en santé : CHU de Lille et laboratoire EurAsport" },
+      { valeur: "100 %", texte: "aux certifications BPC ICH E6(R3) et SINCERE" }
     ],
+    // cecr : 1 = A1 … 6 = C2 ; null = pas de niveau officiel
+    langues: [
+      { nom: "Anglais", niveau: "B2", cecr: 4 },
+      { nom: "Espagnol", niveau: "B1", cecr: 3 },
+      { nom: "Arabe", niveau: "en autodidacte", cecr: null }
+    ],
+    // Indicateurs : ratio entre 0 et 1 pour la jauge circulaire, null pour un badge
+    indicateurs: [
+      { nom: "BPC ICH E6(R3) et SINCERE", valeur: "100 %", ratio: 1, detail: "mai 2026" },
+      { nom: "PIX", valeur: "687", ratio: 687 / 896, detail: "sur 896" },
+      { nom: "Projet Voltaire", valeur: "Excellence", ratio: null, detail: "niveau atteint" }
+    ],
+    autresOutils: ["Pack Microsoft Office", "Permis B, véhiculée"],
     outils: ["Certifications BPC ICH E6(R3) et SINCERE", "Projet Voltaire, niveau Excellence", "PIX 687/896", "Pack Microsoft Office", "Permis B, véhiculée"],
     interets: [
       { nom: "Cinéma", detail: "action, romance, historique" },

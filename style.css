@@ -17,6 +17,13 @@
   font-display: swap;
 }
 @font-face {
+  font-family: "Outfit";
+  src: url("polices/outfit-latin.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
   font-family: "Cinzel";
   src: url("polices/cinzel-latin.woff2") format("woff2");
   font-weight: 400 700;
@@ -64,7 +71,7 @@
   --todo: #FFB867;
   --piste: #FF9BE6;
   --ff-title: "Bebas Neue", "Oswald", Impact, sans-serif;
-  --ff-sub: "Cinzel", "Cormorant SC", Georgia, serif;
+  --ff-sub: "Outfit", "Inter", system-ui, sans-serif;
   --ff: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --radius: 16px;
   --ease: cubic-bezier(.65, 0, .35, 1);
@@ -1054,6 +1061,148 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 .fiche--v1 .fiche__glyph { margin-left: 0; margin-top: 14px; }
 .is-moving .illus__pulse, .is-moving .illus__scan { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .illus__pulse, .illus__scan { animation: none !important; } }
+
+/* ---------------------------------------------------------------- */
+/* TYPOGRAPHIE SECONDAIRE : Outfit, légère et moderne                */
+/* Hiérarchie : Bebas Neue (nom, titres) / Outfit léger (accroches,  */
+/* étiquettes) / Inter (texte courant)                               */
+/* ---------------------------------------------------------------- */
+.h-label, .tag, .const__k, .guide__k, .step__skills > span, .proof__skills > span, .proof__dem b, .proj__step span,
+.nonvis, .piste__tag, .todo__tag, .zlabel__hint {
+  font-family: var(--ff-sub); font-variant: normal; text-transform: uppercase; letter-spacing: .16em; font-weight: 500;
+}
+.core__eyebrow, .zlabel__desc, .zhead p, .skill__sub, .core__hook, .core__formation, .fiche__def, .skill__def, .card3__intro {
+  font-family: var(--ff-sub); font-variant: normal; text-transform: none; font-weight: 300; letter-spacing: .01em;
+}
+.core__eyebrow { text-transform: uppercase; letter-spacing: .2em; font-weight: 400; font-size: 20px; }
+.core__formation { font-size: 28px; }
+.core__hook { font-size: 27px; font-style: normal; }
+.zhead p { font-size: 17px; color: var(--text-body); }
+.skill__sub { font-size: 18px; font-weight: 400; }
+.fiche__def { font-size: 21px; color: var(--text-title); }
+.skill__def { font-size: 19px; }
+.h-label { font-size: 13px; }
+.tag { font-size: 12px; }
+
+/* ---------------------------------------------------------------- */
+/* COMPÉTENCES EN RÉSEAU : synapses qui s'illuminent à l'approche,   */
+/* une signature graphique par compétence                            */
+/* ---------------------------------------------------------------- */
+.const__svg { opacity: clamp(.3, calc(.3 + (var(--s) - .5) * 1.2), 1); }
+.cl-main { stroke-width: .34; stroke-opacity: .7; }
+.cl-minor { stroke-width: .16; stroke-opacity: .35; stroke-dasharray: .5 .9; }
+.cl-syn { fill: var(--fc); opacity: .8; }
+.cl-pulse { fill: #FFE3FB; }
+.const__center h3 { text-shadow: 0 0 22px var(--fc); }
+/* Nœud de compétence : anneau abstrait + signature, plus de « boule » */
+.skill__orb {
+  inset: 9%;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--fc) 14%, transparent) 0%, rgba(16, 7, 40, .82) 62%);
+  border: 3px solid color-mix(in srgb, var(--fc) 55%, transparent);
+  box-shadow: 0 0 60px -14px var(--fc), inset 0 0 0 18px rgba(16, 7, 40, .35), inset 0 0 0 19px color-mix(in srgb, var(--fc) 22%, transparent);
+}
+.is-visited .skill__orb { border-color: var(--fc); box-shadow: 0 0 90px -6px var(--fc), inset 0 0 0 18px rgba(16, 7, 40, .3), inset 0 0 0 19px color-mix(in srgb, var(--fc) 45%, transparent); }
+.skill__sig { position: relative; width: 52%; margin-bottom: 18px; }
+.skill__short { font-size: 74px; }
+.sig { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke: var(--fc); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.sig circle { fill: var(--fc); stroke: none; }
+.sig .sig__2 { opacity: .55; }
+.sig .sig__3 { opacity: .3; }
+.sig .sig__fill { fill: var(--fc); stroke: none; filter: drop-shadow(0 0 4px var(--fc)); }
+.skill__card { position: relative; }
+.skill__cardsig { position: absolute; top: 26px; right: 30px; width: 112px; opacity: .8; }
+.skill__head { padding-right: 130px; }
+.fiche__glyph { opacity: .85; }
+.fiche__glyph .sig { width: 150px; stroke-width: 2; }
+
+/* ---------------------------------------------------------------- */
+/* FICHES DÉTAILLÉES : moins de cadres, la situation en avant        */
+/* ---------------------------------------------------------------- */
+.fiche { background: linear-gradient(160deg, rgba(30, 13, 70, .55), rgba(14, 6, 36, .6)); border: 0; box-shadow: none; border-radius: 22px; }
+.fiche__body { column-rule: 0; column-gap: 44px; }
+.rub__n { width: auto; height: auto; border: 0; border-radius: 0; margin-right: 10px; font-size: 15px; letter-spacing: .04em; opacity: .9; }
+.rub__h { color: var(--text-title); }
+.rub { margin-bottom: 26px; }
+.fiche__head > .rub__n { display: none; }
+.fiche__lead { margin: 4px 0 30px; }
+.fiche__lead .rub, .fiche--v2 .fiche__lead .rub {
+  margin: 0; padding: 22px 30px 18px; border: 0; border-left: 3px solid var(--fc); border-radius: 0 18px 18px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fc) 13%, transparent), transparent 85%);
+  font-size: 18.5px; line-height: 1.6;
+}
+.fiche__lead .rub__h { font-size: 22px; color: #fff; }
+.fiche__lead .rub__n { color: var(--fc); }
+.fiche__lead .rub p { max-width: 1020px; }
+.fiche__lead .rub strong { color: #fff; }
+.fiche__proof { border-top: 1px solid rgba(196, 160, 255, .12); }
+
+/* ---------------------------------------------------------------- */
+/* QUI JE SUIS : éditorial, visualisation DISC, indicateurs, ECG     */
+/* ---------------------------------------------------------------- */
+.qui__ecg { display: block; width: calc(100% + 88px); height: 58px; margin: -14px -44px 26px; overflow: visible; }
+.qui__ecg-base { fill: none; stroke: rgba(196, 160, 255, .2); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.qui__ecg-pulse { fill: none; stroke: #FF9BE6; stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 7 93; animation: illus-run 6s linear infinite; filter: drop-shadow(0 0 5px #E146FF); }
+.qui__grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; }
+.qui__col--main .qui__lead, .qui__lead { font-family: var(--ff-sub); font-weight: 300; font-size: 27px; line-height: 1.35; color: var(--text-title); margin: 0 0 24px !important; }
+.qui__lead strong { font-weight: 500; color: #fff; }
+.qui__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 24px; }
+.qstat { padding-left: 14px; border-left: 2px solid rgba(225, 70, 255, .55); }
+.qstat b { display: block; font-family: var(--ff-title); font-weight: 400; font-size: 46px; line-height: 1; letter-spacing: .02em;
+  background: linear-gradient(90deg, #DCD0FA, #FF7AD9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.qstat span { display: block; font-size: 13.5px; line-height: 1.35; color: var(--text-body); margin-top: 6px; }
+.qui__col--main p { font-size: 16.5px; }
+.qui__col--disc { padding: 0 34px; border-left: 1px solid rgba(196, 160, 255, .12); border-right: 1px solid rgba(196, 160, 255, .12); }
+.discw { display: block; width: 100%; max-width: 330px; margin: 6px auto 18px; overflow: visible; }
+.discw__ring { fill: none; stroke: rgba(196, 160, 255, .14); stroke-width: 1; stroke-dasharray: 2 5; }
+.discw__q { fill: rgba(139, 92, 246, .08); stroke: rgba(196, 160, 255, .25); stroke-width: 1; }
+.discw__q.is-on { fill: url(#discOn); stroke: rgba(255, 200, 250, .6); filter: drop-shadow(0 0 10px rgba(225, 70, 255, .45)); }
+.discw__l { font-family: var(--ff-title); font-size: 24px; text-anchor: middle; fill: rgba(196, 160, 255, .45); }
+.discw__l.is-on { fill: #fff; }
+.discw__n { font-family: var(--ff-sub); font-size: 8.5px; text-anchor: middle; fill: rgba(196, 160, 255, .45); letter-spacing: .06em; }
+.discw__n.is-on { fill: #FFE3FB; }
+.discw__core { fill: rgba(16, 7, 40, .9); stroke: rgba(196, 160, 255, .3); }
+.discw__c { font-family: var(--ff-title); font-size: 17px; text-anchor: middle; fill: #fff; letter-spacing: .06em; }
+.discw__cs { font-family: var(--ff-sub); font-size: 7.5px; text-anchor: middle; fill: var(--text-body); letter-spacing: .12em; text-transform: uppercase; }
+.qui__disctxt p { font-size: 15.5px; }
+.qui__discintro { font-size: 13.5px !important; color: var(--text-muted); }
+.cecr { margin-bottom: 12px; }
+.cecr__top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.cecr__top b { font-size: 15.5px; font-weight: 600; }
+.cecr__top span { font-family: var(--ff-title); font-size: 18px; color: var(--violet-300); letter-spacing: .04em; }
+.cecr__bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.cecr__bar i { height: 7px; border-radius: 4px; background: rgba(139, 92, 246, .16); }
+.cecr__bar i.is-on { background: linear-gradient(90deg, #8B5CF6, #E146FF); box-shadow: 0 0 10px rgba(225, 70, 255, .35); }
+.cecr__bar.is-self i { background: none; border: 1px dashed rgba(196, 160, 255, .35); }
+.cecr__scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin: -2px 0 22px; }
+.cecr__scale span { font-size: 10.5px; text-align: center; color: var(--text-muted); letter-spacing: .06em; }
+.inds { display: grid; gap: 10px; margin-bottom: 14px; }
+.ind { display: flex; align-items: center; gap: 14px; }
+.ind__ring, .ind__badge { width: 56px; height: 56px; flex: none; }
+.ind__track { fill: none; stroke: rgba(139, 92, 246, .18); stroke-width: 5; }
+.ind__val { fill: none; stroke: #E146FF; stroke-width: 5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 30px 30px; filter: drop-shadow(0 0 4px rgba(225, 70, 255, .6)); }
+.ind__badge path { fill: rgba(225, 70, 255, .18); stroke: #FF9BE6; stroke-width: 1.6; stroke-linejoin: round; }
+.ind__txt b { display: block; font-family: var(--ff-title); font-weight: 400; font-size: 26px; line-height: 1; letter-spacing: .03em; color: #fff; }
+.ind__txt span { display: block; font-size: 13.5px; color: var(--text-body); }
+.ind__txt small { font-size: 11.5px; color: var(--text-muted); }
+.tags--tools { margin-bottom: 22px; }
+.is-moving .qui__ecg-pulse { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .qui__ecg-pulse { animation: none !important; } }
+.sheet__node .qui__stats { grid-template-columns: 1fr; }
+.sheet__node .qui__ecg { width: 100%; margin: 0 0 14px; }
+.sheet__node .qui__lead { font-size: 20px; }
+.print .qui__ecg-pulse { display: none; }
+/* Version imprimable : fond blanc partout, sans animation */
+.print .panel, .print .fiche, .print .skill__card, .print .step, .print .proof { background: #fff !important; border: 1px solid var(--line) !important; box-shadow: none !important; }
+.print .fiche__lead .rub { background: #F4EEFF !important; }
+.print .fn { animation: none !important; transform: none !important; }
+.print .qstat b, .print .zlabel__title { -webkit-text-fill-color: #6D35E8; color: #6D35E8; background: none; }
+.print .discw__q.is-on { filter: none; }
+.print .discw__core { fill: #fff; }
+.print .discw__c { fill: #1A0B3D; }
+.print .qui__ecg-base { stroke: rgba(109, 53, 232, .35); }
+.print .ind__txt b, .print .cecr__top b, .print .fiche__lead .rub__h, .print .fiche__lead .rub strong { color: var(--text); }
+.print .discw__l.is-on { fill: #fff; }
+.print .discw__l, .print .discw__n { fill: rgba(26, 11, 61, .45); }
 
 /* ---------------------------------------------------------------- */
 /* MOBILE                                                           */
