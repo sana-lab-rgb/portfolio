@@ -243,6 +243,11 @@
     });
     return { ret: ret, disc: disc };
   }
+  // Courbe douce entre deux points (pour des liaisons organiques plutôt que des traits droits)
+  function qcurve(ax, ay, bx, by, bend) {
+    var dx = bx - ax, dy = by - ay, mx = (ax + bx) / 2 - dy * bend, my = (ay + by) / 2 + dx * bend;
+    return 'M' + ax.toFixed(2) + ' ' + ay.toFixed(2) + ' Q' + mx.toFixed(2) + ' ' + my.toFixed(2) + ' ' + bx.toFixed(2) + ' ' + by.toFixed(2);
+  }
   function pol(a, r) { var t = a * Math.PI / 180; return [50 + r * Math.cos(t), 50 + r * Math.sin(t)]; }
 
   function renderConstellation(fam) {
@@ -251,20 +256,20 @@
     var lines = '', items = '';
     fam.competences.forEach(function (id, i) {
       var p = pol(L.ret[i], RR);
-      lines += '<line x1="50" y1="50" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '" class="cl-main"/>';
+      lines += '<path d="' + qcurve(50, 50, p[0], p[1], i % 2 ? 0.18 : -0.18) + '" class="cl-main"/>';
       items += '<div class="slot slot--skill" data-slot="skill-' + id + '" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"></div>';
     });
     fam.autres.forEach(function (o, i) {
       var a = L.disc[i];
       var p = pol(a, RD), pin = pol(a, 13);
-      lines += '<line x1="' + pin[0].toFixed(2) + '" y1="' + pin[1].toFixed(2) + '" x2="' + p[0].toFixed(2) + '" y2="' + p[1].toFixed(2) + '" class="cl-minor"/>';
+      lines += '<path d="' + qcurve(pin[0], pin[1], p[0], p[1], i % 2 ? 0.22 : -0.22) + '" class="cl-minor"/>';
       items += '<div class="minor" style="left:' + p[0].toFixed(2) + '%;top:' + p[1].toFixed(2) + '%"><i></i><b>' + esc(o.nom) + '</b><span>' + esc(o.mention) + '</span>' +
         (BROUILLON && o.piste ? '<em class="minor__piste">' + esc(o.piste) + '</em>' : '') + '</div>';
     });
     // liens entre compétences approfondies (anneau)
     for (var i = 0; i < fam.competences.length; i++) {
       var a = pol(L.ret[i], RR), b = pol(L.ret[(i + 1) % fam.competences.length], RR);
-      lines += '<line x1="' + a[0].toFixed(2) + '" y1="' + a[1].toFixed(2) + '" x2="' + b[0].toFixed(2) + '" y2="' + b[1].toFixed(2) + '" class="cl-ring"/>';
+      lines += '<path d="' + qcurve(a[0], a[1], b[0], b[1], -0.2) + '" class="cl-ring"/>';
     }
     return '<div class="const fam-' + f + '">' +
       '<svg class="const__svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><circle cx="50" cy="50" r="' + RR + '" class="cl-orbit"/><circle cx="50" cy="50" r="' + RD + '" class="cl-orbit cl-orbit--outer"/>' + lines + '</svg>' +
@@ -496,7 +501,7 @@
 
   var KIND = {
     core: { outR: [1.25, 2.1], maxS: 1.2 },
-    label: { outR: [0.46, 0.66] },
+    label: { outR: [0.28, 0.4] },
     panel: { inS: [0.3, 0.48], outR: [1.5, 2.4], maxS: 1.25, minS: 0.78 },
     step: { inS: [0.15, 0.25], outR: [1.3, 2.1], maxS: 1.8 },
     'const': { inS: [0.26, 0.4], outR: [0.85, 1.2], maxS: 1.5 },
@@ -680,79 +685,106 @@
     buildMinimap();
   }
 
-  /* ---------- Pistes de circuit et halos (SVG en coordonnées du monde) ---------- */
-  // Piste à angles de 0, 45 et 90 degrés entre deux points, décalée de off unités
-  function circuitPath(ax, ay, bx, by, off) {
-    var dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy);
-    var nx = -dy / L * off, ny = dx / L * off;
-    ax += nx; ay += ny; bx += nx; by += ny; dx = bx - ax; dy = by - ay;
-    var sx = dx < 0 ? -1 : 1, sy = dy < 0 ? -1 : 1, adx = Math.abs(dx), ady = Math.abs(dy), p1, p2;
-    if (adx > ady) {
-      var h = (adx - ady) / 2;
-      p1 = [ax + sx * h, ay]; p2 = [bx - sx * h, by];
-    } else {
-      var v = (ady - adx) / 2;
-      p1 = [ax, ay + sy * v]; p2 = [bx, by - sy * v];
-    }
+  /* ---------- Univers : sphères translucides et connexions organiques (SVG du monde) ---------- */
+  // Courbe organique (Bézier) entre deux points, bombée vers l'extérieur de l'univers
+  function organicCurve(ax, ay, bx, by, bend) {
+    var dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+    var nx = -uy, ny = ux, mx = (ax + bx) / 2, my = (ay + by) / 2;
+    if (nx * mx + ny * my < 0) { nx = -nx; ny = -ny; }
+    var c1x = ax + ux * L * 0.33 + nx * L * bend, c1y = ay + uy * L * 0.33 + ny * L * bend;
+    var c2x = bx - ux * L * 0.33 + nx * L * bend, c2y = by - uy * L * 0.33 + ny * L * bend;
+    var f = function (v) { return v.toFixed(1); };
     return {
-      d: 'M' + ax.toFixed(1) + ' ' + ay.toFixed(1) + ' L' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' L' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1) + ' L' + bx.toFixed(1) + ' ' + by.toFixed(1),
-      pts: [p1, p2]
+      d: 'M' + f(ax) + ' ' + f(ay) + ' C' + f(c1x) + ' ' + f(c1y) + ' ' + f(c2x) + ' ' + f(c2y) + ' ' + f(bx) + ' ' + f(by),
+      seg: ' C' + f(c1x) + ' ' + f(c1y) + ' ' + f(c2x) + ' ' + f(c2y) + ' ' + f(bx) + ' ' + f(by),
+      at: function (t) {
+        var u = 1 - t;
+        return [u * u * u * ax + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t * t * t * bx,
+                u * u * u * ay + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t * t * t * by];
+      }
     };
   }
+  function sphere(c, cls, idAttr) {
+    var r = c.r, x = c.x, y = c.y;
+    return '<g class="' + cls + '"' + (idAttr || '') + ' style="transform-origin:' + x + 'px ' + y + 'px">' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 1.22) + '" fill="url(#sphGlow)"/>' +
+      '<circle class="sph__body" cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#sphBody)"/>' +
+      '<ellipse class="sph__lat" cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r * 0.3) + '"/>' +
+      '<ellipse class="sph__lat sph__lat--2" cx="' + x + '" cy="' + y + '" rx="' + (r * 0.32) + '" ry="' + r + '"/>' +
+      '<circle class="sph__rim" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
+      '<ellipse cx="' + (x - r * 0.34) + '" cy="' + (y - r * 0.4) + '" rx="' + (r * 0.36) + '" ry="' + (r * 0.17) + '" fill="url(#sphSpec)" transform="rotate(-32 ' + (x - r * 0.34) + ' ' + (y - r * 0.4) + ')"/>' +
+      '<circle class="zone__pulse" cx="' + x + '" cy="' + y + '" r="' + r + '"/></g>';
+  }
   function buildSvg(ZR) {
-    var s = '<defs><radialGradient id="zg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E146FF" stop-opacity=".10"/><stop offset="45%" stop-color="#6D35E8" stop-opacity=".10"/><stop offset="100%" stop-color="#6D35E8" stop-opacity="0"/></radialGradient>' +
+    var s = '<defs>' +
+      '<radialGradient id="sphBody" cx="38%" cy="32%" r="72%">' +
+        '<stop offset="0%" stop-color="#E9DBFF" stop-opacity=".16"/><stop offset="38%" stop-color="#8B5CF6" stop-opacity=".12"/>' +
+        '<stop offset="78%" stop-color="#2A1066" stop-opacity=".34"/><stop offset="100%" stop-color="#E146FF" stop-opacity=".38"/></radialGradient>' +
+      '<radialGradient id="sphGlow"><stop offset="70%" stop-color="#8B5CF6" stop-opacity=".16"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="sphSpec"><stop offset="0%" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="nucBody" cx="50%" cy="46%" r="60%">' +
+        '<stop offset="0%" stop-color="#140834" stop-opacity=".72"/><stop offset="62%" stop-color="#2A1066" stop-opacity=".42"/>' +
+        '<stop offset="92%" stop-color="#E146FF" stop-opacity=".22"/><stop offset="100%" stop-color="#E146FF" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="nucHalo"><stop offset="55%" stop-color="#E146FF" stop-opacity=".12"/><stop offset="100%" stop-color="#6D35E8" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="dotglow"><stop offset="0%" stop-color="#E146FF" stop-opacity=".55"/><stop offset="100%" stop-color="#E146FF" stop-opacity="0"/></radialGradient>' +
-      '<radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E146FF" stop-opacity=".16"/><stop offset="55%" stop-color="#6D35E8" stop-opacity=".10"/><stop offset="100%" stop-color="#6D35E8" stop-opacity="0"/></radialGradient></defs>';
-    // halo derrière le noyau, entouré d'un anneau de circuits
-    s += '<circle cx="0" cy="0" r="1150" fill="url(#cg)"/>';
-    s += '<ellipse class="core-ring" cx="0" cy="0" rx="780" ry="590"/><ellipse class="core-ring" cx="0" cy="0" rx="830" ry="635"/>';
-    for (var a = 0; a < 360; a += 30) {
-      var t = a * Math.PI / 180, px = 780 * Math.cos(t), py = 590 * Math.sin(t), qx = 830 * Math.cos(t), qy = 635 * Math.sin(t);
-      s += '<line class="circuit" x1="' + px.toFixed(1) + '" y1="' + py.toFixed(1) + '" x2="' + qx.toFixed(1) + '" y2="' + qy.toFixed(1) + '"/>' +
-        '<circle class="circuit-node' + (a === 300 ? ' circuit-node--hot' : '') + '" cx="' + qx.toFixed(1) + '" cy="' + qy.toFixed(1) + '" r="7"/>';
-    }
-    var n = zoneCircles.length, d = '', nodesSvg = '';
-    zoneCircles.forEach(function (c) {
+      '</defs>';
+
+    var n = zoneCircles.length;
+    // Dendrites : du noyau vers chaque sphère, courbes fines et irrégulières
+    zoneCircles.forEach(function (c, i) {
       var L = Math.hypot(c.x, c.y), ux = c.x / L, uy = c.y / L;
-      s += '<line class="spoke" x1="' + (ux * 830).toFixed(1) + '" y1="' + (uy * 635).toFixed(1) + '" x2="' + (c.x - ux * c.r).toFixed(1) + '" y2="' + (c.y - uy * c.r).toFixed(1) + '"/>';
+      var a = organicCurve(ux * 760, uy * 600, c.x - ux * c.r, c.y - uy * c.r, (i % 2 ? 0.07 : -0.07));
+      var b = organicCurve(ux * 760, uy * 600, c.x - ux * c.r, c.y - uy * c.r, (i % 2 ? -0.04 : 0.05));
+      s += '<path class="dendrite" d="' + a.d + '"/><path class="dendrite dendrite--thin" d="' + b.d + '"/>';
     });
-    var traces = [];
+
+    // Axones entre sphères voisines : trois brins entrelacés + synapses lumineuses
+    var curves = [], strands = '', syn = '';
     zoneCircles.forEach(function (c, i) {
       var nx = zoneCircles[(i + 1) % n];
       var dx = nx.x - c.x, dy = nx.y - c.y, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
-      var tr = circuitPath(c.x + ux * c.r, c.y + uy * c.r, nx.x - ux * nx.r, nx.y - uy * nx.r, 0);
-      var tr2 = circuitPath(c.x + ux * c.r, c.y + uy * c.r, nx.x - ux * nx.r, nx.y - uy * nx.r, 26);
-      traces.push(tr);
-      d += tr.d + ' ' + tr2.d + ' ';
-      tr.pts.concat(tr2.pts).forEach(function (p, k) {
-        nodesSvg += '<circle class="circuit-node' + (i === 2 && k === 1 ? ' circuit-node--hot' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="8"/>';
+      var ax = c.x + ux * c.r, ay = c.y + uy * c.r, bx = nx.x - ux * nx.r, by = nx.y - uy * nx.r;
+      var main = organicCurve(ax, ay, bx, by, 0.16);
+      curves.push(main);
+      strands += '<path class="axon axon--glow" d="' + main.d + '"/><path class="axon" d="' + main.d + '"/>' +
+        '<path class="axon axon--thin" d="' + organicCurve(ax, ay, bx, by, 0.10).d + '"/>' +
+        '<path class="axon axon--faint" d="' + organicCurve(ax, ay, bx, by, 0.23).d + '"/>';
+      [0.22, 0.5, 0.78].forEach(function (t, k) {
+        var p = main.at(t);
+        syn += '<circle class="synapse' + (k === 1 ? ' synapse--hot' : '') + '" cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (k === 1 ? 11 : 7) + '"/>';
       });
     });
-    s += '<path class="circuit circuit--glow" d="' + d + '"/><path class="circuit" d="' + d + '"/>' + nodesSvg;
-    zoneCircles.forEach(function (c) {
-      s += '<g class="zone" data-zone="' + c.id + '"><circle class="zone__fill" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '" fill="url(#zg)"/>' +
-        '<circle class="zone__ring" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/>' +
-        '<circle class="zone__ring2" cx="' + c.x + '" cy="' + c.y + '" r="' + (c.r + 26) + '"/>' +
-        '<circle class="zone__pulse" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/></g>';
+    s += strands + syn;
+
+    // Noyau : sphère centrale avec membranes en orbite lente
+    s += '<circle cx="0" cy="0" r="1180" fill="url(#nucHalo)"/>' +
+      '<circle class="nuc__body" cx="0" cy="0" r="860" fill="url(#nucBody)"/>' +
+      '<g class="nuc__orbit"><ellipse class="nuc__membrane" cx="0" cy="0" rx="900" ry="700"/></g>' +
+      '<g class="nuc__orbit nuc__orbit--rev"><ellipse class="nuc__membrane nuc__membrane--2" cx="0" cy="0" rx="960" ry="650"/></g>';
+
+    // Sphères des zones
+    zoneCircles.forEach(function (c, i) {
+      s += sphere(c, 'zone orb orb--' + i, ' data-zone="' + c.id + '"');
     });
-    // Boucle continue dans le sens des aiguilles d'une montre :
-    // piste vers la zone suivante, puis arc le long de son anneau jusqu'à la piste d'après.
+
+    // Influx lumineux en boucle, dans le sens des aiguilles d'une montre :
+    // axone vers la sphère suivante, puis arc le long de sa surface jusqu'à l'axone d'après.
     var loop = '';
-    traces.forEach(function (tr, i) {
-      loop += (i === 0 ? tr.d : tr.d.replace(/^M/, 'L'));
+    curves.forEach(function (cv, i) {
+      loop += (i === 0 ? cv.d : ' L' + cv.d.slice(1).split(' C')[0] + cv.seg);
       var c = zoneCircles[(i + 1) % n], nx2 = zoneCircles[(i + 2) % n];
-      var end = tr.d.trim().split(' L').pop().split(' ').map(Number);
+      var end = cv.at(1);
       var dx2 = nx2.x - c.x, dy2 = nx2.y - c.y, L2 = Math.hypot(dx2, dy2);
       var ex = c.x + dx2 / L2 * c.r, ey = c.y + dy2 / L2 * c.r;
       var a1 = Math.atan2(end[1] - c.y, end[0] - c.x), a2 = Math.atan2(ey - c.y, ex - c.x);
       var delta = ((a2 - a1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); // > 0 = sens horaire à l'écran
-      loop += ' A' + c.r + ' ' + c.r + ' 0 ' + (delta > Math.PI ? 1 : 0) + ' 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' ';
+      loop += ' A' + c.r + ' ' + c.r + ' 0 ' + (delta > Math.PI ? 1 : 0) + ' 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
     });
-    s += '<path id="loop-path" class="loop-path" d="' + loop + 'Z"/>';
+    s += '<path id="loop-path" class="loop-path" d="' + loop + ' Z"/>';
     if (!REDUCED) {
       for (var k = 0; k < 4; k++) {
-        s += '<circle class="loop-dot" r="34"><animateMotion dur="26s" repeatCount="indefinite" begin="' + (-k * 6.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>' +
-          '<circle class="loop-dot loop-dot--core" r="13"><animateMotion dur="26s" repeatCount="indefinite" begin="' + (-k * 6.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>';
+        s += '<circle class="loop-dot" r="34"><animateMotion dur="30s" repeatCount="indefinite" begin="' + (-k * 7.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>' +
+          '<circle class="loop-dot loop-dot--core" r="12"><animateMotion dur="30s" repeatCount="indefinite" begin="' + (-k * 7.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>';
       }
     }
     svg.innerHTML = s;
@@ -779,6 +811,21 @@
     mmView = document.getElementById('mm-view');
   }
 
+  /* ---------- Mode « en mouvement » ----------
+     Pendant un vol ou un zoom à la molette, les cartes sont mises à l'échelle comme des images
+     (très rapide) ; dès que la caméra s'arrête, elles sont redessinées nettes. */
+  var moving = false, movingTimer = null;
+  function setMoving(on, delay) {
+    clearTimeout(movingTimer);
+    if (on) {
+      if (!moving) { moving = true; document.body.classList.add('is-moving'); }
+      if (delay) movingTimer = setTimeout(function () { setMoving(false); }, delay);
+    } else if (moving) {
+      moving = false; document.body.classList.remove('is-moving');
+      requestRender();
+    }
+  }
+
   /* ---------- Rendu d'une image ---------- */
   var needs = false;
   function requestRender() { if (!needs) { needs = true; requestAnimationFrame(render); } }
@@ -802,23 +849,15 @@
       n.el.style.opacity = o > 0.995 ? '1' : o.toFixed(3);
       n.el.style.pointerEvents = o < 0.4 ? 'none' : '';
       n.el.style.transform = 'translate(' + (sx - sw / 2).toFixed(2) + 'px,' + (sy - sh / 2).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
-      n.el.style.setProperty('--s', sn.toFixed(3));
+      // Pendant un mouvement, on ne recalcule les styles internes que si l'échelle a vraiment changé
+      if (!moving || !n.lastS || Math.abs(sn - n.lastS) / n.lastS > 0.06) { n.el.style.setProperty('--s', sn.toFixed(3)); n.lastS = sn; }
       if (!n.revealed && sn > 0.55 && o > 0.6) { n.revealed = true; n.el.classList.add('revealed'); }
     }
     // SVG du monde
     var ww = vw / z, wh = vh / z;
     svg.setAttribute('viewBox', (cam.cx - ww / 2) + ' ' + (cam.cy - wh / 2) + ' ' + ww + ' ' + wh);
-    // grille de fond
-    var step = 100 * z;
-    if (!(step > 1e-9) || !isFinite(step)) step = 50;
-    while (step < 26) step *= 4;
-    while (step > 104) step /= 4;
-    var t = Math.log(step / 26) / Math.log(4);
-    var ox = vw / 2 - cam.cx * z, oy = vh / 2 - cam.cy * z;
-    var m1 = function (v, st) { return ((v % st) + st) % st; };
-    gridEl.style.backgroundSize = step + 'px ' + step + 'px, ' + step + 'px ' + step + 'px, ' + (step * 4) + 'px ' + (step * 4) + 'px, ' + (step * 4) + 'px ' + (step * 4) + 'px';
-    gridEl.style.backgroundPosition = m1(ox, step) + 'px ' + m1(oy, step) + 'px, ' + m1(ox, step) + 'px ' + m1(oy, step) + 'px, ' + m1(ox, step * 4) + 'px ' + m1(oy, step * 4) + 'px, ' + m1(ox, step * 4) + 'px ' + m1(oy, step * 4) + 'px';
-    gridEl.style.setProperty('--ga', (0.025 + 0.045 * t).toFixed(3));
+    // (l'ancienne grille de fond, redessinée à chaque image, a été retirée : le fond en
+    //  particules donne la profondeur, et le grain + le vignettage restent figés)
     // mini-carte
     if (mmView) {
       var x0 = (cam.cx - ww / 2) * mmK + mmOx, y0 = (cam.cy - wh / 2) * mmK + mmOy;
@@ -830,7 +869,12 @@
     }
     var zr = cam.z / fitFor('overview').z;
     document.body.classList.toggle('at-overview', zr < 1.6);
-    svg.style.opacity = (1 - 0.75 * ramp(zr, 2.5, 6)).toFixed(3);
+    // L'univers vectoriel s'efface quand on plonge dans les détails (il coûterait cher à redessiner
+    // en très grand) ; le fond en particules prend alors le relais pour garder la profondeur.
+    var so = 1 - ramp(zr, 2.0, 3.0);
+    svg.style.opacity = so > 0.98 ? '' : so.toFixed(3);
+    svg.style.display = so < 0.06 ? 'none' : '';
+    svg.classList.toggle('is-calm', zr > 1.6);
   }
 
   /* ---------- Caméra ---------- */
@@ -853,7 +897,7 @@
   }
 
   var anim = null;
-  function cancelAnim() { if (anim) { cancelAnimationFrame(anim.raf); anim = null; } }
+  function cancelAnim() { if (anim) { cancelAnimationFrame(anim.raf); anim = null; setMoving(true, 220); } }
   // Interpolation de zoom fluide (van Wijk et Nuij), comme d3.interpolateZoom
   function interpZoom(p0, p1) {
     var rho = Math.SQRT2, rho2 = 2, rho4 = 4;
@@ -890,12 +934,13 @@
     var dur = clamp(650 + f.S * 260, 800, 1350);
     var t0 = performance.now();
     anim = {};
+    setMoving(true);
     (function step(now) {
       var t = clamp((now - t0) / dur, 0, 1), p = f(ease(t));
       cam.cx = p[0]; cam.cy = p[1]; cam.z = vw / p[2];
       render();
       if (t < 1) anim.raf = requestAnimationFrame(step);
-      else { anim = null; if (done) done(); }
+      else { anim = null; setMoving(false); if (done) done(); }
     })(t0);
   }
 
@@ -1033,6 +1078,7 @@
     cam.z = nz;
     cam.cx = p.x - (sx - vw / 2) / nz;
     cam.cy = p.y - (sy - vh / 2) / nz;
+    setMoving(true, 220);
     requestRender();
     scheduleDetect();
     dismissIntro();
@@ -1101,6 +1147,7 @@
         cam.z = clamp(pinch.z * d / pinch.d, ov * 0.5, 600);
         cam.cx = pinch.w.x - (m.x - vw / 2) / cam.z;
         cam.cy = pinch.w.y - (m.y - vh / 2) / cam.z;
+        setMoving(true, 220);
         requestRender();
         return;
       }
@@ -1112,6 +1159,7 @@
         }
         if (drag.moved) {
           cam.cx = drag.cx - dx / cam.z; cam.cy = drag.cy - dy / cam.z;
+          setMoving(true, 220);
           requestRender();
         }
       }
@@ -1223,129 +1271,202 @@
   }
 
   /* ================================================================
-     5 bis. FOND ANIMÉ : hélices d'ADN, tracés cardiaques, réseau de neurones
-     Dessiné sur un canvas fixe, derrière tout le reste, à faible opacité.
+     5 bis. FOND VIVANT ANCRÉ DANS L'ESPACE
+     Le décor appartient au monde : il se déplace et se zoome avec la caméra,
+     en plusieurs plans de profondeur (parallaxe).
+     - une nébuleuse lointaine, dessinée une seule fois ;
+     - des particules réparties en plans, générées à l'infini : plus on zoome,
+       plus des particules fines apparaissent ;
+     - des éléments biomédicaux discrets placés dans l'univers : hélices d'ADN,
+       tracés cardiaques, grappes de neurones avec influx.
      ================================================================ */
   function startBackground() {
     var cv = document.getElementById('bg-anim');
     if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, neurons = [], signals = [], last = 0;
+    var ctx = cv.getContext('2d'), W = 0, H = 0;
     var VIOLET = '183, 156, 255', PINK = '225, 70, 255', SOFT = '255, 122, 217';
+    var last = 0, lastCam = '';
 
-    function resize() {
-      dpr = 1; // le fond est flou et discret : la pleine résolution n'apporte rien et coûte cher
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round(Math.min(34, Math.max(14, W * H / 42000)));
-      neurons = [];
-      for (var i = 0; i < count; i++) {
-        neurons.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, r: 1.6 + Math.random() * 1.8, glow: 0 });
+    // Sprite de particule lumineuse, dessiné une fois puis réutilisé
+    function makeSprite(rgb) {
+      var c = document.createElement('canvas'); c.width = c.height = 32;
+      var g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.25, 'rgba(' + rgb + ',.55)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+      g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return c;
+    }
+    var spV = makeSprite(VIOLET), spP = makeSprite(PINK), spW = makeSprite('255, 236, 252');
+
+    // Nébuleuse : nuages violets et roses, rendus une fois en petite taille
+    var neb = document.createElement('canvas'); neb.width = 384; neb.height = 288;
+    (function () {
+      var g = neb.getContext('2d'), seed = 7;
+      var rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+      for (var i = 0; i < 26; i++) {
+        var x = rnd() * 384, y = rnd() * 288, r = 40 + rnd() * 110, pink = rnd() < 0.35;
+        var gr = g.createRadialGradient(x, y, 0, x, y, r);
+        gr.addColorStop(0, pink ? 'rgba(225,70,255,.16)' : 'rgba(109,53,232,.22)');
+        gr.addColorStop(1, 'rgba(26,11,61,0)');
+        g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r);
       }
-      signals = [];
+    })();
+
+    // Hachage déterministe : chaque cellule de l'espace a toujours les mêmes particules
+    function hash(a, b, c) {
+      var h = (a * 374761393 + b * 668265263 + c * 2147483647) | 0;
+      h = (h ^ (h >>> 13)) * 1274126177 | 0;
+      return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
     }
 
-    // Hélice d'ADN : deux brins en sinusoïde, barreaux entre eux, profondeur simulée
-    function helix(cx, cy, len, angle, amp, t, alpha) {
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
-      var step = 9, k = 0.045;
-      for (var y = -len / 2; y <= len / 2; y += step) {
-        var ph = y * k + t;
-        var x1 = Math.sin(ph) * amp, x2 = Math.sin(ph + Math.PI) * amp;
-        var d1 = (Math.cos(ph) + 1) / 2, d2 = (Math.cos(ph + Math.PI) + 1) / 2;
-        var fade = 1 - Math.pow(Math.abs(y) / (len / 2), 3);
-        if (Math.round(y / step) % 3 === 0) {
-          ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (alpha * 0.45 * fade).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+    // Éléments biomédicaux posés dans l'univers (coordonnées du monde)
+    var deco = null;
+    function buildDeco() {
+      deco = { helices: [], ecg: [], clusters: [] };
+      var ov = byId.overview, R = Math.max(ov.w, ov.h) * 0.5;
+      for (var i = 0; i < 5; i++) {
+        var a = (-54 + i * 72) * Math.PI / 180;           // entre les sphères, vers l'extérieur
+        deco.helices.push({ x: Math.cos(a) * R * 0.98, y: Math.sin(a) * R * 0.92, len: R * 0.55, ang: a + Math.PI / 2, amp: R * 0.03, ph: i * 1.7 });
+      }
+      deco.helices.push({ x: 0, y: -R * 0.08, len: R * 0.32, ang: 0.2, amp: R * 0.018, ph: 4 });
+      deco.ecg.push({ x: -R * 0.9, y: R * 1.02, w: R * 1.8, amp: R * 0.05, ph: 0 });
+      deco.ecg.push({ x: -R * 0.8, y: -R * 1.08, w: R * 1.6, amp: R * 0.045, ph: 3 });
+      zoneCircles.forEach(function (c, ci) {
+        var nodes = [];
+        for (var k = 0; k < 9; k++) {
+          var a2 = hash(ci, k, 1) * 6.283, d2 = c.r * (1.3 + hash(ci, k, 2) * 0.55);
+          nodes.push([c.x + Math.cos(a2) * d2, c.y + Math.sin(a2) * d2]);
         }
-        ctx.fillStyle = 'rgba(' + PINK + ',' + (alpha * (0.35 + 0.65 * d1) * fade).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(x1, y, 1.2 + 1.8 * d1, 0, 6.283); ctx.fill();
-        ctx.fillStyle = 'rgba(' + VIOLET + ',' + (alpha * (0.35 + 0.65 * d2) * fade).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(x2, y, 1.2 + 1.8 * d2, 0, 6.283); ctx.fill();
-      }
-      ctx.restore();
+        var links = [];
+        nodes.forEach(function (p, a3) {
+          nodes.forEach(function (q, b3) {
+            if (b3 > a3 && Math.hypot(p[0] - q[0], p[1] - q[1]) < c.r * 0.9) links.push([a3, b3, hash(ci, a3, b3)]);
+          });
+        });
+        deco.clusters.push({ nodes: nodes, links: links, r: c.r });
+      });
     }
 
-    // Tracé cardiaque qui défile, avec une tête lumineuse
-    var BEAT = [[0, 0], [0.30, 0], [0.34, -0.12], [0.38, 0], [0.44, 0], [0.47, 0.16], [0.5, -1], [0.53, 0.42], [0.56, 0], [0.64, 0], [0.70, -0.22], [0.76, 0], [1, 0]];
-    function ecg(y, amp, period, speed, t, alpha) {
-      var off = (t * speed) % period;
-      ctx.lineWidth = 1.2; ctx.lineJoin = 'round';
-      ctx.strokeStyle = 'rgba(' + SOFT + ',' + alpha.toFixed(3) + ')';
-      ctx.beginPath();
-      for (var x0 = -period + off; x0 < W + period; x0 += period) {
-        BEAT.forEach(function (p, i) {
-          var x = x0 + p[0] * period, yy = y + p[1] * amp;
-          if (x0 === -period + off && i === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
-        });
-      }
-      ctx.stroke();
-      // tête lumineuse
-      var hx = (t * speed * 1.6) % (W + 200) - 100;
-      var g = ctx.createRadialGradient(hx, y, 0, hx, y, 60);
-      g.addColorStop(0, 'rgba(' + PINK + ',' + (alpha * 1.6).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + PINK + ',0)');
-      ctx.fillStyle = g; ctx.fillRect(hx - 60, y - 60, 120, 120);
+    // Le fond est fait de lueurs douces : on le dessine à 60 % de la résolution, le navigateur l'agrandit
+    var RES = 0.6;
+    function resize() {
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * RES); cv.height = Math.round(H * RES);
+      ctx.setTransform(RES, 0, 0, RES, 0, 0);
     }
 
     function frame(now) {
-      // 24 images par seconde suffisent pour un décor lent ; on laisse le reste au zoom
-      if (!REDUCED && now - last < 41) { requestAnimationFrame(frame); return; }
-      var t = now / 1000, dt = Math.min(0.08, (now - last) / 1000 || 0); last = now;
+      requestAnimationFrame(frame);
+      var camKey = cam.cx.toFixed(2) + ',' + cam.cy.toFixed(2) + ',' + cam.z.toFixed(5);
+      var moving = camKey !== lastCam;
+      // Pendant un déplacement : à chaque image. À l'arrêt : 20 images par seconde suffisent pour un décor lent.
+      if (!moving && now - last < 50) return;
+      if (REDUCED && !moving && last) return;
+      last = now; lastCam = camKey;
+      var t = now / 1000;
       ctx.clearRect(0, 0, W, H);
+      if (!byId.overview || byId.overview.w <= 1) return;
+      if (!deco) buildDeco();
+      var zOv = fitFor('overview').z, F = cam.z / zOv;
 
-      // Neurones : connexions entre voisins, influx qui voyagent d'un neurone à l'autre
-      var maxD = Math.min(190, Math.max(130, W / 9));
-      neurons.forEach(function (n) {
-        n.x += n.vx * dt; n.y += n.vy * dt;
-        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20;
-        if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
-        n.glow = Math.max(0, n.glow - dt * 0.8);
-      });
-      ctx.lineWidth = 1;
-      for (var i = 0; i < neurons.length; i++) {
-        for (var j = i + 1; j < neurons.length; j++) {
-          var a = neurons[i], b = neurons[j], dx = a.x - b.x, dy = a.y - b.y, dd = Math.sqrt(dx * dx + dy * dy);
-          if (dd < maxD) {
-            ctx.strokeStyle = 'rgba(' + VIOLET + ',' + ((1 - dd / maxD) * 0.13).toFixed(3) + ')';
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      // Projection d'un plan de profondeur f (0 = infiniment loin, 1 = ancré au monde)
+      function layerZ(f) { return zOv * Math.pow(F, f); }
+      function proj(f, wx, wy, zf) { return [W / 2 + (wx - cam.cx * f) * zf, H / 2 + (wy - cam.cy * f) * zf]; }
+
+      // 1. Nébuleuse lointaine
+      var zn = layerZ(0.12), ov = byId.overview;
+      var nw = ov.w * 2.6 * zn, nh = ov.h * 2.6 * zn, p0 = proj(0.12, -ov.w * 1.3, -ov.h * 1.3, zn);
+      ctx.globalAlpha = 0.9; ctx.drawImage(neb, p0[0], p0[1], nw, nh); ctx.globalAlpha = 1;
+
+      // 2. Particules en plans de profondeur, générées à l'infini
+      [[0.3, spV, 1.5, 0.5, 2], [0.6, spP, 2.1, 0.45, 1], [1, spW, 1.7, 0.55, 2]].forEach(function (L, li) {
+        var f = L[0], zf = layerZ(f), sprite = L[1], size = L[2], amax = L[3], per = L[4];
+        var lv = Math.log2(900 * zf / 320), base = Math.floor(lv), frac = lv - base;
+        [base, base + 1].forEach(function (lev, k) {
+          var a = (k === 0 ? 1 - frac : frac) * amax;
+          if (a < 0.02) return;
+          var S = 900 / Math.pow(2, lev);
+          var x0 = cam.cx * f - W / 2 / zf, x1 = cam.cx * f + W / 2 / zf, y0 = cam.cy * f - H / 2 / zf, y1 = cam.cy * f + H / 2 / zf;
+          for (var gx = Math.floor(x0 / S); gx <= Math.floor(x1 / S); gx++) {
+            for (var gy = Math.floor(y0 / S); gy <= Math.floor(y1 / S); gy++) {
+              for (var m = 0; m < per; m++) {
+                var h1 = hash(gx, gy, lev * 7 + m + li * 101), h2 = hash(gy, gx, lev * 13 + m + li * 57);
+                var wx = (gx + h1) * S + Math.sin(t * 0.25 + h2 * 9) * S * 0.04;
+                var wy = (gy + h2) * S + Math.cos(t * 0.21 + h1 * 9) * S * 0.04;
+                var sx = W / 2 + (wx - cam.cx * f) * zf, sy = H / 2 + (wy - cam.cy * f) * zf;
+                var tw = 0.55 + 0.45 * Math.sin(t * (0.8 + h1) + h2 * 20);
+                var rs = size * (0.7 + h1 * 0.9) * 4;
+                ctx.globalAlpha = a * tw;
+                ctx.drawImage(sprite, sx - rs, sy - rs, 2 * rs, 2 * rs);
+              }
+            }
           }
-        }
-      }
-      if (!REDUCED && Math.random() < dt * 1.2 && neurons.length > 1) {
-        var from = neurons[Math.floor(Math.random() * neurons.length)], best = null, bd = 1e9;
-        neurons.forEach(function (m) { var d0 = Math.hypot(m.x - from.x, m.y - from.y); if (m !== from && d0 < maxD && d0 < bd) { bd = d0; best = m; } });
-        if (best) { signals.push({ a: from, b: best, p: 0 }); from.glow = 1; }
-      }
-      signals = signals.filter(function (s) {
-        s.p += dt * 0.9;
-        if (s.p >= 1) { s.b.glow = 1; return false; }
-        var x = s.a.x + (s.b.x - s.a.x) * s.p, y = s.a.y + (s.b.y - s.a.y) * s.p;
-        ctx.fillStyle = 'rgba(' + SOFT + ',0.7)';
-        ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill();
-        return true;
+        });
       });
-      neurons.forEach(function (n) {
-        if (n.glow > 0) {
-          var g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 16);
-          g.addColorStop(0, 'rgba(' + PINK + ',' + (0.35 * n.glow).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + PINK + ',0)');
-          ctx.fillStyle = g; ctx.fillRect(n.x - 16, n.y - 16, 32, 32);
+      ctx.globalAlpha = 1;
+
+      // 3. Éléments biomédicaux ancrés dans le monde (plan f = 1)
+      var z = cam.z;
+      function w2s(wx, wy) { return [W / 2 + (wx - cam.cx) * z, H / 2 + (wy - cam.cy) * z]; }
+      function sizeAlpha(px) { return Math.min(1, px / 120) * (1 - Math.min(1, Math.max(0, (px - W * 2.5) / (W * 3)))); }
+
+      deco.helices.forEach(function (hx) {
+        var len = hx.len * z, amp = hx.amp * z, c = w2s(hx.x, hx.y);
+        var al = sizeAlpha(len) * 0.5;
+        if (al < 0.02 || c[0] < -len || c[0] > W + len || c[1] < -len || c[1] > H + len) return;
+        ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(hx.ang);
+        var step = Math.max(6, len / 70), k = 6.283 * 3.2 / len, ph0 = t * 0.9 + hx.ph;
+        for (var y = -len / 2; y <= len / 2; y += step) {
+          var ph = y * k + ph0, x1 = Math.sin(ph) * amp, x2 = -x1;
+          var d1 = (Math.cos(ph) + 1) / 2, fade = 1 - Math.pow(Math.abs(y) / (len / 2), 3);
+          if (Math.round(y / step) % 3 === 0) {
+            ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (al * 0.5 * fade).toFixed(3) + ')'; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+          }
+          var r1 = Math.max(1.2, amp * 0.07) * (0.6 + 0.8 * d1), r2 = Math.max(1.2, amp * 0.07) * (1.4 - 0.8 * d1);
+          ctx.globalAlpha = al * fade * (0.45 + 0.55 * d1); ctx.drawImage(spP, x1 - r1 * 2, y - r1 * 2, r1 * 4, r1 * 4);
+          ctx.globalAlpha = al * fade * (1 - 0.55 * d1); ctx.drawImage(spV, x2 - r2 * 2, y - r2 * 2, r2 * 4, r2 * 4);
         }
-        ctx.fillStyle = 'rgba(' + VIOLET + ',' + (0.32 + 0.5 * n.glow).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill();
+        ctx.restore(); ctx.globalAlpha = 1;
       });
 
-      // Hélices d'ADN sur les bords, qui tournent lentement
-      var small = W < 760;
-      helix(W * 0.06, H * 0.5, H * 0.9, 0.08, small ? 14 : 24, t * 0.9, 0.42);
-      helix(W * 0.94, H * 0.45, H * 0.85, -0.1, small ? 14 : 24, -t * 0.8 + 1.5, 0.42);
-      if (!small) helix(W * 0.5, H * 0.93, W * 0.42, Math.PI / 2, 16, t * 0.7 + 3, 0.22);
+      var BEAT = [[0, 0], [0.3, 0], [0.34, -0.12], [0.38, 0], [0.44, 0], [0.47, 0.16], [0.5, -1], [0.53, 0.42], [0.56, 0], [0.64, 0], [0.7, -0.22], [0.76, 0], [1, 0]];
+      deco.ecg.forEach(function (e) {
+        var p = w2s(e.x, e.y), w = e.w * z, amp = e.amp * z, al = sizeAlpha(w) * 0.32;
+        if (al < 0.02 || p[1] < -amp * 2 || p[1] > H + amp * 2 || p[0] > W || p[0] + w < 0) return;
+        var period = w / 5;
+        ctx.lineWidth = 1.2; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(' + SOFT + ',' + al.toFixed(3) + ')';
+        ctx.beginPath();
+        for (var i = 0; i < 5; i++) BEAT.forEach(function (b, j) {
+          var x = p[0] + (i + b[0]) * period, y = p[1] + b[1] * amp;
+          if (i === 0 && j === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        var hx2 = p[0] + ((t * 0.12 + e.ph) % 1) * w;
+        ctx.globalAlpha = al * 2.2; ctx.drawImage(spP, hx2 - 30, p[1] - 30, 60, 60); ctx.globalAlpha = 1;
+      });
 
-      // Rythme cardiaque en haut et en bas de l'écran
-      ecg(H * 0.16, small ? 16 : 26, small ? 170 : 260, 38, t, 0.10);
-      ecg(H * 0.84, small ? 14 : 22, small ? 150 : 220, 30, t + 7, 0.08);
-
-      if (!REDUCED) requestAnimationFrame(frame);
+      deco.clusters.forEach(function (cl) {
+        var al = sizeAlpha(cl.r * 2 * z) * 0.75;
+        if (al < 0.02) return;
+        var pts = cl.nodes.map(function (q) { return w2s(q[0], q[1]); });
+        ctx.lineWidth = 1;
+        cl.links.forEach(function (l) {
+          var a = pts[l[0]], b = pts[l[1]];
+          ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (al * 0.2).toFixed(3) + ')';
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+          var pr = (t * 0.22 + l[2] * 5) % 1;                // influx qui voyage le long de la connexion
+          if (l[2] < 0.55) {
+            var sx = a[0] + (b[0] - a[0]) * pr, sy = a[1] + (b[1] - a[1]) * pr;
+            ctx.globalAlpha = al * 0.8 * Math.sin(pr * Math.PI); ctx.drawImage(spP, sx - 8, sy - 8, 16, 16); ctx.globalAlpha = 1;
+          }
+        });
+        pts.forEach(function (q, k) {
+          var pulse = 0.5 + 0.5 * Math.sin(t * 1.3 + k * 1.9);
+          var rr = Math.max(3, cl.r * z * 0.012) * (1 + pulse * 0.4);
+          ctx.globalAlpha = al * (0.4 + 0.4 * pulse); ctx.drawImage(spV, q[0] - rr * 2, q[1] - rr * 2, rr * 4, rr * 4);
+        });
+        ctx.globalAlpha = 1;
+      });
     }
 
     resize();

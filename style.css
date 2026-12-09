@@ -109,16 +109,7 @@ a { color: var(--cyan); }
 /* ---------------------------------------------------------------- */
 .page-zoom { overflow: hidden; overscroll-behavior: none; }
 .page-zoom { background: var(--gradient-page); background-attachment: fixed; }
-.grid {
-  position: fixed; inset: 0;
-  --ga: .03;
-  background-color: transparent;
-  background-image:
-    linear-gradient(to right, rgba(183, 156, 255, var(--ga)) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(183, 156, 255, var(--ga)) 1px, transparent 1px),
-    linear-gradient(to right, rgba(183, 156, 255, .045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(183, 156, 255, .045) 1px, transparent 1px);
-}
+.grid { position: fixed; inset: 0; background: none; }
 .grid::before {
   /* grain très léger */
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05;
@@ -583,9 +574,9 @@ h2, h3, h4 { font-family: var(--ff-title); font-weight: 600; letter-spacing: -.0
 .const__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .cl-orbit { fill: none; stroke: var(--fc); stroke-opacity: .22; stroke-width: .18; }
 .cl-orbit--outer { stroke-dasharray: .4 1.2; stroke-opacity: .25; }
-.cl-main { stroke: var(--fc); stroke-opacity: .55; stroke-width: .3; }
-.cl-ring { stroke: var(--fc); stroke-opacity: .2; stroke-width: .2; }
-.cl-minor { stroke: var(--fc); stroke-opacity: .25; stroke-width: .15; stroke-dasharray: .6 .8; }
+.cl-main { fill: none; stroke: var(--fc); stroke-opacity: .55; stroke-width: .3; stroke-linecap: round; }
+.cl-ring { fill: none; stroke: var(--fc); stroke-opacity: .2; stroke-width: .2; }
+.cl-minor { fill: none; stroke: var(--fc); stroke-opacity: .25; stroke-width: .15; stroke-dasharray: .6 .8; }
 .const__center {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   width: 200px; text-align: center;
@@ -924,6 +915,83 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 .zone__pulse { stroke: var(--pink-neon); }
 .at-overview .zone__pulse { animation: zone-breathe 5.5s ease-in-out infinite; }
 @keyframes zone-breathe { 0%, 100% { opacity: 0; transform: scale(1); } 50% { opacity: .35; transform: scale(1.05); } }
+
+/* ---------------------------------------------------------------- */
+/* UNIVERS ORGANIQUE : sphères, axones, noyau, cartes adoucies       */
+/* ---------------------------------------------------------------- */
+/* Sphères translucides */
+.sph__lat { fill: none; stroke: rgba(220, 200, 255, .10); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.sph__lat--2 { stroke: rgba(220, 200, 255, .06); }
+.sph__rim { fill: none; stroke: rgba(225, 200, 255, .38); stroke-width: 1.2; vector-effect: non-scaling-stroke; transition: stroke .4s; }
+.orb.is-cur .sph__rim { stroke: var(--pink-neon); }
+.orb { animation: sph-breathe 9s ease-in-out infinite; }
+.orb--1 { animation-delay: -2s; } .orb--2 { animation-delay: -4s; } .orb--3 { animation-delay: -6s; } .orb--4 { animation-delay: -7.5s; }
+@keyframes sph-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+/* Axones et dendrites : connexions organiques lumineuses */
+.axon { fill: none; stroke: rgba(225, 170, 255, .5); stroke-width: 1.4; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.axon--glow { stroke: rgba(225, 70, 255, .16); stroke-width: 8; }
+.axon--thin { stroke: rgba(183, 156, 255, .32); stroke-width: 1; }
+.axon--faint { stroke: rgba(183, 156, 255, .16); stroke-width: 1; stroke-dasharray: 2 7; }
+.dendrite { fill: none; stroke: rgba(183, 156, 255, .26); stroke-width: 1.1; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.dendrite--thin { stroke: rgba(225, 70, 255, .14); stroke-width: 1; }
+.synapse { fill: rgba(220, 200, 255, .55); }
+.synapse--hot { fill: rgba(255, 150, 240, .85); }
+/* Noyau : membranes en orbite lente */
+.nuc__membrane { fill: none; stroke: rgba(183, 156, 255, .22); stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 3 9; }
+.nuc__membrane--2 { stroke: rgba(225, 70, 255, .16); stroke-dasharray: 1 6; }
+.nuc__orbit { transform-origin: 0 0; animation: nuc-spin 90s linear infinite; }
+.nuc__orbit--rev { animation-duration: 120s; animation-direction: reverse; }
+@keyframes nuc-spin { to { transform: rotate(360deg); } }
+
+/* Noyau identité : plus de grand rectangle, des éléments qui flottent */
+.core { background: none; border: 0; box-shadow: none; padding: 30px 40px; }
+.core__name { text-shadow: 0 0 60px rgba(225, 70, 255, .35); }
+.core__formation { text-shadow: 0 2px 12px rgba(11, 6, 32, .9); }
+.core__fns { gap: 26px; margin: 40px 0 44px; align-items: start; }
+.fn {
+  border-radius: 22px; border: 1px solid rgba(196, 160, 255, .22);
+  background: radial-gradient(120% 90% at 20% 0%, rgba(139, 92, 246, .28), transparent 60%), rgba(22, 10, 54, .62);
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .08);
+  animation: float-a 7s ease-in-out infinite;
+}
+.fn:nth-child(1) { transform: translateY(-16px) rotate(-1.6deg); animation-name: float-a; }
+.fn:nth-child(2) { transform: translateY(22px); animation-name: float-b; animation-delay: -2.3s; }
+.fn:nth-child(3) { transform: translateY(-4px) rotate(1.4deg); animation-name: float-c; animation-delay: -4.6s; }
+@keyframes float-a { 0%, 100% { transform: translateY(-16px) rotate(-1.6deg); } 50% { transform: translateY(-26px) rotate(-1deg); } }
+@keyframes float-b { 0%, 100% { transform: translateY(22px); } 50% { transform: translateY(12px); } }
+@keyframes float-c { 0%, 100% { transform: translateY(-4px) rotate(1.4deg); } 50% { transform: translateY(-14px) rotate(.8deg); } }
+.core__start { box-shadow: var(--glow-pink); }
+
+/* Cartes adoucies : verre léger, coins plus ronds, lueur intérieure */
+.panel, .fiche, .skill__card {
+  border-radius: 30px; border-color: rgba(196, 160, 255, .13);
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgba(139, 92, 246, .18), transparent 60%),
+    radial-gradient(70% 60% at 100% 100%, rgba(225, 70, 255, .08), transparent 60%),
+    linear-gradient(160deg, rgba(36, 16, 84, .80), rgba(16, 7, 40, .88));
+  box-shadow: 0 40px 100px -50px rgba(3, 1, 12, .95), inset 0 1px 0 rgba(255, 255, 255, .07);
+}
+.step { border-radius: 22px; border-color: rgba(196, 160, 255, .14); background: linear-gradient(165deg, rgba(52, 24, 112, .82), rgba(20, 9, 48, .9)); }
+.proof { border-radius: 26px; border-color: rgba(196, 160, 255, .14); }
+.dev__box, .pile, .force, .lang, .disc__q { border-radius: 18px; }
+.dev__box:nth-child(even) { transform: translateY(18px); }
+.pidx__item { border-radius: 16px; }
+.skill__orb {
+  border: 1px solid color-mix(in srgb, var(--fc) 45%, transparent);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255, 255, 255, .32), transparent 16%),
+    radial-gradient(circle at 40% 36%, color-mix(in srgb, var(--fc) 42%, transparent), rgba(16, 7, 40, .9) 72%);
+  box-shadow: 0 0 70px -10px var(--fc), inset -20px -30px 60px rgba(0, 0, 0, .45), inset 0 0 0 6px color-mix(in srgb, var(--fc) 12%, transparent);
+}
+.is-visited .skill__orb { box-shadow: 0 0 110px 0 var(--fc), inset -20px -30px 60px rgba(0, 0, 0, .4); }
+
+.is-calm .orb, .is-calm .nuc__orbit { animation-play-state: paused; }
+/* Pendant un vol : les cartes sont mises à l'échelle comme des images, puis redessinées nettes à l'arrêt */
+.is-moving .node { will-change: transform; }
+.is-moving .fn { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .orb, .nuc__orbit, .fn { animation: none !important; }
+}
 
 /* ---------------------------------------------------------------- */
 /* MOBILE                                                           */
