@@ -676,7 +676,7 @@ window.PORTFOLIO = {
       competences: ["empathie"] },
     { id: "octobre-rose-2", fichier: "octobre-rose-2", groupe: "engagements",
       titre: "Octobre Rose, une autre année",
-      legende: "Octobre Rose, une autre année, devant le message de prévention « Ne retardez plus votre mammographie ». Les visages des enfants et d’une autre personne sont floutés.",
+      legende: "Octobre Rose, une autre année, devant le message de prévention « Ne retardez plus votre mammographie ». Les visages des autres personnes sont floutés.",
       demontre: "Un engagement régulier envers les personnes touchées par le cancer du sein.",
       competences: ["empathie"] },
     { id: "don-du-sang", fichier: "don-du-sang", groupe: "engagements",
