@@ -1218,6 +1218,10 @@
     var zoneId = ch.length > 1 ? ch[1].id : null;
     if (mm) mm.querySelectorAll('.mm-zone').forEach(function (g) { g.classList.toggle('is-cur', g.getAttribute('data-zone') === zoneId); });
     svg.querySelectorAll('.zone').forEach(function (g) { g.classList.toggle('is-cur', g.getAttribute('data-zone') === zoneId); });
+    // encadré courant illuminé (étapes du parcours, cartes, preuves)
+    nodes.forEach(function (m) {
+      if (m.el && /^(step|card|proof)$/.test(m.kind)) m.el.classList.toggle('is-here', m.id === current);
+    });
   }
 
   /* ---------- Lecteur mobile ---------- */

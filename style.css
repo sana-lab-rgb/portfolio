@@ -861,6 +861,7 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 
 /* Survol : bordure rose néon et lueur, seulement sur les petits éléments cliquables */
 .node--step:hover .step, .node--skill:hover .skill__card, .node--card:hover .panel, .node--proof:hover .proof,
+.node--step.is-here .step, .node--card.is-here .panel, .node--proof.is-here .proof,
 .fn:hover, .fn:focus-visible, .pidx__item:hover, .pidx__item:focus-visible {
   border-color: var(--neon); box-shadow: var(--glow-pink);
 }
