@@ -841,6 +841,13 @@
     var cTop = byId['const-communication'].y - byId['const-communication'].h / 2;
     zc.h = (zc.y + 100 + maxB) - cTop + 40;
     zc.y = cTop - 20 + zc.h / 2;
+    // Zones du bas : un panneau très haut ne doit pas remonter au-dessus de sa sphère (sinon il touche le noyau)
+    zoneCircles.forEach(function (c) {
+      var p = byId[c.id];
+      if (!p || p.kind !== 'panel' || c.y <= 0) return;
+      p.y = c.y;
+      if (p.y - p.h / 2 < c.y - c.r) p.y = c.y - c.r + p.h / 2;
+    });
     // les descendants ancrés des cartes et constellations ont été calculés avant ce recentrage : on recalcule
     withEl.slice().sort(function (a, b) { return depth(a) - depth(b); }).forEach(function (n) {
       if (n.host && n.slot && n.host !== 'zone-parcours') {
