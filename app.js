@@ -1013,6 +1013,7 @@
 
   /* ---------- Rendu d'une image ---------- */
   var needs = false;
+  var flightKeep = null, DEFER = { panel: 1, step: 1, 'const': 1 };
   function requestRender() { if (!needs) { needs = true; requestAnimationFrame(render); } }
   function render() {
     needs = false;
@@ -1026,11 +1027,17 @@
       if (k.inS) o *= ramp(sn, k.inS[0], k.inS[1]);
       if (k.outR) o *= 1 - ramp((n.rw || n.w) * z / vw, k.outR[0], k.outR[1]);
       if (sx + sw / 2 < -60 || sx - sw / 2 > vw + 60 || sy + sh / 2 < -60 || sy - sh / 2 > vh + 60) o = 0;
+      // Pendant un vol, les grands blocs voisins qui n'étaient pas encore affichés attendent la fin
+      // du vol (les afficher tous d'un coup en plein zoom provoque des à-coups)
+      if (o >= 0.01 && !n.vis && flightKeep && DEFER[n.kind] && !flightKeep[n.id]) { n.deferred = true; o = 0; }
       if (o < 0.01) {
         if (n.vis) { n.el.style.visibility = 'hidden'; n.vis = false; }
         continue;
       }
-      if (!n.vis) { n.el.style.visibility = 'visible'; n.vis = true; }
+      if (!n.vis) {
+        n.el.style.visibility = 'visible'; n.vis = true;
+        if (n.deferred) { n.deferred = false; n.el.classList.remove('is-pop'); void n.el.offsetWidth; n.el.classList.add('is-pop'); }
+      }
       n.el.style.opacity = o > 0.995 ? '1' : o.toFixed(3);
       n.el.style.pointerEvents = o < 0.4 ? 'none' : '';
       n.el.style.transform = 'translate(' + (sx - sw / 2).toFixed(2) + 'px,' + (sy - sh / 2).toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
@@ -1082,7 +1089,7 @@
   }
 
   var anim = null;
-  function cancelAnim() { if (anim) { cancelAnimationFrame(anim.raf); anim = null; setMoving(true, 220); } }
+  function cancelAnim() { flightKeep = null; if (anim) { cancelAnimationFrame(anim.raf); anim = null; setMoving(true, 220); } }
   // Interpolation de zoom fluide (van Wijk et Nuij), comme d3.interpolateZoom
   function interpZoom(p0, p1) {
     var rho = Math.SQRT2, rho2 = 2, rho4 = 4;
@@ -1119,13 +1126,17 @@
     var dur = clamp(650 + f.S * 260, 800, 1350);
     var t0 = performance.now();
     anim = {};
+    // blocs autorisés à apparaître pendant le vol : la destination, ses parents et ses enfants directs
+    flightKeep = {};
+    chain(current).forEach(function (m) { flightKeep[m.id] = 1; });
+    if (byId[current]) byId[current].children.forEach(function (m) { flightKeep[m.id] = 1; });
     setMoving(true);
     (function step(now) {
       var t = clamp((now - t0) / dur, 0, 1), p = f(ease(t));
       cam.cx = p[0]; cam.cy = p[1]; cam.z = vw / p[2];
       render();
       if (t < 1) anim.raf = requestAnimationFrame(step);
-      else { anim = null; setMoving(false); if (done) done(); }
+      else { anim = null; flightKeep = null; setMoving(false); if (done) done(); }
     })(t0);
   }
 

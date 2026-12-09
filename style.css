@@ -997,6 +997,8 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 .is-calm .orb, .is-calm .nuc__orbit { animation-play-state: paused; }
 /* Pendant un vol : les cartes sont mises à l'échelle comme des images, puis redessinées nettes à l'arrêt */
 .is-moving .node { will-change: transform; }
+@keyframes node-pop { from { opacity: 0; } }
+.node.is-pop { animation: node-pop .5s ease-out; }
 .is-moving .fn { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .orb, .nuc__orbit, .fn { animation: none !important; }
