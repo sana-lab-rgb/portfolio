@@ -853,11 +853,20 @@
     zc.h = (zc.y + 100 + maxB) - cTop + 40;
     zc.y = cTop - 20 + zc.h / 2;
     // Zones du bas : un panneau très haut ne doit pas remonter au-dessus de sa sphère (sinon il touche le noyau)
+    // Zones du haut : un panneau très haut ne doit pas descendre sous sa sphère (sinon il touche la zone du bas)
+    var coreN = byId.core, coreBottom = coreN.y + coreN.h / 2;
     zoneCircles.forEach(function (c) {
       var p = byId[c.id];
-      if (!p || p.kind !== 'panel' || c.y <= 0) return;
+      if (!p || p.kind !== 'panel' || p.layout) return; // le parcours a sa propre mise en page (frise + cohérence)
       p.y = c.y;
-      if (p.y - p.h / 2 < c.y - c.r) p.y = c.y - c.r + p.h / 2;
+      if (c.y > 0) {
+        // ancré en haut de la sphère, et toujours sous le noyau (qui a grandi avec le portrait)
+        var top = Math.max(c.y - c.r, coreBottom + 60);
+        if (p.y - p.h / 2 < top) p.y = top + p.h / 2;
+      } else if (c.y > -c.r && p.y + p.h / 2 > c.y + c.r) {
+        // zone latérale haute (Mes preuves) : ancrée en bas de sa sphère, elle grandit vers le haut
+        p.y = c.y + c.r - p.h / 2;
+      }
     });
     // les descendants ancrés des cartes et constellations ont été calculés avant ce recentrage : on recalcule
     withEl.slice().sort(function (a, b) { return depth(a) - depth(b); }).forEach(function (n) {
