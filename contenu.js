@@ -523,14 +523,12 @@ window.PORTFOLIO = {
   /* La relation client en Healthcare Business */
   grc: {
     titre: "La relation client en santé",
-    intro: "En Healthcare Business, le client peut prendre plusieurs visages. En **B2C**, c’est directement le patient ou le consommateur, par exemple en pharmacie. En **B2B**, c’est un établissement de santé (hôpital, clinique, EHPAD), ou un fournisseur qui vend à ces établissements. En **B2B2G**, les pouvoirs publics sont aussi parties prenantes. Le secteur est donc ouvert : la relation client s’adapte à chaque interlocuteur. Dans les dispositifs médicaux, que je vise, elle est souvent longue, technique et fondée sur la confiance.",
+    intro: "En Healthcare Business, le client peut prendre plusieurs visages. En **B2C**, c’est directement le patient ou le consommateur, par exemple en pharmacie. En **B2B**, c’est un établissement de santé (hôpital, clinique, EHPAD), ou un fournisseur qui vend à ces établissements, etc. Le secteur est donc ouvert : la relation client s’adapte à chaque interlocuteur. Dans les dispositifs médicaux, que je vise, elle est souvent longue, technique et fondée sur la confiance.",
     attentes: [
       { qui: "Patients et consommateurs (B2C)", attend: "Un produit sûr, des conseils clairs et une écoute de leurs besoins." },
       { qui: "Soignants (B2B)", attend: "Un dispositif simple, sûr, et une formation claire." },
       { qui: "Ingénieurs biomédicaux (B2B)", attend: "Des réponses techniques fiables, la maintenance, la conformité." },
-      { qui: "Acheteurs et direction (B2B)", attend: "Un coût maîtrisé et un investissement rentable dans la durée, avec des engagements tenus." },
-      { qui: "Pouvoirs publics (B2B2G)", attend: "Le respect de la réglementation et une dépense de santé justifiée." }
-    ],
+      { qui: "Acheteurs et direction (B2B)", attend: "Un coût maîtrisé et un investissement rentable dans la durée, avec des engagements tenus." }    ],
     atouts: [
       { quoi: "Je connais l’environnement du client", preuve: "EHPAD, CHU de Lille, immersion au bloc" },
       { quoi: "Je parle le langage du biomédical", preuve: "Stage EurAsport : contrôles, calibrage, maintenance" },

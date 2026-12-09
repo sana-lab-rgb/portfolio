@@ -761,6 +761,11 @@ thead .mx__tot { vertical-align: bottom; padding-bottom: 10px; font-size: 12px; 
 .proj__step p { margin: 0; font-size: 18px; }
 .proj__why { font-size: 15.5px; color: var(--muted); margin-top: 8px !important; }
 .dev__bilan { margin-top: 20px; padding: 22px 26px; border-radius: 18px; border: 1px dashed var(--line-2); }
+/* Partie de « Mon développement » ciblée par le zoom : elle s'illumine, le reste s'efface un peu */
+.dev [data-zoom] { transition: border-color .4s, box-shadow .4s, opacity .4s; border-radius: 18px; }
+.dev:has(.is-here) [data-zoom]:not(.is-here) { opacity: .35; }
+.dev [data-zoom].is-here { border-color: var(--neon); box-shadow: var(--glow-pink); }
+.dev__projet.is-here { outline: 1px solid var(--neon); outline-offset: 12px; box-shadow: none; }
 
 /* ---------------------------------------------------------------- */
 /* ZONE 5 : PREUVES                                                 */

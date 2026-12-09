@@ -567,14 +567,14 @@
     return '<div class="panel dev">' +
       zoneHead('04', 'Mon développement', 'Outil de développement personnel et professionnel', 'dna') +
       '<p class="zlead dev__lead">' + fmt(d.projet.pourquoi) + '</p>' +
-      '<section class="dev__projet"><h3 class="h-label">Mon projet professionnel</h3>' + traj + piste(d.projet.pisteMoyen) + '</section>' +
+      '<section class="dev__projet" data-zoom="dev-projet"><h3 class="h-label">Mon projet professionnel</h3>' + traj + piste(d.projet.pisteMoyen) + '</section>' +
       '<div class="dev__grid">' +
-      '<section class="dev__box dev__box--forces"><h3 class="h-label">Mes forces</h3><p class="muted">' + fmt(d.forces.intro) + '</p>' +
+      '<section class="dev__box dev__box--forces" data-zoom="dev-forces"><h3 class="h-label">Mes forces</h3><p class="muted">' + fmt(d.forces.intro) + '</p>' +
       '<div class="forces">' + forces + '</div></section>' +
-      (list(d.axes.items) || BROUILLON ? '<section class="dev__box dev__box--axes"><h3 class="h-label">Mes axes de progrès</h3><p class="muted">' + fmt(d.axes.intro) + '</p>' + list(d.axes.items) + piste(d.axes.piste) + '</section>' : '') +
-      (list(d.plan.items) || BROUILLON ? '<section class="dev__box dev__box--plan"><h3 class="h-label">Mon plan d’action</h3><p class="muted">' + fmt(d.plan.intro) + '</p>' + list(d.plan.items, 'list list--plan') + piste(d.plan.piste) + '</section>' : '') +
+      (list(d.axes.items) || BROUILLON ? '<section class="dev__box dev__box--axes" data-zoom="dev-axes"><h3 class="h-label">Mes axes de progrès</h3><p class="muted">' + fmt(d.axes.intro) + '</p>' + list(d.axes.items) + piste(d.axes.piste) + '</section>' : '') +
+      (list(d.plan.items) || BROUILLON ? '<section class="dev__box dev__box--plan" data-zoom="dev-plan"><h3 class="h-label">Mon plan d’action</h3><p class="muted">' + fmt(d.plan.intro) + '</p>' + list(d.plan.items, 'list list--plan') + piste(d.plan.piste) + '</section>' : '') +
       '</div>' +
-      (vis(d.bilan) ? '<section class="dev__bilan"><h3 class="h-label">Ce que ce portfolio m’a appris</h3>' + paras(d.bilan) + '</section>' : '') +
+      (vis(d.bilan) ? '<section class="dev__bilan" data-zoom="dev-bilan"><h3 class="h-label">Ce que ce portfolio m’a appris</h3>' + paras(d.bilan) + '</section>' : '') +
       '</div>';
   }
 
@@ -765,7 +765,15 @@
     });
 
     // Zone 4 et 5
-    addNode({ id: 'zone-developpement', kind: 'panel', title: 'Mon développement', parent: 'overview', html: renderDev(), dw: 1460, w: 1460, x: Z.developpement.cx, y: Z.developpement.cy, reader: true });
+    addNode({ id: 'zone-developpement', kind: 'panel', title: 'Mon développement', parent: 'overview', html: renderDev(), dw: 1460, w: 1460, rw: 700, x: Z.developpement.cx, y: Z.developpement.cy, reader: true });
+    // Sous-étapes de zoom : chaque partie du panneau devient une étape lisible du parcours guidé
+    var DEV_PARTS = { 'dev-projet': 'Mon projet professionnel', 'dev-forces': 'Mes forces', 'dev-axes': 'Mes axes de progrès', 'dev-plan': 'Mon plan d’action', 'dev-bilan': 'Ce que ce portfolio m’a appris' };
+    var devParts = [];
+    byId['zone-developpement'].el.querySelectorAll('[data-zoom]').forEach(function (sec) {
+      var pid = sec.getAttribute('data-zoom');
+      devParts.push(pid);
+      addNode({ id: pid, kind: 'virtual', title: DEV_PARTS[pid], parent: 'zone-developpement', zoomIn: 'zone-developpement', zoomEl: sec, maxZ: 1.45, sheetOf: 'zone-developpement', x: 0, y: 0, w: 1, h: 1 });
+    });
     addNode({ id: 'zone-preuves', kind: 'panel', title: 'Mes preuves', parent: 'overview', html: renderPreuves(), dw: 1460, w: 1460, x: Z.preuves.cx, y: Z.preuves.cy, reader: true });
 
     nodes.forEach(function (n) { if (n.parent && byId[n.parent]) byId[n.parent].children.push(n); });
@@ -781,7 +789,9 @@
         skillProofs(id).forEach(function (pid) { if (PROOF[pid].src) PATH.push('pr-' + id + '-' + pid); });
       });
     });
-    PATH.push('socle', 'grc', 'matrice', 'zone-developpement', 'zone-preuves', 'overview');
+    PATH.push('socle', 'grc', 'matrice', 'zone-developpement');
+    PATH = PATH.concat(devParts);
+    PATH.push('zone-preuves', 'overview');
 
     buildSvg(ZR);
   }
@@ -855,6 +865,15 @@
         n.x = h.x - h.w / 2 + (o.x + n.slot.offsetWidth / 2) * k;
         n.y = h.y - h.h / 2 + (o.y + n.slot.offsetHeight / 2) * k;
       }
+    });
+    // Sous-étapes de zoom : cadrer une partie d'un panneau (calculé après le placement final du panneau)
+    nodes.forEach(function (n) {
+      if (!n.zoomIn) return;
+      var h = byId[n.zoomIn], k = h.w / h.dw, o = offsetIn(n.zoomEl, h.el), m = 24;
+      n.w = (n.zoomEl.offsetWidth + 2 * m) * k;
+      n.h = (n.zoomEl.offsetHeight + 2 * m) * k;
+      n.x = h.x - h.w / 2 + (o.x + n.zoomEl.offsetWidth / 2) * k;
+      n.y = h.y - h.h / 2 + (o.y + n.zoomEl.offsetHeight / 2) * k;
     });
     // Vue d'ensemble
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1069,6 +1088,7 @@
     var aw = vw * (1 - 2 * pad), ah = (vh - HUD_T - HUD_B) * (1 - 2 * pad);
     var z = Math.min(aw / n.w, ah / n.h);
     if (n.el && n.k.maxS) z = Math.min(z, n.k.maxS * n.dw / n.w);
+    if (n.maxZ) z = Math.min(z, n.maxZ);
     // Contenu haut : on garde un texte lisible et on aligne le haut (glisser pour lire la suite)
     if (n.el && n.k.minS && !isMobile) {
       var zMin = Math.min(n.k.minS * n.dw / n.w, aw / n.w);
@@ -1137,7 +1157,7 @@
     closeSheet();
     setCurrent(id);
     var t = fitFor(id);
-    var after = function () { if (isMobile && n.reader) openSheet(id); };
+    var after = function () { if (isMobile && n.sheetOf) openSheet(n.sheetOf); else if (isMobile && n.reader) openSheet(id); };
     if (opts.instant) { cam.cx = t.cx; cam.cy = t.cy; cam.z = t.z; requestRender(); after(); }
     else fly(t, after);
     dismissIntro();
@@ -1221,6 +1241,7 @@
     // encadré courant illuminé (étapes du parcours, cartes, preuves)
     nodes.forEach(function (m) {
       if (m.el && /^(step|card|proof)$/.test(m.kind)) m.el.classList.toggle('is-here', m.id === current);
+      if (m.zoomEl) m.zoomEl.classList.toggle('is-here', m.id === current);
     });
   }
 
