@@ -605,13 +605,11 @@
     var refs = list(C.references.faites);
     // Chiffres calculés à partir des fichiers réellement présents dans preuves/
     var nImg = C.preuves.filter(function (p) { return PROOF[p.id] && PROOF[p.id].src; }).length;
-    var nSk = SKILL_IDS.filter(function (id) { return (SK[id].preuves || []).some(function (pid) { return PROOF[pid] && PROOF[pid].src; }); }).length;
     var nAtt = C.preuves.filter(function (p) { return p.groupe === 'attestations' && PROOF[p.id] && PROOF[p.id].src; }).length;
     return '<div class="panel preuves">' +
       zoneHead('05', 'Mes preuves', 'Annexes : preuves et références') +
       stats([
         { valeur: nImg, texte: 'preuves en image' },
-        { valeur: nSk + ' / ' + SKILL_IDS.length, texte: 'compétences illustrées par au moins une image' },
         { valeur: nAtt, texte: 'attestations et certificats' }
       ]) +
       '<div class="preuves__grid">' +
@@ -935,31 +933,36 @@
       '<g class="nuc__orbit"><ellipse class="nuc__membrane" cx="0" cy="0" rx="900" ry="700"/></g>' +
       '<g class="nuc__orbit nuc__orbit--rev"><ellipse class="nuc__membrane nuc__membrane--2" cx="0" cy="0" rx="960" ry="650"/></g>';
 
+    // Points lumineux, dans le sens des aiguilles d'une montre : chacun avance à son propre rythme,
+    // suit les liaisons d'un rond à l'autre et traverse chaque sphère en ligne droite, par-derrière.
+    // Ils s'éteignent pendant la traversée (calcul exact des longueurs, sans masque coûteux).
+    var loop = '', segs = [];
+    var curveLen = function (cv) { var L = 0, p = cv.at(0), q, k; for (k = 1; k <= 60; k++) { q = cv.at(k / 60); L += Math.hypot(q[0] - p[0], q[1] - p[1]); p = q; } return L; };
+    curves.forEach(function (cv, i) {
+      loop += (i === 0 ? cv.d : ' L' + cv.d.slice(1).split(' C')[0] + cv.seg);
+      segs.push({ on: 1, len: curveLen(cv) });
+      var a = cv.at(1), b = curves[(i + 1) % n].at(0);
+      segs.push({ on: 0, len: Math.hypot(b[0] - a[0], b[1] - a[1]) });
+    });
+    if (!REDUCED) {
+      var tot = segs.reduce(function (t, g) { return t + g.len; }, 0), acc = 0, kt = [], vals = [];
+      // petite marge : le point s'éteint juste avant d'entrer dans la sphère et se rallume juste après
+      segs.forEach(function (g, i) { kt.push(i === 0 ? '0' : (Math.max(0, acc + (g.on ? 50 : -50)) / tot).toFixed(4)); vals.push(g.on); acc += g.len; });
+      s += '<path id="loop-path" class="loop-path" d="' + loop + ' Z"/>';
+      // durée d'un tour et point de départ propres à chaque point : ils ne vont pas au même rythme
+      [[26, 0], [34, -11], [41, -23], [53, -8]].forEach(function (d) {
+        var tm = ' dur="' + d[0] + 's" begin="' + d[1] + 's" repeatCount="indefinite"';
+        var blink = '<animate attributeName="opacity" calcMode="discrete"' + tm + ' keyTimes="' + kt.join(';') + '" values="' + vals.join(';') + '"/>';
+        var move = '<animateMotion calcMode="paced"' + tm + '><mpath href="#loop-path"/></animateMotion>';
+        s += '<circle class="loop-dot" r="34">' + move + blink + '</circle>' +
+          '<circle class="loop-dot loop-dot--core" r="12">' + move + blink + '</circle>';
+      });
+    }
+
     // Sphères des zones
     zoneCircles.forEach(function (c, i) {
       s += sphere(c, 'zone orb orb--' + i, ' data-zone="' + c.id + '"');
     });
-
-    // Influx lumineux en boucle, dans le sens des aiguilles d'une montre :
-    // axone vers la sphère suivante, puis arc le long de sa surface jusqu'à l'axone d'après.
-    var loop = '';
-    curves.forEach(function (cv, i) {
-      loop += (i === 0 ? cv.d : ' L' + cv.d.slice(1).split(' C')[0] + cv.seg);
-      var c = zoneCircles[(i + 1) % n], nx2 = zoneCircles[(i + 2) % n];
-      var end = cv.at(1);
-      var dx2 = nx2.x - c.x, dy2 = nx2.y - c.y, L2 = Math.hypot(dx2, dy2);
-      var ex = c.x + dx2 / L2 * c.r, ey = c.y + dy2 / L2 * c.r;
-      var a1 = Math.atan2(end[1] - c.y, end[0] - c.x), a2 = Math.atan2(ey - c.y, ex - c.x);
-      var delta = ((a2 - a1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); // > 0 = sens horaire à l'écran
-      loop += ' A' + c.r + ' ' + c.r + ' 0 ' + (delta > Math.PI ? 1 : 0) + ' 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
-    });
-    s += '<path id="loop-path" class="loop-path" d="' + loop + ' Z"/>';
-    if (!REDUCED) {
-      for (var k = 0; k < 4; k++) {
-        s += '<circle class="loop-dot" r="34"><animateMotion dur="30s" repeatCount="indefinite" begin="' + (-k * 7.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>' +
-          '<circle class="loop-dot loop-dot--core" r="12"><animateMotion dur="30s" repeatCount="indefinite" begin="' + (-k * 7.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>';
-      }
-    }
     svg.innerHTML = s;
   }
 

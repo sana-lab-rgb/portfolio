@@ -909,6 +909,7 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
   filter: drop-shadow(0 0 4px rgba(225, 70, 255, .9));
 }
 .spoke { stroke: rgba(183, 156, 255, .2); }
+/* Battement de cœur d'une liaison à l'autre, sens horaire */
 .loop-path { fill: none; stroke: none; }
 .loop-dot { fill: url(#dotglow); }
 .loop-dot--core { fill: #FFE3FB; }
@@ -1270,7 +1271,7 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 .force__txt span { font-size: 14px; color: var(--text-body); line-height: 1.45; display: block; }
 
 /* Preuves */
-.preuves > .qui__stats { max-width: 760px; margin: -6px 0 30px; }
+.preuves > .qui__stats { max-width: 500px; grid-template-columns: repeat(2, 1fr); margin: -6px 0 30px; }
 .pmap__row { grid-template-columns: 64px 1fr 58px 18px !important; align-items: center; gap: 16px; }
 .pmap__sig { display: block; width: 60px; opacity: .9; }
 .pmap__body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
