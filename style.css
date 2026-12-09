@@ -994,6 +994,68 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 }
 
 /* ---------------------------------------------------------------- */
+/* RÉSEAU BIOMÉDICAL : étiquettes connectées, titres en dégradé,     */
+/* illustrations scientifiques ciblées                               */
+/* ---------------------------------------------------------------- */
+/* Les sphères deviennent des réseaux de points (dessinés dans le fond) : le volume SVG s'allège */
+.sph__lat { display: none; }
+/* Titre de rubrique : dégradé violet → rose, comme une accroche */
+.zlabel { position: relative; overflow: visible; }
+.zlabel__title {
+  background: linear-gradient(90deg, #B79CFF 0%, #E146FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 0 30px rgba(225, 70, 255, .25));
+}
+.node--label:hover .zlabel__title { filter: drop-shadow(0 0 40px rgba(225, 70, 255, .55)); }
+.zlabel__num { border-radius: 999px; background: rgba(20, 9, 48, .7); border-color: rgba(196, 160, 255, .35); }
+/* Pastilles des sous-thèmes, reliées à la sphère */
+.zpill {
+  position: absolute; transform: translate(0, -50%); white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 18px;
+  font-family: var(--ff); font-size: 50px; font-weight: 500; color: #EDE6FF;
+  padding: 16px 34px 16px 28px; border-radius: 999px;
+  background: rgba(20, 9, 48, .78); border: 2px solid rgba(196, 160, 255, .22);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, .8);
+}
+.zpill i { width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 18px #E146FF, 0 0 4px #fff; flex: none; }
+.zpill::before { content: ""; position: absolute; right: 100%; top: 50%; width: 60px; height: 2px; background: linear-gradient(90deg, rgba(225, 70, 255, 0), rgba(225, 70, 255, .6)); }
+.zpill--left { transform: translate(-100%, -50%); flex-direction: row-reverse; padding: 16px 28px 16px 34px; }
+.zpill--left::before { right: auto; left: 100%; background: linear-gradient(90deg, rgba(225, 70, 255, .6), rgba(225, 70, 255, 0)); }
+
+/* Boutons en pilule, comme la référence */
+.core__start, .btn--primary { border-radius: 999px; }
+.btn { border-radius: 999px; }
+
+/* Illustration scientifique dans l'en-tête d'une rubrique (une seule par rubrique) */
+.zhead { position: relative; }
+.zhead__illus { margin-left: auto; opacity: .9; flex: none; }
+.illus { display: block; overflow: visible; }
+.illus text { font: 600 11px var(--ff); fill: rgba(196, 160, 255, .6); letter-spacing: .12em; }
+.illus--ecg { width: 320px; height: 70px; }
+.illus__base { fill: none; stroke: rgba(196, 160, 255, .28); stroke-width: 1.6; stroke-linejoin: round; }
+.illus__pulse { fill: none; stroke: #FF9BE6; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 16 84; animation: illus-run 2.6s linear infinite; filter: drop-shadow(0 0 4px #E146FF); }
+@keyframes illus-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.illus--echo { width: 210px; height: 132px; }
+.illus__frame { stroke: rgba(196, 160, 255, .35); stroke-width: 1.2; }
+.illus__organ { fill: rgba(233, 219, 255, .14); stroke: rgba(233, 219, 255, .45); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.illus__organ--in { fill: rgba(225, 70, 255, .18); stroke: rgba(255, 155, 230, .6); stroke-dasharray: none; }
+.illus__arc { fill: none; stroke: rgba(233, 219, 255, .22); stroke-width: 1; stroke-dasharray: 1 4; }
+.illus__scan { stroke: rgba(255, 155, 230, .7); stroke-width: 1.5; transform-origin: 120px 6px; animation: illus-scan 4.5s ease-in-out infinite alternate; }
+@keyframes illus-scan { from { transform: rotate(-36deg); } to { transform: rotate(36deg); } }
+.illus--dna { width: 300px; height: 70px; }
+.illus__rung { stroke: rgba(196, 160, 255, .3); stroke-width: 1.2; }
+.illus__bp { fill: #E146FF; opacity: .8; }
+.illus__bp--2 { fill: #B79CFF; }
+/* Repère discret de famille dans les fiches détaillées */
+.fiche__head { position: relative; }
+.fiche__glyph { margin-left: auto; flex: none; opacity: .55; }
+.glyph { width: 86px; height: 52px; fill: none; stroke: var(--fc); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.glyph circle { fill: var(--fc); stroke: none; }
+.glyph__2 { opacity: .45; }
+.fiche--v1 .fiche__glyph { margin-left: 0; margin-top: 14px; }
+.is-moving .illus__pulse, .is-moving .illus__scan { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .illus__pulse, .illus__scan { animation: none !important; } }
+
+/* ---------------------------------------------------------------- */
 /* MOBILE                                                           */
 /* ---------------------------------------------------------------- */
 @media (max-width: 1100px) {

@@ -132,15 +132,63 @@
       '</div>';
   }
 
-  function renderZoneLabel(z) {
-    return '<div class="zlabel"><span class="zlabel__num">' + z.num + '</span>' +
+  // Étiquette d'une rubrique : titre au centre de la sphère, et ses sous-thèmes en pastilles
+  // reliées à la sphère par un fil fin (comme des structures connectées).
+  function renderZoneLabel(z, rpx, outward) {
+    var tags = z.desc.split(/,\s*/);
+    // Pastilles du côté extérieur du réseau, pour ne pas encombrer l'espace entre les sphères
+    var spread = tags.length === 1 ? [0] : tags.length === 2 ? [-34, 34] : [-58, 0, 58];
+    var pills = tags.map(function (t, i) {
+      var a = outward + spread[i % spread.length] * Math.PI / 180, R = rpx * 1.07;
+      var x = Math.cos(a) * R, y = Math.sin(a) * R;
+      var right = Math.cos(a) >= 0;
+      return '<span class="zpill' + (right ? '' : ' zpill--left') + '" style="left:calc(50% + ' + x.toFixed(0) + 'px);top:calc(50% + ' + y.toFixed(0) + 'px)">' +
+        '<i></i>' + esc(t.charAt(0).toUpperCase() + t.slice(1)) + '</span>';
+    }).join('');
+    return '<div class="zlabel">' + pills + '<span class="zlabel__num">' + z.num + '</span>' +
       '<h2 class="zlabel__title">' + esc(z.titre) + '</h2>' +
-      '<p class="zlabel__desc">' + esc(z.desc) + '</p>' +
       '<span class="zlabel__hint"><i></i>Zoomer pour découvrir</span></div>';
   }
 
-  function zoneHead(num, title, sub) {
-    return '<header class="zhead"><span class="zhead__num">' + num + '</span><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div></header>';
+  // Illustrations scientifiques discrètes : une seule par rubrique, à un endroit précis
+  var ILLUS = {
+    // Qui je suis : un tracé cardiaque (ce qui me fait avancer)
+    ecg: '<svg class="illus illus--ecg" viewBox="0 0 320 70" aria-hidden="true">' +
+      '<path class="illus__base" d="M0 40 H70 L80 34 L90 40 H110 L118 46 L128 8 L138 60 L146 40 H170 L182 30 L194 40 H320"/>' +
+      '<path class="illus__pulse" pathLength="100" d="M0 40 H70 L80 34 L90 40 H110 L118 46 L128 8 L138 60 L146 40 H170 L182 30 L194 40 H320"/>' +
+      '<text x="320" y="68" text-anchor="end">72 bpm</text></svg>',
+    // Mon parcours : imagerie médicale, une échographie (clin d'œil à TechNat'ILIS)
+    echo: '<svg class="illus illus--echo" viewBox="0 0 240 150" aria-hidden="true">' +
+      '<defs><radialGradient id="echoG" cx="50%" cy="0%" r="100%"><stop offset="0%" stop-color="#E9DBFF" stop-opacity=".35"/><stop offset="100%" stop-color="#6D35E8" stop-opacity=".05"/></radialGradient>' +
+      '<clipPath id="echoClip"><path d="M120 6 L222 140 A170 170 0 0 1 18 140 Z"/></clipPath></defs>' +
+      '<path d="M120 6 L222 140 A170 170 0 0 1 18 140 Z" fill="url(#echoG)" class="illus__frame"/>' +
+      '<g clip-path="url(#echoClip)" class="illus__speckle">' +
+        '<ellipse cx="124" cy="92" rx="34" ry="22" class="illus__organ"/>' +
+        '<ellipse cx="112" cy="88" rx="12" ry="9" class="illus__organ illus__organ--in"/>' +
+        '<path d="M60 118 Q120 98 180 118" class="illus__arc"/><path d="M48 132 Q120 112 192 132" class="illus__arc"/>' +
+        '<line x1="120" y1="6" x2="120" y2="160" class="illus__scan"/></g>' +
+      '<text x="6" y="14">ÉCHO</text></svg>',
+    // Mon développement : une seule hélice d'ADN, horizontale (croissance)
+    dna: '<svg class="illus illus--dna" viewBox="0 0 300 70" aria-hidden="true"><g class="illus__dna">' +
+      (function () {
+        var s = '', i, x, a, b;
+        for (i = 0; i <= 30; i++) {
+          x = i * 10; a = 35 + Math.sin(i * 0.55) * 22; b = 35 - Math.sin(i * 0.55) * 22;
+          if (i % 2 === 0) s += '<line x1="' + x + '" y1="' + a.toFixed(1) + '" x2="' + x + '" y2="' + b.toFixed(1) + '" class="illus__rung"/>';
+          s += '<circle cx="' + x + '" cy="' + a.toFixed(1) + '" r="2.4" class="illus__bp"/><circle cx="' + x + '" cy="' + b.toFixed(1) + '" r="2.4" class="illus__bp illus__bp--2"/>';
+        }
+        return s;
+      })() + '</g></svg>'
+  };
+  // Repères pour les fiches détaillées, selon la famille de compétences
+  var GLYPH = {
+    com: '<svg class="glyph" viewBox="0 0 80 40" aria-hidden="true"><path d="M0 20 Q10 4 20 20 T40 20 T60 20 T80 20"/><path d="M0 20 Q10 30 20 20 T40 20 T60 20 T80 20" class="glyph__2"/></svg>',
+    per: '<svg class="glyph" viewBox="0 0 80 60" aria-hidden="true"><path d="M20 10 L36 1 L52 10 L52 28 L36 37 L20 28 Z"/><path d="M52 28 L66 36 L66 52"/><path d="M20 28 L8 36"/><circle cx="66" cy="54" r="3"/><circle cx="7" cy="37" r="3"/></svg>',
+    agi: '<svg class="glyph" viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="30" r="7"/><path d="M40 23 L34 4 M47 28 L76 20 M45 36 L66 56 M33 33 L6 44 M35 25 L10 12"/><circle cx="34" cy="4" r="2.5"/><circle cx="76" cy="20" r="2.5"/><circle cx="66" cy="56" r="2.5"/><circle cx="6" cy="44" r="2.5"/></svg>'
+  };
+  function zoneHead(num, title, sub, illus) {
+    return '<header class="zhead"><span class="zhead__num">' + num + '</span><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +
+      (illus && ILLUS[illus] ? '<div class="zhead__illus">' + ILLUS[illus] + '</div>' : '') + '</header>';
   }
 
   /* ---------- Zone 1 : Qui je suis ---------- */
@@ -152,7 +200,7 @@
     }).join('');
     var proofBtn = proofShown(d.preuve) ? '<button type="button" class="link" data-goto="pr-leadership-' + d.preuve + '">Voir le résultat du test →</button>' : '';
     return '<div class="panel qui">' +
-      zoneHead('01', 'Qui je suis', 'Outil de présentation') +
+      zoneHead('01', 'Qui je suis', 'Outil de présentation', 'ecg') +
       '<div class="qui__grid">' +
       '<section class="qui__col qui__col--main"><h3 class="h-label">En bref</h3>' + paras(q.enBref) +
       '<h3 class="h-label">Ce qui me fait avancer</h3>' + paras(q.moteur) +
@@ -186,7 +234,7 @@
       }).join('');
     }
     return '<div class="panel parcours">' +
-      zoneHead('02', 'Mon parcours', 'Formation, expériences professionnelles et projets personnels : les trois sphères de mon e-portfolio') +
+      zoneHead('02', 'Mon parcours', 'Formation, expériences professionnelles et projets personnels : les trois sphères de mon e-portfolio', 'echo') +
       '<div class="tl">' +
       '<div class="tl__row tl__row--years"><span class="tl__label"></span><div class="tl__grid">' + YEARS.map(function (y) { return '<span class="tl__year">' + y + '</span>'; }).join('') + '</div></div>' +
       '<div class="tl__axis" aria-hidden="true"></div>' +
@@ -327,7 +375,8 @@
     ].join('');
     var head = '<header class="fiche__head"><span class="rub__n">01</span><div>' +
       '<span class="tag tag--' + f + '">' + esc(FAM[sk.famille].nom) + ' · Fiche détaillée</span>' +
-      '<h3>' + esc(sk.nom) + '</h3><p class="fiche__def">' + fmt(sk.definition) + '</p></div></header>';
+      '<h3>' + esc(sk.nom) + '</h3><p class="fiche__def">' + fmt(sk.definition) + '</p></div>' +
+      '<div class="fiche__glyph">' + (GLYPH[f] || '') + '</div></header>';
     return '<article class="fiche fiche--v' + v + ' fam-' + f + '">' + head +
       (v === 2 ? '<div class="fiche__lead">' + situation + '</div>' : '') +
       '<div class="fiche__body">' + rest + '</div>' +
@@ -398,7 +447,7 @@
   function renderDev() {
     var d = C.developpement;
     return '<div class="panel dev">' +
-      zoneHead('04', 'Mon développement', 'Outil de développement personnel et professionnel') +
+      zoneHead('04', 'Mon développement', 'Outil de développement personnel et professionnel', 'dna') +
       '<div class="dev__grid">' +
       '<section class="dev__box dev__box--forces"><h3 class="h-label">Mes forces</h3><p class="muted">' + fmt(d.forces.intro) + '</p>' +
       '<div class="forces">' + d.forces.items.map(function (f) { return '<div class="force"><b>' + esc(f.nom) + '</b><span>' + esc(f.detail) + '</span></div>'; }).join('') + '</div></section>' +
@@ -553,7 +602,7 @@
       var a = angles[i] * Math.PI / 180;
       var zx = RX * Math.cos(a), zy = RY * Math.sin(a);
       zoneCircles.push({ id: 'zone-' + z.id, x: zx, y: zy, r: ZR, num: z.num, titre: z.titre });
-      addNode({ id: 'zl-' + z.id, kind: 'label', title: z.titre, parent: 'overview', html: renderZoneLabel(z), dw: 1000, w: portrait ? 1500 : 1000, rw: 1560, x: zx, y: zy, focusable: false, clickTo: 'zone-' + z.id });
+      addNode({ id: 'zl-' + z.id, kind: 'label', title: z.titre, parent: 'overview', html: renderZoneLabel(z, ZR * 1000 / (portrait ? 1500 : 1000), Math.atan2(zy, zx)), dw: 1000, w: portrait ? 1500 : 1000, rw: 1560, x: zx, y: zy, focusable: false, clickTo: 'zone-' + z.id });
       z.cx = zx; z.cy = zy;
     });
     var Z = {};
@@ -712,14 +761,13 @@
       '<ellipse class="sph__lat" cx="' + x + '" cy="' + y + '" rx="' + r + '" ry="' + (r * 0.3) + '"/>' +
       '<ellipse class="sph__lat sph__lat--2" cx="' + x + '" cy="' + y + '" rx="' + (r * 0.32) + '" ry="' + r + '"/>' +
       '<circle class="sph__rim" cx="' + x + '" cy="' + y + '" r="' + r + '"/>' +
-      '<ellipse cx="' + (x - r * 0.34) + '" cy="' + (y - r * 0.4) + '" rx="' + (r * 0.36) + '" ry="' + (r * 0.17) + '" fill="url(#sphSpec)" transform="rotate(-32 ' + (x - r * 0.34) + ' ' + (y - r * 0.4) + ')"/>' +
       '<circle class="zone__pulse" cx="' + x + '" cy="' + y + '" r="' + r + '"/></g>';
   }
   function buildSvg(ZR) {
     var s = '<defs>' +
       '<radialGradient id="sphBody" cx="38%" cy="32%" r="72%">' +
-        '<stop offset="0%" stop-color="#E9DBFF" stop-opacity=".16"/><stop offset="38%" stop-color="#8B5CF6" stop-opacity=".12"/>' +
-        '<stop offset="78%" stop-color="#2A1066" stop-opacity=".34"/><stop offset="100%" stop-color="#E146FF" stop-opacity=".38"/></radialGradient>' +
+        '<stop offset="0%" stop-color="#1A0B3D" stop-opacity=".55"/><stop offset="55%" stop-color="#1A0B3D" stop-opacity=".35"/>' +
+        '<stop offset="85%" stop-color="#3A1A8A" stop-opacity=".18"/><stop offset="100%" stop-color="#E146FF" stop-opacity=".22"/></radialGradient>' +
       '<radialGradient id="sphGlow"><stop offset="70%" stop-color="#8B5CF6" stop-opacity=".16"/><stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="sphSpec"><stop offset="0%" stop-color="#FFFFFF" stop-opacity=".42"/><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="nucBody" cx="50%" cy="46%" r="60%">' +
@@ -1320,19 +1368,27 @@
     // Éléments biomédicaux posés dans l'univers (coordonnées du monde)
     var deco = null;
     function buildDeco() {
-      deco = { helices: [], ecg: [], clusters: [] };
-      var ov = byId.overview, R = Math.max(ov.w, ov.h) * 0.5;
-      for (var i = 0; i < 5; i++) {
-        var a = (-54 + i * 72) * Math.PI / 180;           // entre les sphères, vers l'extérieur
-        deco.helices.push({ x: Math.cos(a) * R * 0.98, y: Math.sin(a) * R * 0.92, len: R * 0.55, ang: a + Math.PI / 2, amp: R * 0.03, ph: i * 1.7 });
+      // Motifs rares et ciblés : l'ADN, l'ECG et l'imagerie sont dans les rubriques elles-mêmes.
+      // Ici, seul un réseau de neurones entoure la rubrique « Mes compétences ».
+      deco = { helices: [], ecg: [], clusters: [], plex: [] };
+      // Sphères en réseau (points reliés, en 3D, qui tournent lentement)
+      var N = 80, golden = Math.PI * (3 - Math.sqrt(5)), tpl = [], links = [];
+      for (var i = 0; i < N; i++) {
+        var y = 1 - 2 * (i + 0.5) / N, rr = Math.sqrt(1 - y * y), ph = i * golden;
+        var jit = 0.94 + hash(i, 3, 9) * 0.1;
+        tpl.push([Math.cos(ph) * rr * jit, y * jit, Math.sin(ph) * rr * jit]);
       }
-      deco.helices.push({ x: 0, y: -R * 0.08, len: R * 0.32, ang: 0.2, amp: R * 0.018, ph: 4 });
-      deco.ecg.push({ x: -R * 0.9, y: R * 1.02, w: R * 1.8, amp: R * 0.05, ph: 0 });
-      deco.ecg.push({ x: -R * 0.8, y: -R * 1.08, w: R * 1.6, amp: R * 0.045, ph: 3 });
-      zoneCircles.forEach(function (c, ci) {
+      for (var p1 = 0; p1 < N; p1++) for (var p2 = p1 + 1; p2 < N; p2++) {
+        var d = Math.hypot(tpl[p1][0] - tpl[p2][0], tpl[p1][1] - tpl[p2][1], tpl[p1][2] - tpl[p2][2]);
+        if (d < 0.42) links.push([p1, p2]);
+      }
+      deco.plexTpl = tpl; deco.plexLinks = links;
+      zoneCircles.forEach(function (c, ci) { deco.plex.push({ x: c.x, y: c.y, r: c.r * 0.97, rot: ci * 1.3, speed: 0.08 + ci * 0.01, alpha: 1 }); });
+      [2].forEach(function (ci) {
+        var c = zoneCircles[ci];
         var nodes = [];
-        for (var k = 0; k < 9; k++) {
-          var a2 = hash(ci, k, 1) * 6.283, d2 = c.r * (1.3 + hash(ci, k, 2) * 0.55);
+        for (var k = 0; k < 16; k++) {
+          var a2 = hash(ci, k, 1) * 6.283, d2 = c.r * (1.25 + hash(ci, k, 2) * 0.75);
           nodes.push([c.x + Math.cos(a2) * d2, c.y + Math.sin(a2) * d2]);
         }
         var links = [];
@@ -1407,6 +1463,40 @@
       var z = cam.z;
       function w2s(wx, wy) { return [W / 2 + (wx - cam.cx) * z, H / 2 + (wy - cam.cy) * z]; }
       function sizeAlpha(px) { return Math.min(1, px / 120) * (1 - Math.min(1, Math.max(0, (px - W * 2.5) / (W * 3)))); }
+
+      // Sphères en réseau : chaque rubrique est une structure de points connectés, en 3D, qui tourne.
+      // Visibles en vue d'ensemble ; elles s'effacent quand on plonge dans une rubrique.
+      var plexA = 1 - Math.min(1, Math.max(0, (F - 1.8) / 1.4));
+      if (plexA > 0.02) deco.plex.forEach(function (pl) {
+        var c = w2s(pl.x, pl.y), R = pl.r * z;
+        if (c[0] + R < 0 || c[0] - R > W || c[1] + R < 0 || c[1] - R > H) return;
+        var ang = pl.rot + t * pl.speed, ca = Math.cos(ang), sa = Math.sin(ang), tilt = 0.38, ct = Math.cos(tilt), st = Math.sin(tilt);
+        var P = deco.plexTpl.map(function (q) {
+          var x = q[0] * ca + q[2] * sa, zz = -q[0] * sa + q[2] * ca;
+          var y = q[1] * ct - zz * st, z2 = q[1] * st + zz * ct;
+          return [c[0] + x * R, c[1] + y * R, z2];
+        });
+        var base = plexA * pl.alpha;
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (base * 0.13).toFixed(3) + ')';
+        ctx.beginPath();
+        deco.plexLinks.forEach(function (l) { var a = P[l[0]], b = P[l[1]]; if (a[2] + b[2] < 0) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } });
+        ctx.stroke();
+        ctx.strokeStyle = 'rgba(' + PINK + ',' + (base * 0.42).toFixed(3) + ')';
+        ctx.beginPath();
+        deco.plexLinks.forEach(function (l) { var a = P[l[0]], b = P[l[1]]; if (a[2] + b[2] >= 0) { ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); } });
+        ctx.stroke();
+        var ps = Math.max(1.4, R * 0.012);
+        // Points : seuls les nœuds de la face avant sont dessinés (les liens suffisent pour l'arrière)
+        P.forEach(function (q, k) {
+          if (q[2] < 0) return;
+          var hot = k % 7 === 0;
+          ctx.globalAlpha = base * (0.35 + 0.65 * q[2]) * (hot ? 1 : 0.75);
+          var s2 = ps * (hot ? 2.6 : 1.3);
+          ctx.drawImage(hot ? spW : spP, q[0] - s2 * 2, q[1] - s2 * 2, s2 * 4, s2 * 4);
+        });
+        ctx.globalAlpha = 1;
+      });
 
       deco.helices.forEach(function (hx) {
         var len = hx.len * z, amp = hx.amp * z, c = w2s(hx.x, hx.y);
