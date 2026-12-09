@@ -218,6 +218,11 @@
       (illus && ILLUS[illus] ? '<div class="zhead__illus">' + ILLUS[illus] + '</div>' : '') + '</header>';
   }
 
+  // Rangée de chiffres clés (même style que dans « Qui je suis »)
+  function stats(arr) {
+    return '<div class="qui__stats">' + arr.map(function (c) { return '<div class="qstat"><b>' + esc(String(c.valeur)) + '</b><span>' + esc(c.texte) + '</span></div>'; }).join('') + '</div>';
+  }
+
   /* ---------- Zone 1 : Qui je suis ---------- */
   function renderQui() {
     var q = C.quiJeSuis, d = q.disc;
@@ -298,11 +303,19 @@
           its.map(function (it) { return '<div class="slot slot--step" data-slot="' + it.id + '"></div>'; }).join('') + '</div>';
       }).join('');
     }
+    // Chiffres calculés à partir des données (rien d'inventé)
+    var faites = P.experiences.filter(function (x) { return !x.avenir; }).length;
+    var st = stats([
+      { valeur: P.formation.length, texte: 'étapes de formation, du bac au Master' },
+      { valeur: faites, texte: 'expériences professionnelles en santé' },
+      { valeur: P.projets.length, texte: 'projets et engagements personnels' }
+    ]);
     return '<div class="panel parcours">' +
       zoneHead('02', 'Mon parcours', 'Formation, expériences professionnelles et projets personnels : les trois sphères de mon e-portfolio', 'echo') +
+      '<div class="parc__top">' + st + '<button type="button" class="link parc__coh" data-goto="coherence">Cohérence de mon parcours →</button></div>' +
       '<div class="tl">' +
       '<div class="tl__row tl__row--years"><span class="tl__label"></span><div class="tl__grid">' + YEARS.map(function (y) { return '<span class="tl__year">' + y + '</span>'; }).join('') + '</div></div>' +
-      '<div class="tl__axis" aria-hidden="true"></div>' +
+      '<svg class="tl__axis" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 H1000" class="tl__sig-base"/><path d="M0 5 H1000" pathLength="100" class="tl__sig-pulse"/></svg>' +
       '<div class="tl__row"><span class="tl__label"><i class="sph sph--f"></i>Formation</span><div class="tl__grid">' + cell(P.formation) + '</div></div>' +
       '<div class="tl__row"><span class="tl__label"><i class="sph sph--e"></i>Expériences professionnelles</span><div class="tl__grid">' + cell(P.experiences) + '</div></div>' +
       '<div class="tl__row tl__row--free"><span class="tl__label"><i class="sph sph--p"></i>Projets personnels et engagements</span><div class="tl__free">' +
@@ -325,19 +338,32 @@
 
   function renderCoherence() {
     var c = C.parcours.coherence;
-    var vir = c.virages.filter(function (v) { return true; }).map(function (v) {
-      return '<li class="vir"><span class="vir__from">' + esc(v.de) + '</span><span class="vir__arrow" aria-hidden="true"></span><span class="vir__to">' + esc(v.vers) + '</span>' +
-        (vis(v.pourquoi) ? '<p class="vir__why">' + fmt(v.pourquoi) + '</p>' : '') + '</li>';
-    }).join('');
+    // Trajectoire : les trois orientations successives reliées par un même fil
+    var etapes = [c.virages[0].de].concat(c.virages.map(function (v) { return v.vers; }));
+    var quand = ['LAS 1 et LAS 2', 'LAS 3', 'Master'];
+    var traj = '<div class="traj">' +
+      '<svg class="traj__line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 20 C230 -6 330 46 500 20 S770 -6 940 20" class="traj__base"/><path d="M60 20 C230 -6 330 46 500 20 S770 -6 940 20" pathLength="100" class="traj__pulse"/></svg>' +
+      '<ol class="traj__nodes">' + etapes.map(function (e, i) {
+        return '<li class="traj__n' + (i === etapes.length - 1 ? ' is-now' : '') + '"><i></i><b>' + esc(e) + '</b><span>' + quand[i] + '</span></li>';
+      }).join('') + '</ol>' +
+      '<div class="traj__whys">' + c.virages.map(function (v) { return '<p class="vir__why">' + (vis(v.pourquoi) ? fmt(v.pourquoi) : '') + '</p>'; }).join('') + '</div>' +
+      '</div>';
+    // Profil hybride : trois cercles qui se recoupent
+    var pos = [[140, 120], [300, 120], [220, 232]];
+    var venn = '<svg class="venn" viewBox="0 0 440 350" role="img" aria-label="Profil hybride : ' + c.piles.map(function (p) { return p.nom; }).join(', ') + '">' +
+      c.piles.map(function (p, i) {
+        var x = pos[i][0], y = pos[i][1], tx = x + (i === 0 ? -30 : i === 1 ? 30 : 0), ty = y + (i === 2 ? 46 : -42);
+        return '<circle cx="' + x + '" cy="' + y + '" r="100" class="venn__c venn__c--' + i + '"/>' +
+          '<text x="' + tx + '" y="' + ty + '" class="venn__t venn__t--' + i + '">' + esc(p.nom) + '</text>' +
+          p.items.map(function (s, k) { return '<text x="' + tx + '" y="' + (ty + 17 + k * 14) + '" class="venn__i">' + esc(s) + '</text>'; }).join('');
+      }).join('') +
+      '<circle cx="220" cy="155" r="5" class="venn__core"/><text x="220" y="176" class="venn__h">profil hybride</text></svg>';
     return '<div class="panel coh">' +
+      '<span class="h-label">Consigne : cohérence du parcours</span><h3 class="coh__title">' + esc(c.titre) + '</h3>' +
       '<div class="coh__grid">' +
-      '<section class="coh__a"><span class="h-label">Consigne : cohérence du parcours</span><h3 class="coh__title">' + esc(c.titre) + '</h3>' +
-      '<p>' + fmt(c.constat) + '</p><p class="coh__fil">' + fmt(c.fil) + '</p>' +
-      '<ul class="virs">' + vir + '</ul></section>' +
-      '<section class="coh__b"><span class="h-label">Ce que cela m’apporte</span>' +
-      '<div class="piles">' + c.piles.map(function (p, i) {
-        return '<div class="pile pile--' + i + '"><b>' + esc(p.nom) + '</b>' + p.items.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('') + '</div>';
-      }).join('') + '</div>' +
+      '<section class="coh__a"><p class="zlead">' + fmt(c.constat) + '</p>' + traj +
+      '<p class="coh__fil">' + fmt(c.fil) + '</p></section>' +
+      '<section class="coh__b"><span class="h-label">Ce que cela m’apporte</span>' + venn +
       '<p>' + fmt(c.apport) + '</p></section>' +
       '</div></div>';
   }
@@ -522,17 +548,28 @@
   /* ---------- Zone 4 : Développement ---------- */
   function renderDev() {
     var d = C.developpement;
+    // Trajectoire du projet : aujourd'hui, le stage visé, puis l'après-Master (affiché seulement s'il est renseigné)
+    var jalons = [
+      { k: 'Aujourd’hui', t: 'M1 Healthcare Business, ILIS', cls: 'is-done' },
+      { k: 'Court terme', t: d.projet.court, cls: 'is-next' }
+    ];
+    if (vis(d.projet.moyen)) jalons.push({ k: 'Après le Master', t: d.projet.moyen, cls: 'is-far' });
+    var traj = '<div class="ptraj ptraj--' + jalons.length + '">' +
+      '<svg class="ptraj__line" viewBox="0 0 1000 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5 H1000" class="tl__sig-base"/><path d="M0 5 H1000" pathLength="100" class="tl__sig-pulse"/></svg>' +
+      '<ol>' + jalons.map(function (j) { return '<li class="ptraj__n ' + j.cls + '"><i></i><span>' + j.k + '</span><p>' + fmt(j.t) + '</p></li>'; }).join('') + '</ol></div>';
+    var forces = d.forces.items.map(function (f) {
+      var sk = f.competence && SK[f.competence];
+      var inner = (sk ? '<span class="force__sig fam-' + FCLS[sk.famille] + '">' + SIG[f.competence] + '</span>' : '') + '<span class="force__txt"><b>' + esc(f.nom) + '</b><span>' + esc(f.detail) + '</span></span>';
+      return sk ? '<button type="button" class="force" data-goto="fiche-' + f.competence + '">' + inner + '</button>' : '<div class="force">' + inner + '</div>';
+    }).join('');
     return '<div class="panel dev">' +
       zoneHead('04', 'Mon développement', 'Outil de développement personnel et professionnel', 'dna') +
+      '<p class="zlead dev__lead">' + fmt(d.projet.pourquoi) + '</p>' +
+      '<section class="dev__projet"><h3 class="h-label">Mon projet professionnel</h3>' + traj + piste(d.projet.pisteMoyen) + '</section>' +
       '<div class="dev__grid">' +
       '<section class="dev__box dev__box--forces"><h3 class="h-label">Mes forces</h3><p class="muted">' + fmt(d.forces.intro) + '</p>' +
-      '<div class="forces">' + d.forces.items.map(function (f) { return '<div class="force"><b>' + esc(f.nom) + '</b><span>' + esc(f.detail) + '</span></div>'; }).join('') + '</div></section>' +
+      '<div class="forces">' + forces + '</div></section>' +
       (list(d.axes.items) || BROUILLON ? '<section class="dev__box dev__box--axes"><h3 class="h-label">Mes axes de progrès</h3><p class="muted">' + fmt(d.axes.intro) + '</p>' + list(d.axes.items) + piste(d.axes.piste) + '</section>' : '') +
-      '<section class="dev__box dev__box--projet"><h3 class="h-label">Mon projet professionnel</h3>' +
-      '<div class="proj"><div class="proj__step"><span>Court terme</span><p>' + fmt(d.projet.court) + '</p></div>' +
-      (vis(d.projet.moyen) ? '<div class="proj__step"><span>Après le Master</span><p>' + fmt(d.projet.moyen) + '</p></div>' : '') +
-      '</div>' + piste(d.projet.pisteMoyen) +
-      '<p class="proj__why">' + fmt(d.projet.pourquoi) + '</p></section>' +
       (list(d.plan.items) || BROUILLON ? '<section class="dev__box dev__box--plan"><h3 class="h-label">Mon plan d’action</h3><p class="muted">' + fmt(d.plan.intro) + '</p>' + list(d.plan.items, 'list list--plan') + piste(d.plan.piste) + '</section>' : '') +
       '</div>' +
       (vis(d.bilan) ? '<section class="dev__bilan"><h3 class="h-label">Ce que ce portfolio m’a appris</h3>' + paras(d.bilan) + '</section>' : '') +
@@ -559,12 +596,24 @@
         }).join('') + '</div></div>';
     }).join('');
     var bySkill = SKILL_IDS.map(function (id) {
-      var sk = SK[id];
-      return '<button type="button" class="pmap__row" data-goto="fiche-' + id + '"><span class="pmap__sk fam-' + FCLS[sk.famille] + '"><i></i>' + esc(sk.nom) + '</span><span class="pmap__p">' + fmt(sk.preuveTexte) + '</span><span class="pmap__go" aria-hidden="true">→</span></button>';
+      var sk = SK[id], n = (sk.preuves || []).filter(function (pid) { return PROOF[pid] && PROOF[pid].src; }).length;
+      return '<button type="button" class="pmap__row" data-goto="fiche-' + id + '"><span class="pmap__sig fam-' + FCLS[sk.famille] + '">' + (SIG[id] || '') + '</span>' +
+        '<span class="pmap__body"><span class="pmap__sk fam-' + FCLS[sk.famille] + '">' + esc(sk.nom) + '</span><span class="pmap__p">' + fmt(sk.preuveTexte) + '</span></span>' +
+        '<span class="pmap__n fam-' + FCLS[sk.famille] + '" title="' + n + ' preuve' + (n > 1 ? 's' : '') + ' en image">' + (n ? new Array(n + 1).join('<i></i>') : '<small>texte</small>') + '</span>' +
+        '<span class="pmap__go" aria-hidden="true">→</span></button>';
     }).join('');
     var refs = list(C.references.faites);
+    // Chiffres calculés à partir des fichiers réellement présents dans preuves/
+    var nImg = C.preuves.filter(function (p) { return PROOF[p.id] && PROOF[p.id].src; }).length;
+    var nSk = SKILL_IDS.filter(function (id) { return (SK[id].preuves || []).some(function (pid) { return PROOF[pid] && PROOF[pid].src; }); }).length;
+    var nAtt = C.preuves.filter(function (p) { return p.groupe === 'attestations' && PROOF[p.id] && PROOF[p.id].src; }).length;
     return '<div class="panel preuves">' +
       zoneHead('05', 'Mes preuves', 'Annexes : preuves et références') +
+      stats([
+        { valeur: nImg, texte: 'preuves en image' },
+        { valeur: nSk + ' / ' + SKILL_IDS.length, texte: 'compétences illustrées par au moins une image' },
+        { valeur: nAtt, texte: 'attestations et certificats' }
+      ]) +
       '<div class="preuves__grid">' +
       '<section class="preuves__map"><h3 class="h-label">Où trouver la preuve de chaque compétence</h3><div class="pmap">' + bySkill + '</div></section>' +
       '<section class="preuves__side">' + groups +

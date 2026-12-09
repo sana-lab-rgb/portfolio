@@ -537,10 +537,10 @@ window.PORTFOLIO = {
     forces: {
       intro: "Ce que mon parcours démontre le mieux à ce jour, preuves à l’appui :",
       items: [
-        { nom: "Fiabilité et rigueur", detail: "certifications BPC, contrôle qualité de données, contrôles de sécurité" },
-        { nom: "Transmettre", detail: "formation des utilisateurs chez EurAsport, Projet Voltaire Excellence" },
-        { nom: "Polyvalence", detail: "EHPAD, laboratoire, hôpital, licence pluridisciplinaire" },
-        { nom: "Organisation et leadership", detail: "coordination de TechNat’ILIS sur un an" }
+        { nom: "Fiabilité et rigueur", detail: "certifications BPC, contrôle qualité de données, contrôles de sécurité", competence: "fiabilite" },
+        { nom: "Transmettre", detail: "formation des utilisateurs chez EurAsport, Projet Voltaire Excellence", competence: "transmettre" },
+        { nom: "Polyvalence", detail: "EHPAD, laboratoire, hôpital, licence pluridisciplinaire", competence: "flexibilite" },
+        { nom: "Organisation et leadership", detail: "coordination de TechNat’ILIS sur un an", competence: "organisation" }
       ]
     },
     axes: {
