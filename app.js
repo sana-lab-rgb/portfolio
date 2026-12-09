@@ -868,6 +868,22 @@
         p.y = c.y + c.r - p.h / 2;
       }
     });
+    // Aucune zone ne doit toucher le noyau : si son encadré le chevauche, on décale toute la zone
+    // (encadré et tout son contenu) vers le haut ou vers le bas, loin du centre.
+    var GAP = 70, cL = coreN.x - coreN.w / 2 - GAP, cR = coreN.x + coreN.w / 2 + GAP;
+    var cT = coreN.y - coreN.h / 2 - GAP, cB = coreN.y + coreN.h / 2 + GAP;
+    var ZONE_ROOTS = { 'zone-qui': ['zone-qui'], 'zone-parcours': ['zone-parcours', 'coherence'], 'zone-competences': ['zone-competences'], 'zone-developpement': ['zone-developpement'], 'zone-preuves': ['zone-preuves'] };
+    function shiftTree(n, dy) { n.y += dy; if (n.y0 != null) n.y0 += dy; n.children.forEach(function (ch) { shiftTree(ch, dy); }); }
+    zoneCircles.forEach(function (c) {
+      var roots = (ZONE_ROOTS[c.id] || []).map(function (id) { return byId[id]; }).filter(Boolean);
+      if (!roots.length) return;
+      var L = Infinity, R = -Infinity, T = Infinity, B = -Infinity;
+      roots.forEach(function (n) { L = Math.min(L, n.x - n.w / 2); R = Math.max(R, n.x + n.w / 2); T = Math.min(T, n.y - n.h / 2); B = Math.max(B, n.y + n.h / 2); });
+      if (R <= cL || L >= cR || B <= cT || T >= cB) return; // pas de contact
+      var dy = c.y < 0 ? cT - B : cB - T;
+      // la cohérence est un enfant du parcours : on ne décale que les racines qui ne descendent pas d'une autre racine
+      roots.forEach(function (n) { if (!(n.parent && roots.indexOf(byId[n.parent]) >= 0)) shiftTree(n, dy); });
+    });
     // les descendants ancrés des cartes et constellations ont été calculés avant ce recentrage : on recalcule
     withEl.slice().sort(function (a, b) { return depth(a) - depth(b); }).forEach(function (n) {
       if (n.host && n.slot && n.host !== 'zone-parcours') {
