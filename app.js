@@ -701,6 +701,7 @@
   }
   function buildSvg(ZR) {
     var s = '<defs><radialGradient id="zg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E146FF" stop-opacity=".10"/><stop offset="45%" stop-color="#6D35E8" stop-opacity=".10"/><stop offset="100%" stop-color="#6D35E8" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="dotglow"><stop offset="0%" stop-color="#E146FF" stop-opacity=".55"/><stop offset="100%" stop-color="#E146FF" stop-opacity="0"/></radialGradient>' +
       '<radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E146FF" stop-opacity=".16"/><stop offset="55%" stop-color="#6D35E8" stop-opacity=".10"/><stop offset="100%" stop-color="#6D35E8" stop-opacity="0"/></radialGradient></defs>';
     // halo derrière le noyau, entouré d'un anneau de circuits
     s += '<circle cx="0" cy="0" r="1150" fill="url(#cg)"/>';
@@ -728,15 +729,32 @@
       });
     });
     s += '<path class="circuit circuit--glow" d="' + d + '"/><path class="circuit" d="' + d + '"/>' + nodesSvg;
-    traces.forEach(function (tr, i) {
-      s += '<path class="circuit-pulse" style="animation-delay:' + (-i * 1.4) + 's" pathLength="1000" d="' + tr.d + '"/>';
-    });
     zoneCircles.forEach(function (c) {
       s += '<g class="zone" data-zone="' + c.id + '"><circle class="zone__fill" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '" fill="url(#zg)"/>' +
         '<circle class="zone__ring" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/>' +
         '<circle class="zone__ring2" cx="' + c.x + '" cy="' + c.y + '" r="' + (c.r + 26) + '"/>' +
         '<circle class="zone__pulse" cx="' + c.x + '" cy="' + c.y + '" r="' + c.r + '"/></g>';
     });
+    // Boucle continue dans le sens des aiguilles d'une montre :
+    // piste vers la zone suivante, puis arc le long de son anneau jusqu'à la piste d'après.
+    var loop = '';
+    traces.forEach(function (tr, i) {
+      loop += (i === 0 ? tr.d : tr.d.replace(/^M/, 'L'));
+      var c = zoneCircles[(i + 1) % n], nx2 = zoneCircles[(i + 2) % n];
+      var end = tr.d.trim().split(' L').pop().split(' ').map(Number);
+      var dx2 = nx2.x - c.x, dy2 = nx2.y - c.y, L2 = Math.hypot(dx2, dy2);
+      var ex = c.x + dx2 / L2 * c.r, ey = c.y + dy2 / L2 * c.r;
+      var a1 = Math.atan2(end[1] - c.y, end[0] - c.x), a2 = Math.atan2(ey - c.y, ex - c.x);
+      var delta = ((a2 - a1) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI); // > 0 = sens horaire à l'écran
+      loop += ' A' + c.r + ' ' + c.r + ' 0 ' + (delta > Math.PI ? 1 : 0) + ' 1 ' + ex.toFixed(1) + ' ' + ey.toFixed(1) + ' ';
+    });
+    s += '<path id="loop-path" class="loop-path" d="' + loop + 'Z"/>';
+    if (!REDUCED) {
+      for (var k = 0; k < 4; k++) {
+        s += '<circle class="loop-dot" r="34"><animateMotion dur="26s" repeatCount="indefinite" begin="' + (-k * 6.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>' +
+          '<circle class="loop-dot loop-dot--core" r="13"><animateMotion dur="26s" repeatCount="indefinite" begin="' + (-k * 6.5) + 's"><mpath href="#loop-path"/></animateMotion></circle>';
+      }
+    }
     svg.innerHTML = s;
   }
 
@@ -1205,6 +1223,137 @@
   }
 
   /* ================================================================
+     5 bis. FOND ANIMÉ : hélices d'ADN, tracés cardiaques, réseau de neurones
+     Dessiné sur un canvas fixe, derrière tout le reste, à faible opacité.
+     ================================================================ */
+  function startBackground() {
+    var cv = document.getElementById('bg-anim');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, neurons = [], signals = [], last = 0;
+    var VIOLET = '183, 156, 255', PINK = '225, 70, 255', SOFT = '255, 122, 217';
+
+    function resize() {
+      dpr = 1; // le fond est flou et discret : la pleine résolution n'apporte rien et coûte cher
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.round(Math.min(34, Math.max(14, W * H / 42000)));
+      neurons = [];
+      for (var i = 0; i < count; i++) {
+        neurons.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * 6, vy: (Math.random() - .5) * 6, r: 1.6 + Math.random() * 1.8, glow: 0 });
+      }
+      signals = [];
+    }
+
+    // Hélice d'ADN : deux brins en sinusoïde, barreaux entre eux, profondeur simulée
+    function helix(cx, cy, len, angle, amp, t, alpha) {
+      ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+      var step = 9, k = 0.045;
+      for (var y = -len / 2; y <= len / 2; y += step) {
+        var ph = y * k + t;
+        var x1 = Math.sin(ph) * amp, x2 = Math.sin(ph + Math.PI) * amp;
+        var d1 = (Math.cos(ph) + 1) / 2, d2 = (Math.cos(ph + Math.PI) + 1) / 2;
+        var fade = 1 - Math.pow(Math.abs(y) / (len / 2), 3);
+        if (Math.round(y / step) % 3 === 0) {
+          ctx.strokeStyle = 'rgba(' + VIOLET + ',' + (alpha * 0.45 * fade).toFixed(3) + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(' + PINK + ',' + (alpha * (0.35 + 0.65 * d1) * fade).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x1, y, 1.2 + 1.8 * d1, 0, 6.283); ctx.fill();
+        ctx.fillStyle = 'rgba(' + VIOLET + ',' + (alpha * (0.35 + 0.65 * d2) * fade).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(x2, y, 1.2 + 1.8 * d2, 0, 6.283); ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Tracé cardiaque qui défile, avec une tête lumineuse
+    var BEAT = [[0, 0], [0.30, 0], [0.34, -0.12], [0.38, 0], [0.44, 0], [0.47, 0.16], [0.5, -1], [0.53, 0.42], [0.56, 0], [0.64, 0], [0.70, -0.22], [0.76, 0], [1, 0]];
+    function ecg(y, amp, period, speed, t, alpha) {
+      var off = (t * speed) % period;
+      ctx.lineWidth = 1.2; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(' + SOFT + ',' + alpha.toFixed(3) + ')';
+      ctx.beginPath();
+      for (var x0 = -period + off; x0 < W + period; x0 += period) {
+        BEAT.forEach(function (p, i) {
+          var x = x0 + p[0] * period, yy = y + p[1] * amp;
+          if (x0 === -period + off && i === 0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        });
+      }
+      ctx.stroke();
+      // tête lumineuse
+      var hx = (t * speed * 1.6) % (W + 200) - 100;
+      var g = ctx.createRadialGradient(hx, y, 0, hx, y, 60);
+      g.addColorStop(0, 'rgba(' + PINK + ',' + (alpha * 1.6).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + PINK + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(hx - 60, y - 60, 120, 120);
+    }
+
+    function frame(now) {
+      // 24 images par seconde suffisent pour un décor lent ; on laisse le reste au zoom
+      if (!REDUCED && now - last < 41) { requestAnimationFrame(frame); return; }
+      var t = now / 1000, dt = Math.min(0.08, (now - last) / 1000 || 0); last = now;
+      ctx.clearRect(0, 0, W, H);
+
+      // Neurones : connexions entre voisins, influx qui voyagent d'un neurone à l'autre
+      var maxD = Math.min(190, Math.max(130, W / 9));
+      neurons.forEach(function (n) {
+        n.x += n.vx * dt; n.y += n.vy * dt;
+        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20;
+        if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
+        n.glow = Math.max(0, n.glow - dt * 0.8);
+      });
+      ctx.lineWidth = 1;
+      for (var i = 0; i < neurons.length; i++) {
+        for (var j = i + 1; j < neurons.length; j++) {
+          var a = neurons[i], b = neurons[j], dx = a.x - b.x, dy = a.y - b.y, dd = Math.sqrt(dx * dx + dy * dy);
+          if (dd < maxD) {
+            ctx.strokeStyle = 'rgba(' + VIOLET + ',' + ((1 - dd / maxD) * 0.13).toFixed(3) + ')';
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+      }
+      if (!REDUCED && Math.random() < dt * 1.2 && neurons.length > 1) {
+        var from = neurons[Math.floor(Math.random() * neurons.length)], best = null, bd = 1e9;
+        neurons.forEach(function (m) { var d0 = Math.hypot(m.x - from.x, m.y - from.y); if (m !== from && d0 < maxD && d0 < bd) { bd = d0; best = m; } });
+        if (best) { signals.push({ a: from, b: best, p: 0 }); from.glow = 1; }
+      }
+      signals = signals.filter(function (s) {
+        s.p += dt * 0.9;
+        if (s.p >= 1) { s.b.glow = 1; return false; }
+        var x = s.a.x + (s.b.x - s.a.x) * s.p, y = s.a.y + (s.b.y - s.a.y) * s.p;
+        ctx.fillStyle = 'rgba(' + SOFT + ',0.7)';
+        ctx.beginPath(); ctx.arc(x, y, 1.8, 0, 6.283); ctx.fill();
+        return true;
+      });
+      neurons.forEach(function (n) {
+        if (n.glow > 0) {
+          var g = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, 16);
+          g.addColorStop(0, 'rgba(' + PINK + ',' + (0.35 * n.glow).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + PINK + ',0)');
+          ctx.fillStyle = g; ctx.fillRect(n.x - 16, n.y - 16, 32, 32);
+        }
+        ctx.fillStyle = 'rgba(' + VIOLET + ',' + (0.32 + 0.5 * n.glow).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill();
+      });
+
+      // Hélices d'ADN sur les bords, qui tournent lentement
+      var small = W < 760;
+      helix(W * 0.06, H * 0.5, H * 0.9, 0.08, small ? 14 : 24, t * 0.9, 0.42);
+      helix(W * 0.94, H * 0.45, H * 0.85, -0.1, small ? 14 : 24, -t * 0.8 + 1.5, 0.42);
+      if (!small) helix(W * 0.5, H * 0.93, W * 0.42, Math.PI / 2, 16, t * 0.7 + 3, 0.22);
+
+      // Rythme cardiaque en haut et en bas de l'écran
+      ecg(H * 0.16, small ? 16 : 26, small ? 170 : 260, 38, t, 0.10);
+      ecg(H * 0.84, small ? 14 : 22, small ? 150 : 220, 30, t + 7, 0.08);
+
+      if (!REDUCED) requestAnimationFrame(frame);
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    requestAnimationFrame(frame);
+  }
+
+  /* ================================================================
      6. DÉMARRAGE
      ================================================================ */
   function start() {
@@ -1214,6 +1363,7 @@
     gridEl = document.getElementById('grid');
     sheet = document.getElementById('sheet');
     measureViewport();
+    startBackground();
     buildWorld();
     layoutWorld();
     paintVisited();
