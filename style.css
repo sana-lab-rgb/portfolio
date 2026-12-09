@@ -723,13 +723,23 @@ h2, h3, h4 { font-family: var(--ff-title); font-weight: 600; letter-spacing: -.0
 .grc__cours h4 { font-size: 16px; margin-bottom: 6px; }
 .mx { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
 .mx th, .mx td { padding: 0; text-align: center; border-bottom: 1px solid var(--line); }
-.mx thead th { height: 150px; vertical-align: bottom; border-bottom: 1px solid var(--line-2); }
+.mx thead th { vertical-align: bottom; border-bottom: 1px solid var(--line-2); }
+/* Titres de colonnes à l'horizontale (lisibles sans tourner la tête), en quinconce pour tenir dans la largeur */
+.mx__h { position: relative; height: 104px; }
 .mx__h button {
-  background: none; border: 0; cursor: pointer; padding: 0 0 10px; color: var(--fc);
-  writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--ff-title); font-weight: 600; font-size: 14.5px;
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); white-space: nowrap;
+  background: none; border: 0; cursor: pointer; padding: 0; color: var(--fc);
+  font-family: var(--ff-title); font-weight: 600; font-size: 14.5px; line-height: 1;
 }
+.mx__h:nth-child(3n) button { bottom: 38px; }
+.mx__h:nth-child(3n+1) button { bottom: 68px; }
+.mx__h:nth-child(3n) button::after, .mx__h:nth-child(3n+1) button::after {
+  content: ""; position: absolute; left: 50%; top: calc(100% + 5px); border-left: 1px solid currentColor; opacity: .35;
+}
+.mx__h:nth-child(3n) button::after { height: 22px; }
+.mx__h:nth-child(3n+1) button::after { height: 52px; }
 .mx__h button:hover, .mx__h button:focus-visible { color: #fff; outline: none; }
-.mx__row { text-align: left !important; font-weight: 500; padding: 9px 12px 9px 0 !important; white-space: nowrap; font-size: 14px; }
+.mx__row { text-align: left !important; font-weight: 500; padding: 9px 12px 9px 0 !important; width: 150px; font-size: 14px; line-height: 1.25; }
 .mx td { height: 38px; }
 .mx__dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 12px var(--fc); }
 .mx__tot { font-family: var(--ff-title); color: var(--muted); width: 56px; font-size: 14px; }
