@@ -721,6 +721,7 @@
   function buildWorld() {
     var portrait = vw / vh < 0.8;
     var RX = portrait ? 1500 : 1900, RY = portrait ? 2200 : 1350;
+    var TOP_Y = -(860 + 575 + 120); // rond du haut : ne touche ni le noyau central (r 860) ni le portrait
     var ZR = 575;
     var angles = [-90, -18, 54, 126, 198];
 
@@ -730,6 +731,7 @@
     C.zones.forEach(function (z, i) {
       var a = angles[i] * Math.PI / 180;
       var zx = RX * Math.cos(a), zy = RY * Math.sin(a);
+      if (angles[i] === -90) zy = Math.min(zy, TOP_Y);
       zoneCircles.push({ id: 'zone-' + z.id, x: zx, y: zy, r: ZR, num: z.num, titre: z.titre });
       addNode({ id: 'zl-' + z.id, kind: 'label', title: z.titre, parent: 'overview', html: renderZoneLabel(z, ZR * 1000 / (portrait ? 1500 : 1000), Math.atan2(zy, zx)), dw: 1000, w: portrait ? 1500 : 1000, rw: 1560, x: zx, y: zy, focusable: false, clickTo: 'zone-' + z.id });
       z.cx = zx; z.cy = zy;
