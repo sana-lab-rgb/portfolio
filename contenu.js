@@ -80,8 +80,7 @@ window.PORTFOLIO = {
     // cecr : 1 = A1 … 6 = C2 ; null = pas de niveau officiel
     langues: [
       { nom: "Anglais", niveau: "B2", cecr: 4 },
-      { nom: "Espagnol", niveau: "B1", cecr: 3 },
-      { nom: "Arabe", niveau: "en autodidacte", cecr: null }
+      { nom: "Espagnol", niveau: "B1", cecr: 3 }
     ],
     // Indicateurs : ratio entre 0 et 1 pour la jauge circulaire, null pour un badge
     indicateurs: [
@@ -143,10 +142,10 @@ window.PORTFOLIO = {
         details: ["Je proposais et animais des activités éducatives et j’accompagnais les jeunes dans leur quotidien.", "Cette expérience m’a appris la patience, l’adaptation à chaque personne et le sens des responsabilités."],
         competences: ["flexibilite"] },
       { id: "p-braderie", annee: "[À COMPLÉTER PAR SANA : année et cadre (bénévole ou job)]", titre: "Gestion des flux à la Braderie de Lille", lieu: "Braderie de Lille",
-        details: ["Réguler le passage de la foule dans les zones très fréquentées, orienter et renseigner les visiteurs, et repérer les situations à risque pour prévenir les équipes de sécurité.", "Un événement qui rassemble des centaines de milliers de personnes : il m’a demandé calme, réactivité et sens de l’orientation."],
+        details: ["Réguler le passage de la foule dans les zones très fréquentées, orienter et renseigner les visiteurs, et repérer les situations à risque pour prévenir les équipes de sécurité.", "Un vrai **contact avec le public** : j’accueillais et guidais les visiteurs à leur sortie des stations Ilévia, en répondant à leurs questions.", "Un événement qui rassemble des centaines de milliers de personnes : il m’a demandé calme, réactivité et sens de l’orientation."],
         competences: ["flexibilite"] },
       { id: "p-autodidacte", annee: "En continu", titre: "Apprendre par moi-même", lieu: "Projets personnels",
-        details: ["J’apprends l’arabe seule et j’ai acquis les bases de la guitare.", "J’ai appris à cuisiner des spécialités algériennes.", "J’ai envie de me lancer dans la couture et de reprendre un sport collectif."],
+        details: ["J’ai acquis seule les bases de la guitare.","J’ai appris à cuisiner des spécialités algériennes.", "J’ai envie de me lancer dans la couture et de reprendre un sport collectif."],
         competences: ["curiosite", "perseverance"] }
     ],
     coherence: {
@@ -157,7 +156,7 @@ window.PORTFOLIO = {
         { de: "Maïeutique", vers: "Ingénierie biomédicale", pourquoi: "Je n’ai pas réussi à entrer en maïeutique, deux fois. En travaillant en EHPAD, j’ai compris que j’aimais le contact avec les patients, mais pas le soin direct." },
         { de: "Ingénierie biomédicale", vers: "Healthcare Business", pourquoi: "À l’ILIS, on dit souvent que l’on fait « la médecine indirecte ». J’aime ce mélange : le côté scientifique, le côté manuel des dispositifs médicaux, et le contact. Je veux un métier utile, où chaque jour est différent." }
       ],
-      apport: "Cette « incohérence » me donne un **profil hybride** : le terrain (EHPAD, CHU), la technique (biomédical chez EurAsport) et le business (Master Healthcare Business). C’est précisément la combinaison recherchée pour les postes de technico-commercial et d’ingénieur d’application en dispositifs médicaux, qui doivent comprendre à la fois le produit et le quotidien des soignants.",
+      apport: "Cette « incohérence » me donne un **profil hybride** : le terrain (EHPAD, CHU), la technique (biomédical chez EurAsport) et le business (Master Healthcare Business). C’est précisément la combinaison recherchée chez une technico-commerciale en dispositifs médicaux : connaître le produit et le quotidien des soignants, mais surtout savoir **le présenter, convaincre, négocier et entretenir une relation client** dans la durée. Ce côté commercial, je le construis aujourd’hui avec mon Master et le cours de Gestion de la Relation Client.",
       piles: [
         { nom: "Terrain", items: ["EHPAD", "CHU de Lille"] },
         { nom: "Technique", items: ["EurAsport", "Licence option biomédicale"] },
@@ -256,8 +255,8 @@ window.PORTFOLIO = {
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
       plan: [],
-      preuves: ["attestation-chu", "technatilis"],
-      preuveTexte: "Missions de coordination décrites dans mes stages au CHU de Lille et dans mon job en EHPAD.",
+      preuves: ["attestation-chu", "lettre-recommandation", "technatilis"],
+      preuveTexte: "Missions de coordination décrites dans mes stages au CHU de Lille et dans mon job en EHPAD. Chez EurAsport, mon responsable de stage souligne que j’ai su « collaborer efficacement avec [mes] collègues pour atteindre des objectifs communs ».",
       sources: ["ehpad", "chu", "technatilis"],
       pistes: {
         axes: "Travailler avec des services qui ont des objectifs différents des miens (logique commerciale contre logique de soin).",
@@ -308,7 +307,8 @@ window.PORTFOLIO = {
         "Chez EurAsport, j’ai réalisé des **contrôles de sécurité**, du **calibrage** et de la **maintenance de premier niveau** sur des dispositifs médicaux et des équipements scientifiques, dont le système **Vyntus** d’analyse des échanges gazeux à l’effort. J’ai aussi **monté et mis en service une balance impédancemètre Tanita MC-980MA**.",
         "En EHPAD, j’appliquais des protocoles d’hygiène, de sécurité et de qualité.",
         "Au CHU, je respectais le secret médical, les BPC et la **pseudonymisation des données** des patients, sans jamais rien sortir du service. Au laboratoire, les données des participants restaient anonymes et chaque équipement était contrôlé avant utilisation.",
-        "Lors du contrôle qualité des données cliniques, **j’ai repéré des incohérences** entre les documents sources et les cahiers d’observation, et je les ai signalées pour correction."
+        "Lors du contrôle qualité des données cliniques, **j’ai repéré des incohérences** entre les documents sources et les cahiers d’observation, et je les ai signalées pour correction.",
+        "Chez EurAsport, la lettre de recommandation de mon responsable de stage indique que j’ai abordé chacune de mes missions **« avec rigueur et sens de l’organisation »**."
       ],
       complement: "Par respect de la confidentialité, aucune donnée, aucun patient et aucune étude ne sont présentés dans ce portfolio.",
       analyse: "Cette expérience m’a appris qu’un détail mal contrôlé peut fausser toute une étude.",
@@ -316,8 +316,8 @@ window.PORTFOLIO = {
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
       plan: [],
-      preuves: ["certificats-bpc", "tanita", "laboratoire"],
-      preuveTexte: "Certifications BPC ICH E6(R3) et SINCERE. Projet Voltaire, niveau Excellence, pour la fiabilité de mes écrits.",
+      preuves: ["certificats-bpc", "lettre-recommandation", "tanita", "laboratoire"],
+      preuveTexte: "Certifications BPC ICH E6(R3) et SINCERE. Lettre de recommandation EurAsport. Projet Voltaire, niveau Excellence, pour la fiabilité de mes écrits.",
       sources: ["chu", "eurasport", "ehpad"],
       pistes: {
         niveau: "C’est la compétence la mieux prouvée par des faits (certifications, contrôle qualité, contrôles de sécurité). Un niveau intermédiaire à confirmé est défendable, à valider par Sana.",
@@ -389,8 +389,8 @@ window.PORTFOLIO = {
       attendus: "Le cycle de vente d’un dispositif médical est long : référencement, essais, appels d’offres. Il faut relancer, revenir, et accepter qu’une décision prenne des mois.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "J’**apprends l’arabe seule** et j’ai acquis **les bases de la guitare** en autodidacte.",
-        "[À COMPLÉTER PAR SANA : depuis quand, comment tu t’organises (durée, rythme)]",
+        "J’ai acquis **les bases de la guitare** en autodidacte.",
+        "[À COMPLÉTER PAR SANA : depuis quand tu joues de la guitare, à quel rythme]",
         "Mon plus bel exemple de persévérance est mon parcours : **j’ai tenté deux fois d’entrer en maïeutique** sans y parvenir. C’était difficile, mais au lieu d’abandonner, j’ai rebondi vers l’ingénierie biomédicale puis le Healthcare Business, où j’ai trouvé une voie qui me correspond encore mieux."
       ],
       analyse: "[À COMPLÉTER PAR SANA : ce qui te fait tenir quand c’est difficile]",
@@ -403,7 +403,7 @@ window.PORTFOLIO = {
       sources: ["autodidacte", "licence"],
       pistes: {
         analyse: "Un exemple tiré des études (passage de LAS en LAS, réorientation) serait plus fort qu’un loisir pour un recruteur.",
-        plan: ["Se fixer un objectif mesurable en arabe (niveau visé, date) et le suivre."]
+        plan: ["Se fixer un objectif mesurable en guitare (morceau visé, date) et le suivre."]
       }
     },
 
@@ -418,15 +418,16 @@ window.PORTFOLIO = {
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
         "Comme **hôtelière polyvalente en EHPAD**, dans deux résidences (Tourcoing et Roubaix), j’enchaînais sur une même journée le service du petit-déjeuner, l’entretien des chambres et des espaces communs, puis le service du déjeuner et du goûter, en lien avec les aides-soignantes et les infirmières.",
-        "J’ai aussi **géré des flux lors de la Braderie de Lille** (réguler la foule, orienter les visiteurs, alerter la sécurité) et travaillé comme **monitrice éducatrice** en 2026, auprès de jeunes en difficulté.",
-        "Ma **licence Ingénierie et Management de la Santé** était pluridisciplinaire, avec des matières très différentes et des attentes exigeantes."
+        "J’ai aussi **géré des flux lors de la Braderie de Lille** (réguler la foule, guider les visiteurs à la sortie des stations Ilévia, alerter la sécurité) et travaillé comme **monitrice éducatrice** en 2026, auprès de jeunes en difficulté.",
+        "Ma **licence Ingénierie et Management de la Santé** était pluridisciplinaire, avec des matières très différentes et des attentes exigeantes.",
+        "Chez EurAsport, mes missions étaient « variées et exigeantes » selon mon responsable de stage, qui écrit dans sa lettre de recommandation que mes compétences et mon savoir-être me permettent **« de m’adapter rapidement à des situations variées »**."
       ],
       analyse: "[À COMPLÉTER PAR SANA : comment tu t’adaptes à un nouveau lieu ou à une nouvelle tâche, ce qui t’aide, ce qui te coûte]",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
       plan: [],
-      preuves: ["ehpad", "maquette-licence", "monitrice"],
+      preuves: ["lettre-recommandation", "ehpad", "maquette-licence", "monitrice"],
       preuveTexte: "Diversité de mes expériences : EHPAD, laboratoire, hôpital, animation, événementiel.",
       sources: ["ehpad", "jobs", "licence", "eurasport", "chu"],
       pistes: {
@@ -471,17 +472,18 @@ window.PORTFOLIO = {
       attendus: "Les dispositifs médicaux évoluent vite : nouvelles technologies, nouvelle réglementation européenne (règlement 2017/745). Un technico-commercial doit apprendre en continu pour rester crédible face à des experts.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "J’apprends **l’arabe seule**, j’ai acquis **les bases de la guitare**, et j’ai appris à cuisiner des **spécialités algériennes** en reproduisant les recettes familiales, ce qui me relie à mes origines.",
+        "J’ai acquis seule **les bases de la guitare**, et j’ai appris à cuisiner des **spécialités algériennes** en reproduisant les recettes familiales, ce qui me relie à mes origines.",
         "J’ai envie de me lancer dans la couture, pour son côté manuel et créatif, dans la continuité de mon goût pour comprendre et fabriquer. J’aimerais aussi reprendre un sport collectif, pour l’esprit d’équipe.",
-        "Mon parcours m’a fait passer de la maïeutique à l’ingénierie biomédicale, puis au Healthcare Business."
+        "Mon parcours m’a fait passer de la maïeutique à l’ingénierie biomédicale, puis au Healthcare Business.",
+        "Dans sa lettre de recommandation, le responsable technique de la plateforme EurAsport souligne que je me suis distinguée par ma **« curiosité intellectuelle »** et ma **« sociabilité »** tout au long de mon stage."
       ],
       analyse: "[À COMPLÉTER PAR SANA : comment tu apprends seule (méthode, ressources), ce que ça dit de toi]",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
       plan: [],
-      preuves: ["endoprothese", "cuisine"],
-      preuveTexte: "Mes apprentissages en autodidacte.",
+      preuves: ["lettre-recommandation", "endoprothese", "cuisine"],
+      preuveTexte: "Lettre de recommandation de mon maître de stage chez EurAsport, et mes apprentissages en autodidacte.",
       sources: ["autodidacte", "licence"],
       pistes: {
         axes: "Tourner cette curiosité vers le marché : suivre l’actualité des dispositifs médicaux et des entreprises du secteur.",
@@ -619,6 +621,11 @@ window.PORTFOLIO = {
       legende: "Attestation de stage d’attachée de recherche clinique, Institut Cœur Poumon, avril à juin 2026.",
       demontre: "Mon expérience en milieu hospitalier et en coordination avec les équipes médicales et de recherche.",
       competences: ["equipe", "fiabilite"] },
+    { id: "lettre-recommandation", fichier: "lettre-recommandation", groupe: "attestations",
+      titre: "Lettre de recommandation EurAsport",
+      legende: "Lettre de recommandation du responsable technique de la plateforme de recherche EurAsport (Université de Lille), datée du 15 décembre 2025, à la fin de mon stage. Ses coordonnées et sa signature sont masquées.",
+      demontre: "Un regard extérieur sur mon travail : curiosité intellectuelle, sociabilité, rigueur, sens de l’organisation, autonomie et capacité à m’adapter.",
+      competences: ["curiosite", "fiabilite", "flexibilite", "equipe"] },
     { id: "certificats-bpc", fichier: "certificats-bpc", groupe: "attestations",
       titre: "Certificats BPC",
       legende: "Attestations de réussite ICH E6(R3) (Bonnes Pratiques Cliniques) et SINCERE (intégrité scientifique), GIRCI Île-de-France, mai 2026, 100 % de réussite.",
