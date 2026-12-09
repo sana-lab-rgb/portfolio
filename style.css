@@ -1214,6 +1214,8 @@ kbd, .tag, .core__eyebrow, .fn__n, .fn__t, .zlabel__num, .zlabel__hint, .zhead__
 .tl__sig-base { fill: none; stroke: rgba(196, 160, 255, .35); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .tl__sig-pulse { fill: none; stroke: #FF9BE6; stroke-width: 3; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-dasharray: 6 94; animation: illus-run 7s linear infinite; filter: drop-shadow(0 0 5px #E146FF); }
 
+.qui__contact { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
 /* Parcours */
 .parc__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin: -6px 0 30px; }
 .parc__top .qui__stats { margin: 0; flex: 1; max-width: 760px; }

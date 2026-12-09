@@ -28,10 +28,10 @@ window.PORTFOLIO = {
     sousTitre: "Gestion de la Relation Client",
     formation: "Master 1 Healthcare Business et Recherche Clinique, option Healthcare Business",
     ecole: "ILIS, UFR3S, Université de Lille, Loos",
-    accroche: "[À COMPLÉTER PAR SANA : valider ou réécrire la phrase d’accroche]",
-    pisteAccroche: "Du terrain hospitalier au dispositif médical, je construis un profil entre soin, technique et business.",
-    recherche: "Je recherche un stage technico-commercial de 5 mois à partir de mars.",
+    accroche: "Du terrain hospitalier au dispositif médical, je construis un profil entre soin, technique et business.",
+    recherche: "Je recherche un stage technico-commercial de 5 mois, du 22 mars au 21 août 2027.",
     linkedin: "https://www.linkedin.com/in/sana-tarafi",
+    email: "sanaproemail@gmail.com",
     annee: "2026-2027"
   },
 
@@ -56,16 +56,17 @@ window.PORTFOLIO = {
     enBref: [
       "Je suis en **Master 1 Healthcare Business et Recherche Clinique**, option Healthcare Business, à l’ILIS (Université de Lille).",
       "Diplômée d’une **licence Ingénierie et Management de la Santé**, option ingénierie biomédicale, j’ai travaillé en EHPAD, en laboratoire de recherche et à l’hôpital.",
-      "Je recherche un **stage technico-commercial de 5 mois à partir de mars**, dans les dispositifs médicaux."
+      "Je recherche un **stage technico-commercial de 5 mois, du 22 mars au 21 août 2027**, dans les dispositifs médicaux."
     ],
     moteur: [
-      "Je suis passionnée par les **dispositifs médicaux** et par **l’innovation** en santé.",
-      "[À COMPLÉTER PAR SANA : d’où vient cette passion, un dispositif ou un moment qui t’a marquée]"
+      "Mon père est électricien : depuis petite, j’aime **manipuler et comprendre le fonctionnement des objets** (bricolage, informatique, consoles).",
+      "J’ai aussi vécu auprès de mes grands-parents en fin de vie, chacun avec une pathologie différente. **La santé et le soin** sont devenus une vraie source de motivation.",
+      "Les deux se sont rejoints chez EurAsport, quand j’ai **monté moi-même un dispositif**, puis que je l’ai présenté et utilisé dans un protocole de recherche."
     ],
     disc: {
-      intro: "J’ai réalisé un test DISC, un outil qui décrit les préférences de comportement selon quatre styles.",
-      resultat: "Mon profil fait ressortir une dominante **D (dominance)** et **S (stabilité)**. Je refais le test pour confirmer ce résultat.",
-      lecture: "[À COMPLÉTER PAR SANA : résultat du second test, et un exemple où ton côté D ou ton côté S s’est vu]",
+      intro: "J’ai réalisé un test DISC dans le cadre d’un cours de management de projet. C’est un outil qui décrit les préférences de comportement selon quatre styles.",
+      resultat: "Mon profil fait ressortir une dominante **D (dominance)** et **S (stabilité)**.",
+      lecture: "Mon côté **D** se voit quand un groupe manque de rythme : je n’hésite pas à donner mon avis et à distribuer la parole pour avancer. Mon côté **S** se voit dans l’attention que je porte au bien-être de chacun et dans mon goût pour une méthode claire, que l’on tient, tout en restant ouverte à l’amélioration.",
       piste: "D et S semblent opposés : l’un va vite vers le résultat, l’autre cherche la stabilité du groupe. C’est une tension intéressante à analyser avec l’exemple de TechNat’ILIS.",
       dominants: ["D", "S"],
       preuve: "test-disc"
@@ -107,11 +108,11 @@ window.PORTFOLIO = {
       { id: "f-bac", col: 1, span: 1, annee: "2022", titre: "Baccalauréat scientifique", lieu: "Lycée Émile Zola, Wattrelos",
         details: ["Mention assez bien."] },
       { id: "f-las1", col: 2, span: 1, annee: "2022-2023", titre: "LAS 1 Sciences pour la santé", lieu: "UFR3S, Université de Lille", option: "Option maïeutique",
-        details: ["[À COMPLÉTER PAR SANA : pourquoi ce choix, ce que tu en retiens]"] },
+        details: ["Mon projet était de devenir sage-femme : aider, soigner et vivre un moment unique auprès des femmes."] },
       { id: "f-l1", col: 3, span: 1, annee: "2023-2024", titre: "L1 Sciences pour la santé", lieu: "UFR3S, Université de Lille",
-        details: ["[À COMPLÉTER PAR SANA : pourquoi cette année de L1 après la LAS 1]"] },
+        details: ["J’ai refait une première année pour tenter à nouveau la maïeutique."] },
       { id: "f-las2", col: 4, span: 1, annee: "2024-2025", titre: "LAS 2 Ingénierie et Management de la Santé", lieu: "ILIS, UFR3S, Loos", option: "Option maïeutique",
-        details: ["[À COMPLÉTER PAR SANA : ce que tu y as appris]"] },
+        details: ["C’est cette année-là que j’ai coordonné la conférence TechNat’ILIS."] },
       { id: "f-las3", col: 5, span: 1, annee: "2025-2026", titre: "LAS 3 Ingénierie et Management de la Santé", lieu: "ILIS, UFR3S, Loos", option: "Option ingénierie biomédicale",
         details: ["Qualité, réglementation et environnement clinique.", "Licence obtenue."] },
       { id: "f-master", col: 6, span: 2, annee: "2026-2028", titre: "Master HBRC, option Healthcare Business", lieu: "ILIS, UFR3S, Loos",
@@ -119,7 +120,7 @@ window.PORTFOLIO = {
     ],
     experiences: [
       { id: "x-ehpad", col: 3, annee: "2023-2024", titre: "Hôtelière polyvalente en EHPAD", lieu: "Résidences Les Orchidées, Tourcoing et Roubaix",
-        details: ["Respect des protocoles d’hygiène, de sécurité et de qualité.", "Polyvalence et travail en équipe pluridisciplinaire.", "[À COMPLÉTER PAR SANA : tes tâches concrètes et le rythme (en parallèle des études ?)]"],
+        details: ["Pendant les vacances scolaires et ponctuellement pendant l’année.", "Service des repas, entretien des chambres et des espaces communs, aide aux résidents pour les gestes du quotidien.", "Respect strict des protocoles d’hygiène, en lien avec les aides-soignantes et les infirmières."],
         competences: ["flexibilite", "empathie", "equipe", "fiabilite"] },
       { id: "x-eurasport", col: 5, annee: "Oct. à déc. 2025", titre: "Stage d’appui technique en ingénierie biomédicale", lieu: "Laboratoire de recherche sur l’Homme EurAsport, Loos",
         details: ["Gestion et sécurisation de dispositifs médicaux et d’équipements scientifiques, dont le système Vyntus d’analyse des échanges gazeux à l’effort.", "Contrôles de sécurité, maintenance de premier niveau, calibrage et suivi des performances.", "Montage et mise en service d’une balance impédancemètre Tanita MC-980MA.", "Formation des utilisateurs et appui technique aux équipes de recherche."],
@@ -127,22 +128,22 @@ window.PORTFOLIO = {
       { id: "x-chu", col: 5, annee: "Avril à juin 2026", titre: "Stage d’attachée de recherche clinique (ARC)", lieu: "Service cardiovasculaire et nutrition parentérale, Institut Cœur Poumon, CHU de Lille",
         details: ["Suivi et contrôle qualité des données cliniques selon les Bonnes Pratiques Cliniques et les exigences réglementaires.", "Immersion en environnement chirurgical et médical, notamment en chirurgie aortique.", "Coordination avec les équipes médicales et de recherche, suivi des études et communication avec différents interlocuteurs."],
         competences: ["fiabilite", "equipe", "transmettre", "stress"] },
-      { id: "x-stage-tc", col: 6, annee: "À partir de mars", titre: "Stage technico-commercial", lieu: "Dispositifs médicaux, 5 mois", avenir: true,
-        details: ["C’est le stage que je recherche pour mon Master 1.", "[À COMPLÉTER PAR SANA : entreprises visées, type de dispositifs]"],
+      { id: "x-stage-tc", col: 6, annee: "Mars à août 2027", titre: "Stage technico-commercial", lieu: "Dispositifs médicaux, 5 mois", avenir: true,
+        details: ["C’est le stage que je recherche pour mon Master 1, du 22 mars au 21 août 2027.", "Idéalement dans la santé de la femme (obstétrique, gynécologie) ou des dispositifs qui intègrent l’intelligence artificielle."],
         competences: [] }
     ],
     projets: [
-      { id: "p-technatilis", annee: "Projet d’un an", titre: "Coordination de la conférence TechNat’ILIS", lieu: "ILIS",
-        details: ["Conférence « Technologies avancées et diagnostic prénatal », sur le thème « L’œil du futur au service des grossesses d’aujourd’hui », organisée à l’ILIS (amphi C, un 24 mars de 18 h à 20 h).", "Un projet de gestion et de coordination mené sur un an, par une équipe de neuf étudiants répartis en quatre pôles : administratif, communication, organisation, événementiel. J’étais dans le pôle organisation.", "[À COMPLÉTER PAR SANA : année, nombre de participants, tes missions précises]"],
+      { id: "p-technatilis", annee: "LAS 2, 2024-2025", titre: "Coordination de la conférence TechNat’ILIS", lieu: "ILIS",
+        details: ["Conférence « Technologies avancées et diagnostic prénatal », sur le thème « L’œil du futur au service des grossesses d’aujourd’hui » : les dispositifs médicaux qui utilisent l’intelligence artificielle dans le diagnostic prénatal. Organisée à l’ILIS (amphi C, un 24 mars de 18 h à 20 h).", "Un projet de gestion et de coordination mené sur un an, par une équipe d’étudiants répartis en quatre pôles : administratif, communication, organisation, événementiel.", "J’étais dans le pôle organisation : je coordonnais les équipes et gérais les échanges internes et externes. J’ai contacté des intervenants de profils variés : une gynécologue, une sage-femme, un spécialiste de la data appliquée à l’IA, une juriste et une kinésithérapeute."],
         competences: ["leadership", "organisation", "stress", "equipe"] },
       { id: "p-octobre-rose", annee: "Chaque année", titre: "Marche Octobre Rose", lieu: "Engagement solidaire",
-        details: ["Je participe chaque année à la marche Octobre Rose, en soutien aux personnes atteintes d’un cancer du sein.", "[À COMPLÉTER PAR SANA : depuis quand, avec qui, autres actions solidaires]"],
+        details: ["Je participe chaque année, depuis 2024, à la marche Octobre Rose, avec ma famille et des amies, en soutien aux personnes atteintes d’un cancer du sein.", "La santé des femmes me tient particulièrement à cœur : c’est ce qui m’avait attirée vers la maïeutique."],
         competences: ["empathie"] },
-      { id: "p-monitrice", annee: "[À COMPLÉTER PAR SANA : année]", titre: "Monitrice éducatrice", lieu: "[À COMPLÉTER PAR SANA : structure]",
-        details: ["[À COMPLÉTER PAR SANA : public accompagné, missions, lien avec l’accompagnement à domicile et éducatif]"],
+      { id: "p-monitrice", annee: "2026", titre: "Monitrice éducatrice", lieu: "Accompagnement éducatif de jeunes en difficulté",
+        details: ["Je proposais et animais des activités éducatives et j’accompagnais les jeunes dans leur quotidien.", "Cette expérience m’a appris la patience, l’adaptation à chaque personne et le sens des responsabilités."],
         competences: ["flexibilite"] },
-      { id: "p-braderie", annee: "[À COMPLÉTER PAR SANA : année]", titre: "Gestion des flux à la Braderie de Lille", lieu: "Braderie de Lille",
-        details: ["[À COMPLÉTER PAR SANA : ton rôle, le cadre (bénévolat, job), ce que voulait dire gérer les flux]"],
+      { id: "p-braderie", annee: "[À COMPLÉTER PAR SANA : année et cadre (bénévole ou job)]", titre: "Gestion des flux à la Braderie de Lille", lieu: "Braderie de Lille",
+        details: ["Réguler le passage de la foule dans les zones très fréquentées, orienter et renseigner les visiteurs, et repérer les situations à risque pour prévenir les équipes de sécurité.", "Un événement qui rassemble des centaines de milliers de personnes : il m’a demandé calme, réactivité et sens de l’orientation."],
         competences: ["flexibilite"] },
       { id: "p-autodidacte", annee: "En continu", titre: "Apprendre par moi-même", lieu: "Projets personnels",
         details: ["J’apprends l’arabe seule et j’ai acquis les bases de la guitare.", "J’ai appris à cuisiner des spécialités algériennes.", "J’ai envie de me lancer dans la couture et de reprendre un sport collectif."],
@@ -153,8 +154,8 @@ window.PORTFOLIO = {
       constat: "À première vue, mon parcours change plusieurs fois de direction : la maïeutique en LAS 1 et LAS 2, l’ingénierie biomédicale en LAS 3, puis le Healthcare Business en Master.",
       fil: "Le fil commun : je ne suis jamais sortie de la santé, et chaque étape m’a rapprochée du **dispositif médical** et des **professionnels qui l’utilisent**.",
       virages: [
-        { de: "Maïeutique", vers: "Ingénierie biomédicale", pourquoi: "[À COMPLÉTER PAR SANA : ce qui a motivé ce virage]" },
-        { de: "Ingénierie biomédicale", vers: "Healthcare Business", pourquoi: "[À COMPLÉTER PAR SANA : ce qui a motivé ce virage]" }
+        { de: "Maïeutique", vers: "Ingénierie biomédicale", pourquoi: "Je n’ai pas réussi à entrer en maïeutique, deux fois. En travaillant en EHPAD, j’ai compris que j’aimais le contact avec les patients, mais pas le soin direct." },
+        { de: "Ingénierie biomédicale", vers: "Healthcare Business", pourquoi: "À l’ILIS, on dit souvent que l’on fait « la médecine indirecte ». J’aime ce mélange : le côté scientifique, le côté manuel des dispositifs médicaux, et le contact. Je veux un métier utile, où chaque jour est différent." }
       ],
       apport: "Cette « incohérence » me donne un **profil hybride** : le terrain (EHPAD, CHU), la technique (biomédical chez EurAsport) et le business (Master Healthcare Business). C’est précisément la combinaison recherchée pour les postes de technico-commercial et d’ingénieur d’application en dispositifs médicaux, qui doivent comprendre à la fois le produit et le quotidien des soignants.",
       piles: [
@@ -218,7 +219,7 @@ window.PORTFOLIO = {
       depart: "[À COMPLÉTER PAR SANA : comment tu communiquais avant tes stages, à l’aise ou non devant un groupe]",
       situation: [
         "Pendant mon stage d’appui technique en ingénierie biomédicale chez EurAsport (octobre à décembre 2025), j’ai **formé des utilisateurs** aux dispositifs médicaux et aux équipements scientifiques du laboratoire, et j’ai apporté un appui technique aux équipes de recherche.",
-        "[À COMPLÉTER PAR SANA : quels équipements, quel public, combien de personnes, comment tu as préparé et vérifié la compréhension]",
+        "J’ai d’abord pris en main moi-même les équipements (spectroscopie proche infrarouge NIRS, tensiomètres, lactomètres, impédancemètres) : je les ai montés, testés sur moi, calibrés et entretenus, puis j’ai analysé les mesures. J’ai ensuite **proposé de former des doctorants** qui ne savaient pas utiliser certains dispositifs dans leurs protocoles de recherche.",
         "Au CHU de Lille, j’ai communiqué avec différents interlocuteurs des équipes médicales et de recherche. À l’écrit, j’ai obtenu le **niveau Excellence au Projet Voltaire**."
       ],
       analyse: "[À COMPLÉTER PAR SANA : ce que tu as fait pour te faire comprendre, comment tu as réagi aux questions, ce que ça dit de toi, ce que tu en as appris]",
@@ -247,7 +248,7 @@ window.PORTFOLIO = {
       situation: [
         "En EHPAD (2023-2024), j’ai travaillé comme hôtelière polyvalente au sein d’une **équipe pluridisciplinaire**, en respectant les protocoles d’hygiène, de sécurité et de qualité.",
         "Au CHU de Lille (avril à juin 2026), je me suis **coordonnée avec les équipes médicales et de recherche** pour le suivi des études.",
-        "[À COMPLÉTER PAR SANA : une situation précise où la coopération a été délicate, et ce que tu as fait]"
+        "Au CHU, je travaillais avec une collègue de ma promotion. Une ARC moniteur a partagé notre salle de réunion pendant deux jours ; un jour, elle nous a demandé le silence assez froidement. Plutôt que de laisser une tension s’installer, **je suis allée lui parler** pour comprendre ce qu’elle faisait : elle s’est excusée, elle était sous pression à cause d’une décision à prendre. Nous avons appris à nous connaître, et c’est devenu l’une de mes rencontres les plus enrichissantes."
       ],
       complement: "Les jeux en équipe (Overwatch 2, Fortnite) me demandent aussi de coopérer et de communiquer en temps réel. Je les cite en complément, pas comme preuve principale.",
       analyse: "[À COMPLÉTER PAR SANA : ton rôle habituel dans une équipe, ce que tu apportes, ce qui te met en difficulté]",
@@ -275,11 +276,10 @@ window.PORTFOLIO = {
       situation: [
         "Je me positionne souvent comme **lead dans les projets de groupe**.",
         "Le projet le plus marquant est la **coordination de la conférence TechNat’ILIS**, un projet de gestion et de coordination mené sur un an à l’ILIS, sur les technologies avancées et le diagnostic prénatal.",
-        "L’équipe comptait neuf étudiants, répartis en quatre pôles (administratif, communication, organisation, événementiel). J’étais dans le **pôle organisation**.",
-        "[À COMPLÉTER PAR SANA : une décision que tu as prise, comment l’équipe a réagi]",
-        "Mon test DISC fait ressortir une dominante **D (dominance)** associée à **S (stabilité)**. Je refais le test pour confirmer ce résultat."
+        "L’équipe était répartie en quatre pôles (administratif, communication, organisation, événementiel). Dans le **pôle organisation**, je coordonnais les équipes et les échanges internes et externes : je planifiais les rendez-vous et j’attribuais les rôles.",
+        "Mon test DISC fait ressortir une dominante **D (dominance)** associée à **S (stabilité)**."
       ],
-      analyse: "[À COMPLÉTER PAR SANA : ce que tu as fait, pourquoi, comment tu as réagi, ce que ça dit de ton fonctionnement, ce que tu en as appris]",
+      analyse: "Quand je mène un groupe, j’écoute d’abord les idées de chacun et je regarde ce que chacun fait. J’essaie d’inclure tout le monde et de trouver un juste milieu, pour que personne ne se sente oublié. Quand ce n’est pas possible, je propose un vote et j’explique pourquoi une idée me semble moins adaptée, même si elle reste bonne. Je deviens plus directive quand une échéance approche : c’est là que mon côté D prend le relais de mon côté S.",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
@@ -290,7 +290,7 @@ window.PORTFOLIO = {
       pistes: {
         analyse: "Un profil D et S peut décider vite tout en restant attentive à la stabilité de l’équipe. Montrer un moment où ces deux côtés se sont vus dans TechNat’ILIS.",
         axes: "Influencer sans autorité hiérarchique : convaincre un client ou un service qui n’a aucune obligation de suivre.",
-        plan: ["Comparer le résultat des deux tests DISC et en tirer un point fort et un point de vigilance."]
+        plan: ["Tirer de mon profil DISC un point fort et un point de vigilance pour la relation client."]
       }
     },
 
@@ -307,10 +307,11 @@ window.PORTFOLIO = {
         "Au CHU de Lille, j’ai assuré le **suivi et le contrôle qualité de données cliniques** selon les Bonnes Pratiques Cliniques (BPC), pour lesquelles je suis certifiée (**ICH E6(R3)** et **SINCERE**, obtenues en mai 2026 avec 100 % de réussite).",
         "Chez EurAsport, j’ai réalisé des **contrôles de sécurité**, du **calibrage** et de la **maintenance de premier niveau** sur des dispositifs médicaux et des équipements scientifiques, dont le système **Vyntus** d’analyse des échanges gazeux à l’effort. J’ai aussi **monté et mis en service une balance impédancemètre Tanita MC-980MA**.",
         "En EHPAD, j’appliquais des protocoles d’hygiène, de sécurité et de qualité.",
-        "[À COMPLÉTER PAR SANA : une règle de confidentialité que tu devais respecter, ou une erreur repérée grâce à ta rigueur, sans aucun nom d’étude]"
+        "Au CHU, je respectais le secret médical, les BPC et la **pseudonymisation des données** des patients, sans jamais rien sortir du service. Au laboratoire, les données des participants restaient anonymes et chaque équipement était contrôlé avant utilisation.",
+        "Lors du contrôle qualité des données cliniques, **j’ai repéré des incohérences** entre les documents sources et les cahiers d’observation, et je les ai signalées pour correction."
       ],
       complement: "Par respect de la confidentialité, aucune donnée, aucun patient et aucune étude ne sont présentés dans ce portfolio.",
-      analyse: "[À COMPLÉTER PAR SANA : pourquoi la rigueur compte pour toi, comment tu vérifies ton travail, ce que tu en as appris]",
+      analyse: "Cette expérience m’a appris qu’un détail mal contrôlé peut fausser toute une étude.",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
@@ -335,10 +336,10 @@ window.PORTFOLIO = {
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
         "En EHPAD, j’ai été confrontée à des **histoires et à des situations complexes**, dans lesquelles j’ai fait preuve d’écoute et de bienveillance.",
-        "[À COMPLÉTER PAR SANA : une situation précise, sans nom ni détail identifiant : ce qui s’est passé, ce que tu as fait ou dit, ce que tu as ressenti]",
-        "Je participe **chaque année à la marche Octobre Rose**, en soutien aux personnes atteintes d’un cancer du sein."
+        "Un couple de résidents vivait à deux étages différents : lui, autonome avec un besoin d’assistance ; elle, atteinte d’une maladie d’Alzheimer avancée, non verbale et souvent agitée. Chaque jour, il montait la voir avec des photos de leur famille, mais elle s’énervait souvent contre lui. En repartant, il me confiait sa tristesse dans le couloir. **J’ai pris le temps de l’écouter** sans minimiser ce qu’il vivait, puis j’ai proposé à l’équipe de prévoir ses visites aux moments où son épouse était plus apaisée, en restant présente au début pour faciliter le contact.",
+        "Je participe **chaque année, depuis 2024, à la marche Octobre Rose**, avec ma famille et des amies, en soutien aux personnes atteintes d’un cancer du sein."
       ],
-      analyse: "[À COMPLÉTER PAR SANA : ce que cette situation t’a appris sur ta façon d’écouter, et la limite entre empathie et implication excessive]",
+      analyse: "J’ai compris que l’empathie ne consiste pas à tout régler, mais à être présente pour chacun : le résident comme sa famille.",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
@@ -361,8 +362,8 @@ window.PORTFOLIO = {
       attendus: "Un technico-commercial gère un portefeuille de clients et un secteur géographique : il planifie ses tournées, suit ses relances, prépare ses démonstrations et rend compte de son activité. Sans organisation, le suivi client se dégrade vite.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "J’ai **coordonné la conférence TechNat’ILIS**, un projet mené sur un an à l’ILIS, au sein du **pôle organisation** d’une équipe de neuf étudiants répartis en quatre pôles. La conférence, « Technologies avancées et diagnostic prénatal », s’est tenue en amphithéâtre, avec intervenants et public.",
-        "[À COMPLÉTER PAR SANA : les étapes, les outils (rétroplanning, tableau de suivi), une difficulté et le résultat]",
+        "J’ai **coordonné la conférence TechNat’ILIS**, un projet mené sur un an à l’ILIS, au sein du **pôle organisation** d’une équipe répartie en quatre pôles. La conférence, « Technologies avancées et diagnostic prénatal », s’est tenue en amphithéâtre, avec intervenants et public.",
+        "J’ai construit un **rétroplanning** à partir de la date de la conférence, avec un **tableau de suivi partagé** où chacun voyait ses tâches et ses échéances, et un point d’équipe chaque semaine. La principale difficulté a été d’obtenir des réponses d’intervenants extérieurs : l’Université d’Ottawa, qui travaillait sur une étude similaire, n’a jamais répondu. J’ai donc élargi nos contacts pour apporter un regard pluridisciplinaire. La conférence s’est tenue devant un amphithéâtre rempli, avec des retours très positifs.",
         "Au CHU de Lille, j’ai participé au suivi des études."
       ],
       analyse: "[À COMPLÉTER PAR SANA : ta méthode, ce qui a marché, ce que tu changerais]",
@@ -389,8 +390,8 @@ window.PORTFOLIO = {
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
         "J’**apprends l’arabe seule** et j’ai acquis **les bases de la guitare** en autodidacte.",
-        "[À COMPLÉTER PAR SANA : depuis quand, comment tu t’organises, ce qui t’a fait tenir]",
-        "[À COMPLÉTER PAR SANA : une difficulté dans tes études (concours, réorientation) qui t’a appris à persévérer]"
+        "[À COMPLÉTER PAR SANA : depuis quand, comment tu t’organises (durée, rythme)]",
+        "Mon plus bel exemple de persévérance est mon parcours : **j’ai tenté deux fois d’entrer en maïeutique** sans y parvenir. C’était difficile, mais au lieu d’abandonner, j’ai rebondi vers l’ingénierie biomédicale puis le Healthcare Business, où j’ai trouvé une voie qui me correspond encore mieux."
       ],
       analyse: "[À COMPLÉTER PAR SANA : ce qui te fait tenir quand c’est difficile]",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
@@ -416,8 +417,8 @@ window.PORTFOLIO = {
       attendus: "Une journée de technico-commercial peut enchaîner un rendez-vous avec un acheteur, une démonstration au bloc opératoire et une intervention chez un utilisateur. Le métier demande de changer de registre en permanence.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "Comme **hôtelière polyvalente en EHPAD**, dans deux résidences (Tourcoing et Roubaix), j’ai travaillé sur plusieurs fonctions. [À COMPLÉTER PAR SANA : lesquelles]",
-        "J’ai aussi **géré des flux lors de la Braderie de Lille** et travaillé comme **monitrice éducatrice**. [À COMPLÉTER PAR SANA : contexte, année, missions]",
+        "Comme **hôtelière polyvalente en EHPAD**, dans deux résidences (Tourcoing et Roubaix), j’enchaînais sur une même journée le service du petit-déjeuner, l’entretien des chambres et des espaces communs, puis le service du déjeuner et du goûter, en lien avec les aides-soignantes et les infirmières.",
+        "J’ai aussi **géré des flux lors de la Braderie de Lille** (réguler la foule, orienter les visiteurs, alerter la sécurité) et travaillé comme **monitrice éducatrice** en 2026, auprès de jeunes en difficulté.",
         "Ma **licence Ingénierie et Management de la Santé** était pluridisciplinaire, avec des matières très différentes et des attentes exigeantes."
       ],
       analyse: "[À COMPLÉTER PAR SANA : comment tu t’adaptes à un nouveau lieu ou à une nouvelle tâche, ce qui t’aide, ce qui te coûte]",
@@ -443,11 +444,11 @@ window.PORTFOLIO = {
       attendus: "Au bloc opératoire, pendant une démonstration ou face à une panne, le technico-commercial doit rester calme et trouver vite une solution pragmatique. Les échéances commerciales (objectifs, appels d’offres) ajoutent une pression régulière.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "**TechNat’ILIS** a été un gros projet de gestion et de coordination sur un an. [À COMPLÉTER PAR SANA : un moment de forte pression et la décision que tu as prise]",
-        "Pendant mon stage au CHU, j’ai été **immergée en environnement chirurgical et médical**, notamment en chirurgie aortique, où j’ai découvert des dispositifs comme l’endoprothèse aortique."
+        "Pour **TechNat’ILIS**, à quelques jours de la conférence, plusieurs intervenants n’avaient toujours pas confirmé leur présence. J’ai **réparti les relances** entre les membres de l’équipe, préparé un **programme de secours** et adopté une posture plus directive pour tenir les délais. La conférence s’est déroulée comme prévu.",
+        "Pendant mon stage au CHU, j’ai été **immergée en environnement chirurgical et médical**, notamment en chirurgie aortique. J’ai assisté à la pose d’une **endoprothèse aortique fenêtrée**, un dispositif conçu sur mesure selon l’anatomie du patient, et observé le rôle du représentant du fabricant, qui accompagne l’équipe chirurgicale dans l’utilisation du dispositif."
       ],
       complement: "Les jeux narratifs (Until Dawn, The Last of Us, Uncharted) et les battle royale (Overwatch 2, Fortnite) me mettent souvent en situation de décider vite, et en équipe. C’est un terrain d’entraînement que je cite en complément.",
-      analyse: "[À COMPLÉTER PAR SANA : comment tu réagis sous pression, ce qui t’aide à décider, ce que tu en as appris]",
+      analyse: "J’en retiens qu’en situation de pression, il faut prioriser, déléguer et toujours prévoir un plan B.",
       niveau: { depart: null, actuel: null, justification: "[À COMPLÉTER PAR SANA : niveaux et justification]" },
       evolution: "[À COMPLÉTER PAR SANA : ton évolution]",
       axes: "[À COMPLÉTER PAR SANA : tes axes d’amélioration]",
@@ -470,8 +471,8 @@ window.PORTFOLIO = {
       attendus: "Les dispositifs médicaux évoluent vite : nouvelles technologies, nouvelle réglementation européenne (règlement 2017/745). Un technico-commercial doit apprendre en continu pour rester crédible face à des experts.",
       depart: "[À COMPLÉTER PAR SANA : ton point de départ]",
       situation: [
-        "J’apprends **l’arabe seule**, j’ai acquis **les bases de la guitare**, et j’ai appris à cuisiner des **spécialités algériennes**.",
-        "J’ai envie de me lancer dans la couture et de reprendre un sport collectif.",
+        "J’apprends **l’arabe seule**, j’ai acquis **les bases de la guitare**, et j’ai appris à cuisiner des **spécialités algériennes** en reproduisant les recettes familiales, ce qui me relie à mes origines.",
+        "J’ai envie de me lancer dans la couture, pour son côté manuel et créatif, dans la continuité de mon goût pour comprendre et fabriquer. J’aimerais aussi reprendre un sport collectif, pour l’esprit d’équipe.",
         "Mon parcours m’a fait passer de la maïeutique à l’ingénierie biomédicale, puis au Healthcare Business."
       ],
       analyse: "[À COMPLÉTER PAR SANA : comment tu apprends seule (méthode, ressources), ce que ça dit de toi]",
@@ -529,7 +530,7 @@ window.PORTFOLIO = {
       { quoi: "Je sais transmettre", preuve: "Formation des utilisateurs chez EurAsport" },
       { quoi: "Je suis rigoureuse et discrète", preuve: "Certifications BPC, contrôle qualité des données" }
     ],
-    cours: "[À COMPLÉTER PAR SANA : ce que le cours de GRC t’a appris (une notion, un outil, un cas) et où tu en es à la fin du cours]"
+    cours: "Ce cours m’a d’abord appris que la relation client n’est pas de la manipulation, mais de l’**influence** : c’est très psychologique, et nous en sommes nous-mêmes la cible en tant que consommateurs. J’y ai découvert des outils concrets : le **parcours client**, la **valeur vie client** (lifetime value) pour estimer la rentabilité d’un client dans la durée, la **méthode RFM** pour savoir à quel type de client je m’adresse et adapter mon approche, le **benchmarking** et le **trigger marketing** (relances automatisées). Ce qui m’a le plus marquée, ce sont les échanges sur les nuances entre un guide d’entretien et un questionnaire : le nombre de questions, leur formulation ou leur enchaînement suffisent à donner envie à un client de continuer, ou à l’arrêter."
   },
 
   /* ------------------------------------------------------------------ */
@@ -545,25 +546,35 @@ window.PORTFOLIO = {
     },
     axes: {
       intro: "Ce qui me manque encore pour le métier visé :",
-      items: ["[À COMPLÉTER PAR SANA : tes 2 ou 3 axes de progrès prioritaires]"],
+      items: [
+        "**La négociation** : je ne l’ai pratiquée que ponctuellement, sur des horaires ou une rémunération.",
+        "**Le réseau en présentiel** : je suis active sur LinkedIn et j’ai échangé avec des entreprises au forum des métiers de l’ILIS, mais je n’ai pas encore participé à un salon.",
+        "**La connaissance du marché des dispositifs médicaux**, indispensable pour un poste de technico-commerciale.",
+        "**La confiance en moi et l’assertivité**, pour défendre mes idées face à des interlocuteurs plus expérimentés. Mon échange avec l’ARC moniteur au CHU montre que je progresse : je suis allée vers elle calmement plutôt que de laisser une tension s’installer."
+      ],
       piste: "Négocier et réseauter (aucune situation dans le parcours à ce jour), connaître le marché des dispositifs médicaux et ses acteurs."
     },
     projet: {
-      court: "Un **stage technico-commercial de 5 mois à partir de mars**, dans les dispositifs médicaux.",
-      moyen: "[À COMPLÉTER PAR SANA : le poste visé après le Master et le type d’entreprise]",
+      court: "Un **stage technico-commercial de 5 mois, du 22 mars au 21 août 2027**, dans les dispositifs médicaux.",
+      moyen: "Devenir **technico-commerciale en dispositifs médicaux**, dans la région Nord, idéalement dans la santé de la femme (obstétrique, gynécologie) ou des dispositifs qui intègrent l’intelligence artificielle. Le poste d’ingénieure d’application m’attire aussi.",
       pisteMoyen: "Technico-commerciale ou ingénieure d’application en dispositifs médicaux : deux métiers qui valorisent un profil à la fois terrain, technique et business.",
       pourquoi: "Je suis passionnée par les dispositifs médicaux et l’innovation. Mon parcours m’a donné le terrain hospitalier, la technique biomédicale et, avec le Master, la dimension commerciale."
     },
     plan: {
       intro: "Mes prochaines étapes :",
-      items: ["[À COMPLÉTER PAR SANA : actions datées d’ici la fin du M1]"],
+      items: [
+        "**Décembre 2026 à février 2027** : finaliser mes candidatures pour mon stage technico-commercial, qui débute le 22 mars 2027.",
+        "**Janvier 2027** : interviewer un technico-commercial ou un ingénieur d’application en dispositifs médicaux.",
+        "**Printemps 2027** : visiter un salon du secteur, comme Santexpo ou MedInTechs.",
+        "**Toute l’année** : suivre l’actualité du secteur (SNITEM, presse spécialisée) et publier régulièrement sur LinkedIn pour développer mon réseau."
+      ],
       piste: [
         "Décembre 2026 à février 2027 : candidatures pour le stage technico-commercial.",
         "Avant le rendu : interviewer un professionnel du dispositif médical (référence pour les annexes).",
         "Pendant le stage : participer à des rendez-vous clients et à des démonstrations, tenir un journal de bord."
       ]
     },
-    bilan: "[À COMPLÉTER PAR SANA : ce que ce portfolio t’a appris sur toi, en 2 ou 3 phrases]"
+    bilan: "Ce portfolio m’a fait comprendre que mon parcours, qui pouvait sembler sinueux, est en réalité cohérent : chaque étape m’a rapprochée d’un métier qui allie santé, technique et relation humaine. J’ai pris conscience de mes points forts, comme l’organisation et l’empathie, mais aussi de ce que je dois encore développer, notamment la négociation et le réseau."
   },
 
   /* ------------------------------------------------------------------ */
@@ -580,7 +591,7 @@ window.PORTFOLIO = {
       competences: ["stress", "equipe", "organisation"] },
     { id: "technatilis-equipe", fichier: "technatilis-equipe", groupe: "terrain",
       titre: "L’équipe TechNat’ILIS",
-      legende: "La présentation de l’équipe pendant la conférence : neuf étudiants en quatre pôles. Je suis dans le pôle organisation. Les prénoms des autres membres sont masqués.",
+      legende: "La présentation de l’équipe pendant la conférence, répartie en quatre pôles. Je suis dans le pôle organisation. Les prénoms des autres membres sont masqués.",
       demontre: "Mon rôle dans une équipe structurée par pôles, sur un projet d’un an.",
       competences: ["organisation", "leadership", "equipe"] },
     { id: "bloc-operatoire", fichier: "bloc-operatoire", groupe: "terrain",
@@ -670,8 +681,9 @@ window.PORTFOLIO = {
   references: {
     faites: [
       "Supports du cours de Gestion de la Relation Client, M1 Healthcare Business, ILIS : les trois fonctions du portfolio et la grille des trois familles de soft skills (IAE Lille).",
-      "Test DISC. [À COMPLÉTER PAR SANA : outil ou site utilisé, date]",
-      "[À COMPLÉTER PAR SANA : interview d’un professionnel (technico-commercial, ingénieur biomédical, ingénieur d’application) : qui, quand, ce que tu en retiens]"
+      "Test DISC réalisé dans le cadre d’un cours de management de projet.",
+      "Recherches sur le métier de technico-commercial en dispositifs médicaux : fiches métiers, offres d’emploi, profils LinkedIn de professionnels et site du SNITEM.",
+      "Échanges avec des entreprises au forum des métiers organisé à l’ILIS."
     ],
     pistes: [
       "Fiches métiers « technico-commercial » de l’Onisep et de l’APEC.",

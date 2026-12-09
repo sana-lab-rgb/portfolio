@@ -275,7 +275,9 @@
       '<div class="qui__stats">' + (q.chiffres || []).map(function (c) { return '<div class="qstat"><b>' + esc(c.valeur) + '</b><span>' + esc(c.texte) + '</span></div>'; }).join('') + '</div>' +
       paras(restBref) +
       '<h3 class="h-label">Ce qui me fait avancer</h3>' + paras(q.moteur) +
-      (C.identite.linkedin ? '<p class="qui__contact"><a href="' + esc(C.identite.linkedin) + '" target="_blank" rel="noopener">LinkedIn : sana-tarafi ↗</a></p>' : '') +
+      (C.identite.linkedin || C.identite.email ? '<p class="qui__contact">' +
+        (C.identite.linkedin ? '<a href="' + esc(C.identite.linkedin) + '" target="_blank" rel="noopener">LinkedIn : sana-tarafi ↗</a>' : '') +
+        (C.identite.email ? '<a href="mailto:' + esc(C.identite.email) + '">' + esc(C.identite.email) + '</a>' : '') + '</p>' : '') +
       '</section>' +
       '<section class="qui__col qui__col--disc"><h3 class="h-label">Mon profil DISC</h3>' + wheel +
       '<div class="qui__disctxt">' + paras([d.resultat, d.lecture]) + '<p class="qui__discintro">' + fmt(d.intro) + '</p></div>' + piste(d.piste) + proofBtn +
