@@ -88,8 +88,8 @@ window.PORTFOLIO = {
       { nom: "PIX", valeur: "687", ratio: 687 / 896, detail: "sur 896" },
       { nom: "Projet Voltaire", valeur: "Excellence", ratio: null, detail: "niveau atteint" }
     ],
-    autresOutils: ["Pack Microsoft Office", "Permis B, véhiculée"],
-    outils: ["Certifications BPC ICH E6(R3) et SINCERE", "Projet Voltaire, niveau Excellence", "PIX 687/896", "Pack Microsoft Office", "Permis B, véhiculée"],
+    autresOutils: ["eCRF hospitalier", "Pack Microsoft Office", "Permis B, véhiculée"],
+    outils: ["Certifications BPC ICH E6(R3) et SINCERE", "Projet Voltaire, niveau Excellence", "PIX 687/896", "eCRF hospitalier", "Pack Microsoft Office", "Permis B, véhiculée"],
     interets: [
       { nom: "Cinéma", detail: "action, romance, historique" },
       { nom: "Lecture", detail: "romans de littérature française" },
@@ -497,6 +497,7 @@ window.PORTFOLIO = {
   socle: {
     titre: "Ce que ma formation et mes expériences m’ont apporté",
     connaissances: [
+      "Bases scientifiques solides en biologie, physiologie et pathologie (années de santé et licence)",
       "Bonnes Pratiques Cliniques, certifiée ICH E6(R3) et SINCERE",
       "Qualité, réglementation et environnement clinique (licence, option biomédicale)",
       "Healthcare Business, dispositifs médicaux et stratégie commerciale (Master)",
@@ -508,19 +509,21 @@ window.PORTFOLIO = {
       "Formation des utilisateurs à des équipements",
       "Coordination d’un projet sur un an (TechNat’ILIS)",
       "Application de protocoles d’hygiène, de sécurité et de qualité",
-      "Outils : Pack Office, PIX 687/896"
+      "Outils : eCRF hospitalier, Pack Office, PIX 687/896"
     ],
     savoirEtre: [
-      "**Professionnalisme** : respect des protocoles, des règles de confidentialité et des interlocuteurs, appris en EHPAD, en laboratoire et à l’hôpital",
-      "Discrétion sur les données et les situations rencontrées",
-      "Soin de l’écrit (Projet Voltaire, niveau Excellence)"
+      "Professionnalisme : respect des protocoles, des règles de confidentialité et des interlocuteurs, appris en EHPAD, en laboratoire et à l’hôpital",
+      "Tenue et posture adaptées à chaque environnement : EHPAD, laboratoire, bloc opératoire",
+      "Écoute des besoins de mon interlocuteur avant de proposer une solution, auprès des résidents et des familles en EHPAD comme des doctorants que j’ai formés chez EurAsport",
+      "Sociabilité et autonomie, soulignées dans ma lettre de recommandation",
+      "Discrétion sur les données et les situations rencontrées"
     ]
   },
 
   /* La relation client en Healthcare Business */
   grc: {
     titre: "La relation client en santé",
-    intro: "En Healthcare Business, le client n’est pas un consommateur : c’est un établissement (hôpital, clinique, EHPAD) et plusieurs professionnels qui décident ensemble. La relation est longue, technique et fondée sur la confiance.",
+    intro: "En Healthcare Business, le client peut prendre plusieurs visages. En **B2C**, c’est directement le patient ou le consommateur, par exemple en pharmacie. En **B2B**, c’est un établissement de santé (hôpital, clinique, EHPAD), ou un fournisseur qui vend à ces établissements. En **B2B2G**, les pouvoirs publics sont aussi parties prenantes. Le secteur est donc ouvert : la relation client s’adapte à chaque interlocuteur. Dans les dispositifs médicaux, que je vise, elle est souvent longue, technique et fondée sur la confiance.",
     attentes: [
       { qui: "Soignants", attend: "Un dispositif simple, sûr, et une formation claire." },
       { qui: "Ingénieurs biomédicaux", attend: "Des réponses techniques fiables, la maintenance, la conformité." },
@@ -532,7 +535,7 @@ window.PORTFOLIO = {
       { quoi: "Je sais transmettre", preuve: "Formation des utilisateurs chez EurAsport" },
       { quoi: "Je suis rigoureuse et discrète", preuve: "Certifications BPC, contrôle qualité des données" }
     ],
-    cours: "Ce cours m’a d’abord appris que la relation client n’est pas de la manipulation, mais de l’**influence** : c’est très psychologique, et nous en sommes nous-mêmes la cible en tant que consommateurs. J’y ai découvert des outils concrets : le **parcours client**, la **valeur vie client** (lifetime value) pour estimer la rentabilité d’un client dans la durée, la **méthode RFM** pour savoir à quel type de client je m’adresse et adapter mon approche, le **benchmarking** et le **trigger marketing** (relances automatisées). Ce qui m’a le plus marquée, ce sont les échanges sur les nuances entre un guide d’entretien et un questionnaire : le nombre de questions, leur formulation ou leur enchaînement suffisent à donner envie à un client de continuer, ou à l’arrêter."
+    cours: "Ce cours m’a d’abord appris que la relation client n’est pas de la manipulation, mais de l’**influence** : c’est très psychologique, et nous en sommes nous-mêmes la cible en tant que consommateurs. J’y ai découvert des outils concrets : le **parcours client**, la **valeur vie client** (lifetime value) pour estimer la rentabilité d’un client dans la durée, la **méthode RFM** pour savoir à quel type de client je m’adresse et adapter mon approche, le **benchmarking** et le **trigger marketing** (relances automatisées). Ce qui m’a le plus marquée, ce sont les échanges sur les nuances entre un guide d’entretien et un questionnaire : le nombre de questions, leur formulation ou leur enchaînement suffisent à donner envie à un client de continuer, ou à l’arrêter. Mon objectif est maintenant de **mettre ces notions en pratique** et de les transformer en expérience concrète : elles me seront directement utiles pendant mon futur stage technico-commercial, où je veux montrer que je sais les appliquer, pour mieux connaître mes clients, adapter mon approche et assurer un suivi dans la durée."
   },
 
   /* ------------------------------------------------------------------ */
